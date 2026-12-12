@@ -13,9 +13,9 @@
   --sd-text-secondary: #4b5563;
   --sd-text-muted: #6b7280;
 
-  --sd-accent: #2563eb;
-  --sd-accent-hover: #1d4ed8;
-  --sd-accent-soft: rgba(37, 99, 235, 0.1);
+  --sd-accent: #1d4ed8;
+  --sd-accent-hover: #1e40af;
+  --sd-accent-soft: rgba(29, 78, 216, 0.1);
 
   --sd-positive: #047857;
   --sd-positive-soft: rgba(4, 120, 87, 0.1);

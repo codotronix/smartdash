@@ -39,9 +39,9 @@ export const BaseCard: React.FC<BaseCardProps> = ({
       <header className="flex items-start justify-between gap-3 px-4 pt-4 pb-3 sm:px-5 sm:pt-5">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate text-sm font-semibold tracking-tight text-[var(--sd-text-primary)] sm:text-[15px]">
+            <h2 className="truncate text-sm font-semibold tracking-tight text-[var(--sd-text-primary)] sm:text-[15px]">
               {title}
-            </h3>
+            </h2>
             {badge && (
               <span className="inline-flex items-center rounded-md bg-[var(--sd-bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--sd-text-secondary)]">
                 {badge}

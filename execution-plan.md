@@ -67,20 +67,58 @@
 - [x] Verify Vite production build (`npm run build`) succeeds
 - [x] Verify Storybook static build (`npm run build-storybook`) succeeds with all 17+ card stories
 - [x] Review responsiveness across mobile, tablet, and desktop viewports in Storybook
-- [ ] **Pause for user review before Phase 2**
+- [x] **Pause for user review before Phase 2**
 
 ---
 
-## Phase 2: Multipage Dashboard Layout & Navigation *(Planned — to be detailed after Phase 1 review)*
-- [ ] Define multipage information architecture (sidebar/top navigation, route structure)
-- [ ] Build responsive grid/bento layout system for composing cards onto pages
-- [ ] Assemble sample dashboard pages (e.g., Executive Overview, Product & Funnel, Infrastructure & Health, Revenue)
+## Phase 2: Page Architecture, Case Study, Synthetic Data & Demo Pages in Storybook
+
+### 2.1 Domain Case Study (`docs/case-study.md`)
+- [x] Finalize primary demo domain (**Smart Retail — Omnichannel Store & Supply Chain Intelligence**)
+- [x] Write `docs/case-study.md` documenting business context, personas (VP Retail Ops, Store Manager, E-Commerce Lead, Supply Chain Director), telemetry sources (POS, edge cameras, footfall sensors, mobile app, WMS), KPIs, and AI insight scenarios
+- [x] Map each of the 4 dashboard pages and 17 card templates to concrete retail metrics
+
+### 2.2 Page Architecture TypeScript Interfaces (`fe/src/types/page.ts`)
+- [x] Define `CardTemplateId` union mapping all 17 card templates to a central `CARD_REGISTRY`
+- [x] Define `IComponent` extending `IBaseCard` (`id`, `templateId`, `values`, `api`, `refreshIntervalSec?`)
+- [x] Define `IPageRow` (`id`, `title?`, `subtitle?`, `componentIds`, `flexWidthRatio`, `gap?`, `isCollapsible?`)
+- [x] Define `IPageLayout` (`id`, `name?`, `rowIds`)
+- [x] Define `ViewportRangeKey` (`':400'`, `'400:768'`, `'768:1200'`, `'1200:'`, etc.) and `IPage` (`id`, `slug`, `title`, `subtitle?`, `compositions`, `layouts`, `rows`, `components`)
+- [x] Add layout & ratio helpers (`resolveLayoutForWidth`, `parseFlexWidthRatio` → CSS Grid `fr` tracks)
+
+### 2.3 Page Rendering Engine & Batched API Data Orchestrator (`fe/src/components/page/`)
+- [x] Build `CardRenderer` component that resolves `templateId` from `CARD_REGISTRY` and merges `values` into `fields`
+- [x] Build `PageRowRenderer` using CSS Grid (`grid-template-columns` from `flexWidthRatio`) with optional section header and collapsible row support
+- [x] Build `PageRenderer` with responsive viewport detection (`ResizeObserver` / `window.innerWidth`) switching `IPageLayout` dynamically per `compositions`
+- [x] Build `batchResolvePageData` utility that groups page components by unique `api` URL, batches field requests, and injects resolved `values` into each `IComponent` (backed by synthetic JSON in Phase 2, ready for FastAPI in Phase 3)
+
+### 2.4 Deep Synthetic Data (`synthetic-data/`)
+- [x] Create `synthetic-data/` at repository root (structured so it can later seed Python/FastAPI DB)
+- [x] Generate realistic multi-store, multi-region retail datasets:
+  - `stores.json` (global flagship & regional stores, sq.ft, footfall, conversion, revenue, sensor health)
+  - `telemetry-hourly.json` (7×24 camera/footfall heatmap, queue wait times, edge device uptime)
+  - `ecommerce-funnel.json` (app/web conversion steps, device share, referral channels, cohort retention)
+  - `warehouse-inventory.json` (fulfillment SLAs, SKU stockout risks, restock activity feed, AI insights)
+- [x] Create JSON-driven `IPage` definitions for 4 complete Smart Retail pages (with responsive layouts for `:400`, `400:900`, `900:1200`, `1200:`)
+
+### 2.5 Multipage Shell & Demo Pages in Storybook
+- [x] Build lightweight `DashboardShell` (responsive sidebar/top-nav page switcher + Light/Dark toggle + simulated viewport indicator)
+- [x] Create Storybook stories for all 4 Smart Retail pages:
+  - **Page 1:** Executive Omnichannel Overview
+  - **Page 2:** In-Store Sensor & Footfall Intelligence
+  - **Page 3:** E-Commerce & Conversion Funnel
+  - **Page 4:** Warehouse & Inventory Operations
+- [x] Add interactive Storybook tests verifying responsive layout switching across viewports and batched data injection
+
+### 2.6 Phase 2 Verification & Review
+- [x] Verify TypeScript compilation (`tsc --noEmit`), Vite build (`npm run build`), and Storybook build (`npm run build-storybook`)
+- [x] Run Storybook tests (`npx storybook tools test run --changed`)
 - [ ] **Pause for user review before Phase 3**
 
 ---
 
-## Phase 3: Dynamic Data & Interactivity *(Planned — to be detailed after Phase 2 review)*
-- [ ] Global filter bar (date range, environment/segment filters)
-- [ ] Card configuration / JSON-driven page rendering from `IBaseCard` schemas
-- [ ] API / data-fetching layer and state management
+## Phase 3: Backend (Python + FastAPI) & Live Data Integration *(Planned — to be detailed after Phase 2 review)*
+- [ ] Scaffold Python + FastAPI backend (`be/`) and load `synthetic-data/` into database
+- [ ] Implement batched component-data API endpoints matching `IComponent.api` contracts
+- [ ] Connect `fe/` Page Data Orchestrator to live FastAPI endpoints + global filter bar
 - [ ] **Pause for user review**
