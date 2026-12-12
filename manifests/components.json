@@ -2518,6 +2518,145 @@
       ],
       "import": "import { SystemHealthCard } from './SystemHealthCard';"
     },
+    "components-page-smartretailpages": {
+      "id": "components-page-smartretailpages",
+      "path": "./src/components/page/SmartRetailPages.stories.tsx",
+      "name": "DashboardShell",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "DashboardShell",
+        "definedInFile": "src/components/page/DashboardShell.tsx",
+        "actualName": "DashboardShell",
+        "exportName": "DashboardShell",
+        "props": {
+          "pages": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "IPage"
+                }
+              ],
+              "raw": "IPage[]"
+            },
+            "description": ""
+          },
+          "initialSlug": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "fetcher": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(\n  request: IBatchedComponentRequest,\n) => Promise<BatchedComponentResponse>",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "IBatchedComponentRequest"
+                    },
+                    "name": "request"
+                  }
+                ],
+                "return": {
+                  "name": "Promise",
+                  "elements": [
+                    {
+                      "name": "Record",
+                      "elements": [
+                        {
+                          "name": "string"
+                        },
+                        {
+                          "name": "Record",
+                          "elements": [
+                            {
+                              "name": "string"
+                            },
+                            {
+                              "name": "unknown"
+                            }
+                          ],
+                          "raw": "Record<string, unknown>"
+                        }
+                      ],
+                      "raw": "Record<string, Record<string, unknown>>"
+                    }
+                  ],
+                  "raw": "Promise<BatchedComponentResponse>"
+                }
+              }
+            },
+            "description": ""
+          },
+          "forcedWidthPx": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": ""
+          },
+          "showDebugMeta": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-page-smartretailpages--executive-omnichannel-overview",
+          "name": "Executive Omnichannel Overview",
+          "snippet": "const ExecutiveOmnichannelOverview = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--in-store-sensor-intelligence",
+          "name": "In Store Sensor Intelligence",
+          "snippet": "const InStoreSensorIntelligence = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"store-intelligence\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--ecommerce-conversion-funnel",
+          "name": "Ecommerce Conversion Funnel",
+          "snippet": "const EcommerceConversionFunnel = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"ecommerce-funnel\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--warehouse-inventory-operations",
+          "name": "Warehouse Inventory Operations",
+          "snippet": "const WarehouseInventoryOperations = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"warehouse-inventory\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--mobile-composition-375-px",
+          "name": "Mobile Composition 375 Px",
+          "snippet": "const MobileComposition375px = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    forcedWidthPx={375}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--multipage-navigation-test",
+          "name": "Multipage Navigation Test",
+          "snippet": "const MultipageNavigationTest = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        }
+      ],
+      "import": "import { DashboardShell } from './DashboardShell';\nimport executiveOverviewJson from '../../../../synthetic-data/pages/executive-overview.json';\nimport storeIntelligenceJson from '../../../../synthetic-data/pages/store-intelligence.json';\nimport ecommerceFunnelJson from '../../../../synthetic-data/pages/ecommerce-funnel.json';\nimport warehouseInventoryJson from '../../../../synthetic-data/pages/warehouse-inventory.json';\nimport { syntheticBatchedFetcher } from '../../mocks/syntheticFetcher';"
+    },
     "example-button": {
       "id": "example-button",
       "path": "./src/stories/Button.stories.tsx",
@@ -2748,6 +2887,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 805
+    "durationMs": 576
   }
 }

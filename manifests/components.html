@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">21 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">20/21 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/21 without API description</a><span class="filter-pill ok" aria-disabled="true">41 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">22 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">21/22 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/22 without API description</a><span class="filter-pill ok" aria-disabled="true">47 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">6/47 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.8s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1488,6 +1488,230 @@ title: string</code></pre>
   </div>
 </article>
 <article
+  id="components-page-smartretailpages"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DashboardShell">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DashboardShell</h2>
+      <div class="badges">
+        <label for="c-5-components-page-smartretailpages-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-5-components-page-smartretailpages-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-components-page-smartretailpages-stories" class="badge ok as-toggle">6 stories · 6 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/page/SmartRetailPages.stories.tsx">components-page-smartretailpages · ./src/components/page/SmartRetailPages.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-components-page-smartretailpages-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-components-page-smartretailpages-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-components-page-smartretailpages-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/page/DashboardShell.tsx::DashboardShell</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>fetcher?: (
+  request: IBatchedComponentRequest,
+) =&gt; Promise&lt;BatchedComponentResponse&gt;
+
+forcedWidthPx?: number
+
+initialSlug?: string
+
+pages: IPage[]
+
+showDebugMeta?: boolean = true</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DashboardShell } from './DashboardShell';
+import executiveOverviewJson from '../../../../synthetic-data/pages/executive-overview.json';
+import storeIntelligenceJson from '../../../../synthetic-data/pages/store-intelligence.json';
+import ecommerceFunnelJson from '../../../../synthetic-data/pages/ecommerce-funnel.json';
+import warehouseInventoryJson from '../../../../synthetic-data/pages/warehouse-inventory.json';
+import { syntheticBatchedFetcher } from '../../mocks/syntheticFetcher';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Executive Omnichannel Overview</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const ExecutiveOmnichannelOverview = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;executive-overview&quot;
+    fetcher={syntheticBatchedFetcher}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Store Sensor Intelligence</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const InStoreSensorIntelligence = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;store-intelligence&quot;
+    fetcher={syntheticBatchedFetcher}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ecommerce Conversion Funnel</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const EcommerceConversionFunnel = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;ecommerce-funnel&quot;
+    fetcher={syntheticBatchedFetcher}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Warehouse Inventory Operations</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const WarehouseInventoryOperations = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;warehouse-inventory&quot;
+    fetcher={syntheticBatchedFetcher}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile Composition 375 Px</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const MobileComposition375px = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;executive-overview&quot;
+    fetcher={syntheticBatchedFetcher}
+    forcedWidthPx={375}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Multipage Navigation Test</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const MultipageNavigationTest = () =&gt; (
+  &lt;DashboardShell
+    pages={[
+      executiveOverviewJson as unknown as IPage,
+      storeIntelligenceJson as unknown as IPage,
+      ecommerceFunnelJson as unknown as IPage,
+      warehouseInventoryJson as unknown as IPage,
+    ]}
+    initialSlug=&quot;executive-overview&quot;
+    fetcher={syntheticBatchedFetcher}
+    showDebugMeta
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `IPage` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-cards-datatablecard"
   class="card 
   no-error
@@ -1502,9 +1726,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataTableCard</h2>
       <div class="badges">
-        <label for="c-5-components-cards-datatablecard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-5-components-cards-datatablecard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-components-cards-datatablecard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-6-components-cards-datatablecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-6-components-cards-datatablecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-components-cards-datatablecard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1517,11 +1741,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-components-cards-datatablecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-components-cards-datatablecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-components-cards-datatablecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-components-cards-datatablecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-components-cards-datatablecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-components-cards-datatablecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1664,9 +1888,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DonutPieChartCard</h2>
       <div class="badges">
-        <label for="c-6-components-cards-donutpiechartcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-6-components-cards-donutpiechartcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-components-cards-donutpiechartcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-7-components-cards-donutpiechartcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-7-components-cards-donutpiechartcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-components-cards-donutpiechartcard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1679,11 +1903,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-components-cards-donutpiechartcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-components-cards-donutpiechartcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-cards-donutpiechartcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-components-cards-donutpiechartcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-components-cards-donutpiechartcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-components-cards-donutpiechartcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1825,9 +2049,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FunnelCard</h2>
       <div class="badges">
-        <label for="c-7-components-cards-funnelcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-7-components-cards-funnelcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-components-cards-funnelcard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-components-cards-funnelcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-8-components-cards-funnelcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-components-cards-funnelcard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1840,11 +2064,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-components-cards-funnelcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-components-cards-funnelcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-cards-funnelcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-components-cards-funnelcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-cards-funnelcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-cards-funnelcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1953,9 +2177,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Header</h2>
       <div class="badges">
-        <label for="c-8-example-header-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-8-example-header-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-example-header-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-9-example-header-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-9-example-header-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-example-header-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -1968,11 +2192,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-example-header-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-example-header-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-example-header-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-example-header-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-example-header-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-example-header-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2069,9 +2293,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HeatmapMatrixCard</h2>
       <div class="badges">
-        <label for="c-9-components-cards-heatmapmatrixcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-9-components-cards-heatmapmatrixcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-components-cards-heatmapmatrixcard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-components-cards-heatmapmatrixcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-10-components-cards-heatmapmatrixcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-components-cards-heatmapmatrixcard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2084,11 +2308,11 @@ import { fn } from 'storybook/test';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-9-components-cards-heatmapmatrixcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-components-cards-heatmapmatrixcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-components-cards-heatmapmatrixcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-components-cards-heatmapmatrixcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-components-cards-heatmapmatrixcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-components-cards-heatmapmatrixcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2220,9 +2444,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> InsightCalloutCard</h2>
       <div class="badges">
-        <label for="c-10-components-cards-insightcalloutcard-props" class="badge ok as-toggle">12 prop types</label>
-        <label for="c-10-components-cards-insightcalloutcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-components-cards-insightcalloutcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-11-components-cards-insightcalloutcard-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-11-components-cards-insightcalloutcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-components-cards-insightcalloutcard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2235,11 +2459,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-components-cards-insightcalloutcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-components-cards-insightcalloutcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-cards-insightcalloutcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-components-cards-insightcalloutcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-cards-insightcalloutcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-cards-insightcalloutcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2381,9 +2605,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> KpiMetricCard</h2>
       <div class="badges">
-        <label for="c-11-components-cards-kpimetriccard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-11-components-cards-kpimetriccard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-cards-kpimetriccard-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-12-components-cards-kpimetriccard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-12-components-cards-kpimetriccard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-components-cards-kpimetriccard-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2396,11 +2620,11 @@ import { fn } from 'storybook/test';</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-components-cards-kpimetriccard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-components-cards-kpimetriccard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-cards-kpimetriccard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-components-cards-kpimetriccard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-cards-kpimetriccard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-cards-kpimetriccard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2616,9 +2840,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LineAreaChartCard</h2>
       <div class="badges">
-        <label for="c-12-components-cards-lineareachartcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-12-components-cards-lineareachartcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-components-cards-lineareachartcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-13-components-cards-lineareachartcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-13-components-cards-lineareachartcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-components-cards-lineareachartcard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2631,11 +2855,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-components-cards-lineareachartcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-components-cards-lineareachartcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-components-cards-lineareachartcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-components-cards-lineareachartcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-components-cards-lineareachartcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-components-cards-lineareachartcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2802,9 +3026,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MultiMetricCard</h2>
       <div class="badges">
-        <label for="c-13-components-cards-multimetriccard-props" class="badge ok as-toggle">12 prop types</label>
-        <label for="c-13-components-cards-multimetriccard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-components-cards-multimetriccard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-14-components-cards-multimetriccard-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-14-components-cards-multimetriccard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-components-cards-multimetriccard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -2817,11 +3041,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-components-cards-multimetriccard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-components-cards-multimetriccard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-cards-multimetriccard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-components-cards-multimetriccard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-components-cards-multimetriccard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-cards-multimetriccard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3000,8 +3224,8 @@ title: string</code></pre>
       <h2><span class="status-dot dot-ok"></span> Page</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-14-example-page-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-example-page-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-15-example-page-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-example-page-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3014,8 +3238,8 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-14-example-page-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-example-page-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-example-page-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-example-page-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -3084,9 +3308,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressGoalCard</h2>
       <div class="badges">
-        <label for="c-15-components-cards-progressgoalcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-15-components-cards-progressgoalcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-components-cards-progressgoalcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-16-components-cards-progressgoalcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-16-components-cards-progressgoalcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-components-cards-progressgoalcard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3099,11 +3323,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-components-cards-progressgoalcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-components-cards-progressgoalcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-components-cards-progressgoalcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-components-cards-progressgoalcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-components-cards-progressgoalcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-components-cards-progressgoalcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3250,9 +3474,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadialGaugeCard</h2>
       <div class="badges">
-        <label for="c-16-components-cards-radialgaugecard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-16-components-cards-radialgaugecard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-cards-radialgaugecard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-17-components-cards-radialgaugecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-17-components-cards-radialgaugecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-components-cards-radialgaugecard-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3265,11 +3489,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-components-cards-radialgaugecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-components-cards-radialgaugecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-components-cards-radialgaugecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-components-cards-radialgaugecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-components-cards-radialgaugecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-components-cards-radialgaugecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3411,9 +3635,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RankedBreakdownCard</h2>
       <div class="badges">
-        <label for="c-17-components-cards-rankedbreakdowncard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-17-components-cards-rankedbreakdowncard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-components-cards-rankedbreakdowncard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-18-components-cards-rankedbreakdowncard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-18-components-cards-rankedbreakdowncard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-components-cards-rankedbreakdowncard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3426,11 +3650,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-components-cards-rankedbreakdowncard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-components-cards-rankedbreakdowncard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-components-cards-rankedbreakdowncard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-components-cards-rankedbreakdowncard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-components-cards-rankedbreakdowncard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-components-cards-rankedbreakdowncard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3539,9 +3763,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ScatterBubbleCard</h2>
       <div class="badges">
-        <label for="c-18-components-cards-scatterbubblecard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-18-components-cards-scatterbubblecard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-components-cards-scatterbubblecard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-19-components-cards-scatterbubblecard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-19-components-cards-scatterbubblecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-components-cards-scatterbubblecard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3554,11 +3778,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-18-components-cards-scatterbubblecard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-components-cards-scatterbubblecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-components-cards-scatterbubblecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-components-cards-scatterbubblecard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-components-cards-scatterbubblecard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-components-cards-scatterbubblecard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3673,9 +3897,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SparklineListCard</h2>
       <div class="badges">
-        <label for="c-19-components-cards-sparklinelistcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-19-components-cards-sparklinelistcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-components-cards-sparklinelistcard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-20-components-cards-sparklinelistcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-20-components-cards-sparklinelistcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-components-cards-sparklinelistcard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3688,11 +3912,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-components-cards-sparklinelistcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-components-cards-sparklinelistcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-components-cards-sparklinelistcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-components-cards-sparklinelistcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-components-cards-sparklinelistcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-components-cards-sparklinelistcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3857,9 +4081,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SystemHealthCard</h2>
       <div class="badges">
-        <label for="c-20-components-cards-systemhealthcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-20-components-cards-systemhealthcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-components-cards-systemhealthcard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-21-components-cards-systemhealthcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-21-components-cards-systemhealthcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-components-cards-systemhealthcard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3872,11 +4096,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-components-cards-systemhealthcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-components-cards-systemhealthcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-components-cards-systemhealthcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-components-cards-systemhealthcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-components-cards-systemhealthcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-components-cards-systemhealthcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
