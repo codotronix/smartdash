@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --sd-bg-canvas: #f6f7f9;
+  --sd-bg-card: #ffffff;
+  --sd-bg-subtle: #f1f3f6;
+  --sd-bg-hover: #f8fafc;
+  --sd-border: #e2e5eb;
+  --sd-border-strong: #cdd2dc;
+
+  --sd-text-primary: #111827;
+  --sd-text-secondary: #4b5563;
+  --sd-text-muted: #6b7280;
+
+  --sd-accent: #2563eb;
+  --sd-accent-hover: #1d4ed8;
+  --sd-accent-soft: rgba(37, 99, 235, 0.1);
+
+  --sd-positive: #047857;
+  --sd-positive-soft: rgba(4, 120, 87, 0.1);
+  --sd-negative: #b91c1c;
+  --sd-negative-soft: rgba(185, 28, 28, 0.1);
+  --sd-warning: #92400e;
+  --sd-warning-soft: rgba(180, 83, 9, 0.12);
+  --sd-info: #0369a1;
+  --sd-info-soft: rgba(3, 105, 161, 0.1);
+
+  --sd-chart-1: #2563eb;
+  --sd-chart-2: #0ea5e9;
+  --sd-chart-3: #10b981;
+  --sd-chart-4: #8b5cf6;
+  --sd-chart-5: #f59e0b;
+  --sd-chart-6: #ec4899;
+
+  --sd-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.03);
+  --sd-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sd-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --sd-bg-canvas: #0b0e14;
+  --sd-bg-card: #121721;
+  --sd-bg-subtle: #19202e;
+  --sd-bg-hover: #1e2738;
+  --sd-border: #232c3d;
+  --sd-border-strong: #323e54;
+
+  --sd-text-primary: #f3f4f6;
+  --sd-text-secondary: #9ca3af;
+  --sd-text-muted: #6b7280;
+
+  --sd-accent: #3b82f6;
+  --sd-accent-hover: #60a5fa;
+  --sd-accent-soft: rgba(59, 130, 246, 0.15);
+
+  --sd-positive: #34d399;
+  --sd-positive-soft: rgba(52, 211, 153, 0.14);
+  --sd-negative: #f87171;
+  --sd-negative-soft: rgba(248, 113, 113, 0.14);
+  --sd-warning: #fbbf24;
+  --sd-warning-soft: rgba(251, 191, 36, 0.14);
+  --sd-info: #38bdf8;
+  --sd-info-soft: rgba(56, 189, 248, 0.14);
+
+  --sd-chart-1: #3b82f6;
+  --sd-chart-2: #38bdf8;
+  --sd-chart-3: #34d399;
+  --sd-chart-4: #a78bfa;
+  --sd-chart-5: #fbbf24;
+  --sd-chart-6: #f472b6;
+
+  --sd-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sd-font-sans);
+  background-color: var(--sd-bg-canvas);
+  color: var(--sd-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
