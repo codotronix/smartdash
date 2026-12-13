@@ -1,6 +1,122 @@
 {
   "v": 0,
   "components": {
+    "components-auth-signinpage": {
+      "id": "components-auth-signinpage",
+      "path": "./src/components/auth/SignInPage.stories.tsx",
+      "name": "SignInPage",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "SignInPage",
+        "definedInFile": "src/components/auth/SignInPage.tsx",
+        "actualName": "SignInPage",
+        "exportName": "SignInPage",
+        "props": {
+          "demoUsers": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "IDemoUser"
+                }
+              ],
+              "raw": "IDemoUser[]"
+            },
+            "description": ""
+          },
+          "onSignIn": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(email: string, password: string) => Promise<void> | void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "email"
+                  },
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "password"
+                  }
+                ],
+                "return": {
+                  "name": "union",
+                  "raw": "Promise<void> | void",
+                  "elements": [
+                    {
+                      "name": "Promise",
+                      "elements": [
+                        {
+                          "name": "void"
+                        }
+                      ],
+                      "raw": "Promise<void>"
+                    },
+                    {
+                      "name": "void"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-auth-signinpage--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SignInPage\n    demoUsers={[\n      { id: 'usr-ceo', email: 'maya.lin@aether.retail', name: 'Maya Lin', title: 'Global CEO', role: 'executive', assignedCountry: null, assignedStoreId: null },\n      { id: 'usr-us-mgr', email: 'elena.rostova@aether.retail', name: 'Elena Rostova', title: 'US Country Director', role: 'country_manager', assignedCountry: 'US', assignedStoreId: null },\n      { id: 'usr-de-mgr', email: 'marcus.weber@aether.retail', name: 'Marcus Weber', title: 'Germany Country Director', role: 'country_manager', assignedCountry: 'DE', assignedStoreId: null },\n      { id: 'usr-nyc-mgr', email: 'claire.vance@aether.retail', name: 'Claire Vance', title: 'Store Manager · NYC SoHo', role: 'store_manager', assignedCountry: 'US', assignedStoreId: 'us-nyc-soho' },\n      { id: 'usr-tok-mgr', email: 'kenji.sato@aether.retail', name: 'Kenji Sato', title: 'Store Manager · Tokyo Shibuya', role: 'store_manager', assignedCountry: 'JP', assignedStoreId: 'jp-tok-shibuya' },\n    ]}\n    onSignIn={fn()}\n  />\n);"
+        },
+        {
+          "id": "components-auth-signinpage--with-auth-error",
+          "name": "With Auth Error",
+          "snippet": "const WithAuthError = () => (\n  <SignInPage\n    demoUsers={[\n      { id: 'usr-ceo', email: 'maya.lin@aether.retail', name: 'Maya Lin', title: 'Global CEO', role: 'executive', assignedCountry: null, assignedStoreId: null },\n      { id: 'usr-us-mgr', email: 'elena.rostova@aether.retail', name: 'Elena Rostova', title: 'US Country Director', role: 'country_manager', assignedCountry: 'US', assignedStoreId: null },\n      { id: 'usr-de-mgr', email: 'marcus.weber@aether.retail', name: 'Marcus Weber', title: 'Germany Country Director', role: 'country_manager', assignedCountry: 'DE', assignedStoreId: null },\n      { id: 'usr-nyc-mgr', email: 'claire.vance@aether.retail', name: 'Claire Vance', title: 'Store Manager · NYC SoHo', role: 'store_manager', assignedCountry: 'US', assignedStoreId: 'us-nyc-soho' },\n      { id: 'usr-tok-mgr', email: 'kenji.sato@aether.retail', name: 'Kenji Sato', title: 'Store Manager · Tokyo Shibuya', role: 'store_manager', assignedCountry: 'JP', assignedStoreId: 'jp-tok-shibuya' },\n    ]}\n    error=\"Invalid email or password\"\n    onSignIn={fn()}\n  />\n);"
+        }
+      ],
+      "import": "import { SignInPage } from './SignInPage';\nimport { fn } from 'storybook/test';"
+    },
     "components-base-basecard": {
       "id": "components-base-basecard",
       "path": "./src/components/base/BaseCard.stories.tsx",
@@ -2734,6 +2850,21 @@
               }
             },
             "description": ""
+          },
+          "onSignOut": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
           }
         }
       },
@@ -2752,6 +2883,215 @@
         }
       ],
       "import": "import { AppHeader } from './AppHeader';\nimport { fn } from 'storybook/test';"
+    },
+    "components-chrome-globalfilterbar": {
+      "id": "components-chrome-globalfilterbar",
+      "path": "./src/components/chrome/GlobalFilterBar.stories.tsx",
+      "name": "GlobalFilterBar",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "GlobalFilterBar",
+        "definedInFile": "src/components/chrome/GlobalFilterBar.tsx",
+        "actualName": "GlobalFilterBar",
+        "exportName": "GlobalFilterBar",
+        "props": {
+          "dateRange": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "'7D' | '30D' | '90D' | '6M'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'7D'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'30D'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'90D'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'6M'"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onDateRangeChange": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(next: DateRangeKey) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "'7D' | '30D' | '90D' | '6M'",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'7D'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'30D'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'90D'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'6M'"
+                        }
+                      ]
+                    },
+                    "name": "next"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "countryCode": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onCountryChange": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(next: string | null) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "string | null",
+                      "elements": [
+                        {
+                          "name": "string"
+                        },
+                        {
+                          "name": "null"
+                        }
+                      ]
+                    },
+                    "name": "next"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "storeId": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onStoreChange": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(next: string | null) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "string | null",
+                      "elements": [
+                        {
+                          "name": "string"
+                        },
+                        {
+                          "name": "null"
+                        }
+                      ]
+                    },
+                    "name": "next"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "scopeOptions": {
+            "required": false,
+            "tsType": {
+              "name": "IScopeOptions"
+            },
+            "description": ""
+          },
+          "user": {
+            "required": false,
+            "tsType": {
+              "name": "IUser"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-chrome-globalfilterbar--executive-global-drill-down",
+          "name": "Executive Global Drill Down",
+          "snippet": "const ExecutiveGlobalDrillDown = () => (\n  <GlobalFilterBar\n    dateRange=\"30D\"\n    countryCode={null}\n    storeId={null}\n    scopeOptions={{\n      canSelectCountry: true,\n      canSelectStore: true,\n      countries: [\n        { code: 'US', name: 'United States', region: 'North America' },\n        { code: 'DE', name: 'Germany', region: 'Europe' },\n      ],\n      stores: [\n        { id: 'us-nyc-soho', name: 'NYC SoHo Flagship', countryCode: 'US', city: 'New York', format: 'Flagship' },\n        { id: 'de-ber-mitte', name: 'Berlin Mitte', countryCode: 'DE', city: 'Berlin', format: 'Flagship' },\n      ],\n    }}\n    onDateRangeChange={fn()}\n    onCountryChange={fn()}\n    onStoreChange={fn()}\n  />\n);"
+        },
+        {
+          "id": "components-chrome-globalfilterbar--country-manager-locked",
+          "name": "Country Manager Locked",
+          "snippet": "const CountryManagerLocked = () => (\n  <GlobalFilterBar\n    dateRange=\"30D\"\n    countryCode=\"US\"\n    storeId={null}\n    scopeOptions={{\n      canSelectCountry: false,\n      canSelectStore: true,\n      countries: [\n        { code: 'US', name: 'United States', region: 'North America' },\n        { code: 'DE', name: 'Germany', region: 'Europe' },\n      ],\n      stores: [\n        { id: 'us-nyc-soho', name: 'NYC SoHo Flagship', countryCode: 'US', city: 'New York', format: 'Flagship' },\n        { id: 'de-ber-mitte', name: 'Berlin Mitte', countryCode: 'DE', city: 'Berlin', format: 'Flagship' },\n      ],\n    }}\n    onDateRangeChange={fn()}\n    onCountryChange={fn()}\n    onStoreChange={fn()}\n  />\n);"
+        },
+        {
+          "id": "components-chrome-globalfilterbar--store-manager-locked",
+          "name": "Store Manager Locked",
+          "snippet": "const StoreManagerLocked = () => (\n  <GlobalFilterBar\n    dateRange=\"7D\"\n    countryCode=\"US\"\n    storeId=\"us-nyc-soho\"\n    scopeOptions={{\n      canSelectCountry: false,\n      canSelectStore: false,\n      countries: [{ code: 'US', name: 'United States', region: 'North America' }],\n      stores: [{ id: 'us-nyc-soho', name: 'NYC SoHo Flagship', countryCode: 'US', city: 'New York', format: 'Flagship' }],\n    }}\n    onDateRangeChange={fn()}\n    onCountryChange={fn()}\n    onStoreChange={fn()}\n  />\n);"
+        }
+      ],
+      "import": "import { GlobalFilterBar } from './GlobalFilterBar';\nimport { fn } from 'storybook/test';"
     },
     "components-page-smartretailpages": {
       "id": "components-page-smartretailpages",
@@ -2901,6 +3241,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 821
+    "durationMs": 898
   }
 }
