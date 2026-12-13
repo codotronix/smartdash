@@ -2,7 +2,8 @@
 
 **A config-driven, JSON-backed multipage analytics platform** — compose responsive executive, operational, and telemetry dashboards from 17+ typed card templates, viewport-aware layouts, and batched API endpoints.
 
-[![Live App](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github)](https://codotronix.github.io/smartdash/)
+[![Full-Stack Live](https://img.shields.io/badge/Live%20Full--Stack-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://smartdash-nfg8.onrender.com/)
+[![Live App](https://img.shields.io/badge/Static%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github)](https://codotronix.github.io/smartdash/)
 [![Storybook](https://img.shields.io/badge/Storybook-11-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://codotronix.github.io/smartdash/storybook/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/codotronix/smartdash/deploy-storybook.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/codotronix/smartdash/actions/workflows/deploy-storybook.yml)
 [![FE Coverage](https://img.shields.io/badge/FE%20Coverage-86.6%25-10b981?style=for-the-badge&logo=vitest&logoColor=white)](#quick-start)
@@ -17,7 +18,9 @@
 
 ## Live Showcase
 
-- **Standalone Config-Driven App:** [https://codotronix.github.io/smartdash/](https://codotronix.github.io/smartdash/)
+- **Full-Stack App (FastAPI + SQLite + RBAC + 6-Month Telemetry):** [https://smartdash-nfg8.onrender.com/](https://smartdash-nfg8.onrender.com/)
+  *(Sign in with any quick-launch persona — Global CEO, Country Director, or Store Manager — or explore API docs at `/docs`)*
+- **Static Frontend Showcase (GitHub Pages):** [https://codotronix.github.io/smartdash/](https://codotronix.github.io/smartdash/)
 - **Interactive Card & Page Storybook:** [https://codotronix.github.io/smartdash/storybook/](https://codotronix.github.io/smartdash/storybook/)
 
 ---
