@@ -113,12 +113,46 @@
 ### 2.6 Phase 2 Verification & Review
 - [x] Verify TypeScript compilation (`tsc --noEmit`), Vite build (`npm run build`), and Storybook build (`npm run build-storybook`)
 - [x] Run Storybook tests (`npx storybook tools test run --changed`)
-- [ ] **Pause for user review before Phase 3**
+- [x] **Pause for user review before Phase 3**
 
 ---
 
-## Phase 3: Backend (Python + FastAPI) & Live Data Integration *(Planned — to be detailed after Phase 2 review)*
+## Phase 3: Config-Driven Architecture, Global Chrome & Standalone App
+
+### 3.1 Global Config TypeScript Interfaces (`fe/src/types/global.ts`)
+- [x] Define `INavItem` (`id`, `title`, `type: 'link' | 'callbackFn' | 'nesting'`, `value`, `data`, `icon?`, `badge?`) with JSON-serializable callback key support
+- [x] Define `IHeader` (`logoSVG?`, `brandTitle?`, `showSearchbar?`, `nav`, `start`)
+- [x] Define `IFooter` (`links`, `copyrightInfo?`)
+- [x] Define `IUser` (`name`, `avatar`, `role`, `preferences`)
+- [x] Define `IGlobalElements` (`header`, `footer`, `user?`)
+
+### 3.2 Header & Footer Components + Storybook Stories (`fe/src/components/chrome/`)
+- [x] Build `AppHeader` supporting custom/default SVG logo, top-level & nested (`nesting`) nav dropdowns, active item highlight, optional search bar, Light/Dark theme toggle, user profile chip, and responsive mobile menu
+- [x] Build `AppFooter` supporting footer `NavItem[]` links and copyright text
+- [x] Create Storybook stories for `AppHeader` and `AppFooter` covering nested menus, searchbar on/off, mobile drawer, and interactive `play` tests
+
+### 3.3 Memory-Safe 3-Step Config Orchestrator (`AbortController`)
+- [x] Update `batchResolvePageData` and `PageRenderer` to accept `AbortSignal` and `isDataLoading` (painting component skeleton loaders immediately after Call 2 returns while Call 3 is in-flight)
+- [x] Build `useSmartDashApp` / `configApi` service implementing the 3-step boot & navigation flow:
+  1. Fetch `IGlobalElements` → resolve `start` `NavItemId` (recursively if nested)
+  2. Fetch `IPage` JSON structure (aborting any previous in-flight page or component calls)
+  3. Paint page with card skeletons, then batch-fetch component data per unique `api` URL (with `AbortController` cancellation on rapid nav clicks and unmount)
+
+### 3.4 Mock API JSONs & Standalone Vite App (`fe/src/App.tsx`)
+- [x] Create `synthetic-data/global-elements.json` simulating the `/api/v1/global-elements` response (with nested nav, links, user profile, and footer)
+- [x] Wire `fe/src/mocks/mockConfigApi.ts` with realistic simulated network latency & `AbortSignal` support for `global-elements`, `pages/:pageId`, and batched component endpoints
+- [x] Build the full standalone JSON-driven React application in `fe/src/App.tsx` (and `fe/index.html` title/favicon)
+- [x] Verify the live app via `npm run dev` / `npm run preview`
+
+### 3.5 Phase 3 Verification & Review
+- [x] Verify TypeScript (`tsc --noEmit`), Vite build (`npm run build`), and Storybook build (`npm run build-storybook`)
+- [x] Run Storybook story tests (`npx storybook tools test run --changed`)
+- [ ] **Pause for user review before Phase 4**
+
+---
+
+## Phase 4: Backend (Python + FastAPI) & Live Data Integration *(Planned — to be detailed after Phase 3 review)*
 - [ ] Scaffold Python + FastAPI backend (`be/`) and load `synthetic-data/` into database
-- [ ] Implement batched component-data API endpoints matching `IComponent.api` contracts
-- [ ] Connect `fe/` Page Data Orchestrator to live FastAPI endpoints + global filter bar
+- [ ] Implement `/api/v1/global-elements`, `/api/v1/pages/{page_id}`, and batched component-data endpoints
+- [ ] Connect `fe/` config orchestrator to live FastAPI endpoints + global filter bar
 - [ ] **Pause for user review**

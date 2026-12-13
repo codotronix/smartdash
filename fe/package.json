@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:gh-pages": "npm run build && npm run build-storybook && rm -rf dist/storybook && cp -r storybook-static dist/storybook && touch dist/.nojekyll",
+    "deploy:gh-pages": "npm run build:gh-pages && npx --yes gh-pages -d dist --dotfiles"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",

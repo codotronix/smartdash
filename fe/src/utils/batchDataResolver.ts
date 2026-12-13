@@ -7,6 +7,7 @@ import type {
 
 export type BatchedDataFetcher = (
   request: IBatchedComponentRequest,
+  signal?: AbortSignal,
 ) => Promise<BatchedComponentResponse>;
 
 /**
@@ -34,15 +35,20 @@ export function buildBatchedRequests(page: IPage): IBatchedComponentRequest[] {
 }
 
 /**
- * Executes all batched API requests in parallel and injects the returned values
- * into each component's `values` map.
+ * Executes all batched API requests in parallel (respecting AbortSignal) and injects
+ * the returned values into each component's `values` map.
  */
 export async function batchResolvePageData(
   page: IPage,
   fetcher: BatchedDataFetcher,
+  signal?: AbortSignal,
 ): Promise<Record<string, IComponent>> {
   const requests = buildBatchedRequests(page);
-  const responses = await Promise.all(requests.map((req) => fetcher(req)));
+  const responses = await Promise.all(requests.map((req) => fetcher(req, signal)));
+
+  if (signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
 
   const mergedByComponentId: BatchedComponentResponse = {};
   for (const res of responses) {
@@ -55,12 +61,13 @@ export async function batchResolvePageData(
     nextComponents[id] = incomingValues
       ? {
           ...comp,
+          isLoading: false,
           values: {
             ...comp.values,
             ...incomingValues,
           },
         }
-      : comp;
+      : { ...comp, isLoading: false };
   }
 
   return nextComponents;

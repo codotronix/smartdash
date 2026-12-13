@@ -12,17 +12,28 @@ export interface PageRendererProps {
   page: IPage;
   /**
    * Optional fixed viewport width (in px) for testing responsive compositions in Storybook.
-   * When omitted, automatically measures the container width via ResizeObserver.
    */
   forcedWidthPx?: number;
   /**
-   * Optional custom batched fetcher (defaults to synthetic/default values).
+   * Optional custom batched fetcher. When provided, PageRenderer fetches component values
+   * with AbortController cancellation on page change or unmount.
    */
   fetcher?: BatchedDataFetcher;
   /**
    * Shows a subtle bar displaying active viewport range, layout ID, and batched API count.
    */
   showDebugMeta?: boolean;
+}
+
+function withSkeletonLoading(
+  components: Record<string, IComponent>,
+  isLoading: boolean,
+): Record<string, IComponent> {
+  const next: Record<string, IComponent> = {};
+  for (const [id, comp] of Object.entries(components)) {
+    next[id] = { ...comp, isLoading };
+  }
+  return next;
 }
 
 export const PageRenderer: React.FC<PageRendererProps> = ({
@@ -33,10 +44,10 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [measuredWidth, setMeasuredWidth] = useState<number>(forcedWidthPx ?? 1280);
-  const [resolvedComponents, setResolvedComponents] = useState<Record<string, IComponent>>(
-    page.components,
+  const [resolvedComponents, setResolvedComponents] = useState<Record<string, IComponent>>(() =>
+    fetcher ? withSkeletonLoading(page.components, true) : page.components,
   );
-  const [isSyncing, setIsSyncing] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(Boolean(fetcher));
 
   useEffect(() => {
     if (forcedWidthPx !== undefined) {
@@ -59,22 +70,45 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
   }, [forcedWidthPx]);
 
   useEffect(() => {
-    let cancelled = false;
-    setResolvedComponents(page.components);
+    if (!fetcher) {
+      setResolvedComponents(page.components);
+      setIsSyncing(false);
+      return;
+    }
 
-    if (!fetcher) return;
-
+    const controller = new AbortController();
+    // Paint page immediately with component skeletons while batched data is in-flight
+    setResolvedComponents(withSkeletonLoading(page.components, true));
     setIsSyncing(true);
-    batchResolvePageData(page, fetcher)
+
+    batchResolvePageData(page, fetcher, controller.signal)
       .then((hydrated) => {
-        if (!cancelled) setResolvedComponents(hydrated);
+        if (!controller.signal.aborted) {
+          setResolvedComponents(hydrated);
+        }
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        if (!controller.signal.aborted) {
+          const message = err instanceof Error ? err.message : 'Failed to load component data';
+          const errored: Record<string, IComponent> = {};
+          for (const [id, comp] of Object.entries(page.components)) {
+            errored[id] = { ...comp, isLoading: false, error: message };
+          }
+          setResolvedComponents(errored);
+        }
       })
       .finally(() => {
-        if (!cancelled) setIsSyncing(false);
+        if (!controller.signal.aborted) {
+          setIsSyncing(false);
+        }
       });
 
     return () => {
-      cancelled = true;
+      // Cancel all in-flight component calls on page switch or unmount
+      controller.abort();
     };
   }, [page, fetcher]);
 
@@ -116,7 +150,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
             </span>
             <span className="rounded border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-2 py-0.5">
               Batched APIs: {batchedPlan.length}
-              {isSyncing ? ' (syncing...)' : ''}
+              {isSyncing ? ' (loading...)' : ''}
             </span>
           </div>
         )}

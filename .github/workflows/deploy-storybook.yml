@@ -1,4 +1,4 @@
-name: Deploy Storybook to GitHub Pages
+name: Deploy App and Storybook to GitHub Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'fe/**'
+      - 'synthetic-data/**'
       - '.github/workflows/deploy-storybook.yml'
   workflow_dispatch:
 
@@ -33,15 +34,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build Main App
+        run: npm run build
+
       - name: Build Storybook
         run: npm run build-storybook
 
-      - name: Add .nojekyll
-        run: touch storybook-static/.nojekyll
+      - name: Combine App and Storybook into dist/
+        run: |
+          rm -rf dist/storybook
+          cp -r storybook-static dist/storybook
+          touch dist/.nojekyll
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: fe/storybook-static
+          publish_dir: fe/dist
           publish_branch: gh-pages
