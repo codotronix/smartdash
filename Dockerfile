@@ -38,14 +38,17 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM python:3.12-slim AS runtime
 
 RUN groupadd --system smartdash \
-    && useradd --system --gid smartdash --create-home smartdash
+    && useradd --system --gid smartdash --create-home smartdash \
+    && mkdir -p /app/be/data \
+    && chown -R smartdash:smartdash /app/be
 
 WORKDIR /app/be
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/be/.venv/bin:$PATH" \
-    STATIC_DIR="/app/be/static"
+    STATIC_DIR="/app/be/static" \
+    DATABASE_PATH="/app/be/data/smartdash.db"
 
 COPY --from=be-builder --chown=smartdash:smartdash /app/be/.venv /app/be/.venv
 COPY --from=be-builder --chown=smartdash:smartdash /app/be/app /app/be/app
@@ -55,6 +58,6 @@ USER smartdash
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+    CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\", \"8000\")}/health')"
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
