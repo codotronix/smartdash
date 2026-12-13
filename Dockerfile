@@ -11,6 +11,7 @@ RUN --mount=type=cache,target=/root/.npm \
     npm ci
 
 COPY fe/ ./
+COPY synthetic-data /app/synthetic-data
 RUN npm run build
 
 # ------------------------------------------------------------------------------
