@@ -1,7 +1,10 @@
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.database import SessionLocal
 from app.routers import auth, config, retail
@@ -42,3 +45,8 @@ app.include_router(retail.router)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+_static_dir = Path(os.getenv("STATIC_DIR", str(Path(__file__).resolve().parent.parent / "static")))
+if _static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=_static_dir, html=True), name="frontend")

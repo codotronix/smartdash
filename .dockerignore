@@ -1,0 +1,27 @@
+.git
+.github
+.agents
+.claude
+.DS_Store
+README.md
+execution-plan.md
+first-prompt.md
+prompts
+docs
+synthetic-data
+
+# Frontend exclusions
+fe/node_modules
+fe/dist
+fe/storybook-static
+fe/coverage
+fe/.vitest
+fe/public/mock-api
+
+# Backend exclusions
+be/.venv
+be/__pycache__
+be/**/__pycache__
+be/*.db
+be/.pytest_cache
+be/.coverage
