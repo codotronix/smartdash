@@ -1,3 +1,9 @@
+# SmartDash Agent Guidelines
+
+Before making any code, UI, or architectural changes in this repository, read:
+- **[docs/visual-guide.md](docs/visual-guide.md)** — Design tokens, Light/Dark theme rules, typography (`tabular-nums`), `BaseCard` shell, accessibility standards, and Storybook conventions.
+- **[docs/architecture.md](docs/architecture.md)** — Config-driven JSON architecture (`IGlobalElements`, `IPage`, `IComponent`), 3-step boot flow, batched API resolution, and `AbortController` lifecycle.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
