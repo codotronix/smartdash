@@ -1,4 +1,5 @@
 import type { IBaseCard, ICardField } from './card';
+import type { DateRangeKey } from './global';
 
 export type CardTemplateId =
   | 'kpi-metric'
@@ -86,11 +87,20 @@ export interface IPage {
   components: Record<string, IComponent>;
 }
 
+export interface IRetailFilterParams {
+  dateRange: DateRangeKey;
+  countryCode?: string | null;
+  storeId?: string | null;
+}
+
 /**
  * Batched API request payload sent by the Page Data Orchestrator per unique `api` URL.
  */
 export interface IBatchedComponentRequest {
   api: string;
+  dateRange?: DateRangeKey;
+  countryCode?: string | null;
+  storeId?: string | null;
   components: Array<{
     componentId: string;
     templateId: CardTemplateId;

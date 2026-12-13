@@ -1,5 +1,7 @@
 export type NavItemType = 'link' | 'callbackFn' | 'nesting';
 
+export type DateRangeKey = '7D' | '30D' | '90D' | '6M';
+
 /**
  * Callback handler provided by the frontend app, invoked with the NavItem's id and extra data.
  */
@@ -34,17 +36,54 @@ export interface IFooter {
 }
 
 export interface IUser {
+  id?: string;
+  email?: string;
   name: string;
   avatar: string;
   role: string;
+  roleKey?: 'executive' | 'country_manager' | 'store_manager' | string;
+  assignedCountry?: string | null;
+  assignedStoreId?: string | null;
   preferences: {
     theme?: 'light' | 'dark';
     [key: string]: unknown;
   };
 }
 
+export interface IDemoUser {
+  id: string;
+  email: string;
+  name: string;
+  title: string;
+  role: string;
+  assignedCountry?: string | null;
+  assignedStoreId?: string | null;
+}
+
+export interface IScopeCountry {
+  code: string;
+  name: string;
+  region: string;
+}
+
+export interface IScopeStore {
+  id: string;
+  name: string;
+  countryCode: string;
+  city: string;
+  format: string;
+}
+
+export interface IScopeOptions {
+  canSelectCountry: boolean;
+  canSelectStore: boolean;
+  countries: IScopeCountry[];
+  stores: IScopeStore[];
+}
+
 export interface IGlobalElements {
   header: IHeader;
   footer: IFooter;
   user?: IUser;
+  scopeOptions?: IScopeOptions;
 }

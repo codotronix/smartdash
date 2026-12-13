@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { IComponent, IPage } from '../../types/page';
+import type { IComponent, IPage, IRetailFilterParams } from '../../types/page';
 import { resolveLayoutForWidth } from '../../utils/pageLayout';
 import {
   type BatchedDataFetcher,
@@ -16,9 +16,13 @@ export interface PageRendererProps {
   forcedWidthPx?: number;
   /**
    * Optional custom batched fetcher. When provided, PageRenderer fetches component values
-   * with AbortController cancellation on page change or unmount.
+   * with AbortController cancellation on page change, filter change, or unmount.
    */
   fetcher?: BatchedDataFetcher;
+  /**
+   * Optional timeline & RBAC scope filters forwarded in batched requests.
+   */
+  filterParams?: IRetailFilterParams;
   /**
    * Shows a subtle bar displaying active viewport range, layout ID, and batched API count.
    */
@@ -40,6 +44,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
   page,
   forcedWidthPx,
   fetcher,
+  filterParams,
   showDebugMeta = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -81,7 +86,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
     setResolvedComponents(withSkeletonLoading(page.components, true));
     setIsSyncing(true);
 
-    batchResolvePageData(page, fetcher, controller.signal)
+    batchResolvePageData(page, fetcher, controller.signal, filterParams)
       .then((hydrated) => {
         if (!controller.signal.aborted) {
           setResolvedComponents(hydrated);
@@ -107,10 +112,10 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
       });
 
     return () => {
-      // Cancel all in-flight component calls on page switch or unmount
+      // Cancel all in-flight component calls on page switch, filter change, or unmount
       controller.abort();
     };
-  }, [page, fetcher]);
+  }, [page, fetcher, filterParams?.dateRange, filterParams?.countryCode, filterParams?.storeId]);
 
   const activeWidth = forcedWidthPx ?? measuredWidth;
   const { rangeKey, layout } = useMemo(

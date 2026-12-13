@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { IHeader, INavItem, IUser, NavCallbackFn } from '../../types/global';
 
 export interface AppHeaderProps {
@@ -10,6 +10,7 @@ export interface AppHeaderProps {
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
   onSearch?: (query: string) => void;
+  onSignOut?: () => void;
 }
 
 const DefaultLogo: React.FC = () => (
@@ -36,6 +37,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   theme = 'light',
   onToggleTheme,
   onSearch,
+  onSignOut,
 }) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -240,6 +242,19 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 <p className="text-[10px] text-[var(--sd-text-muted)]">{user.role}</p>
               </div>
             </div>
+          )}
+
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              aria-label="Sign out"
+              title="Sign out"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-2.5 text-xs font-medium text-[var(--sd-text-secondary)] hover:bg-[var(--sd-bg-subtle)] hover:text-[var(--sd-text-primary)]"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign out</span>
+            </button>
           )}
 
           <button

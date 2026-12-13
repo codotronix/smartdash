@@ -147,12 +147,51 @@
 ### 3.5 Phase 3 Verification & Review
 - [x] Verify TypeScript (`tsc --noEmit`), Vite build (`npm run build`), and Storybook build (`npm run build-storybook`)
 - [x] Run Storybook story tests (`npx storybook tools test run --changed`)
-- [ ] **Pause for user review before Phase 4**
+- [x] **Pause for user review before Phase 4**
 
 ---
 
-## Phase 4: Backend (Python + FastAPI) & Live Data Integration *(Planned — to be detailed after Phase 3 review)*
-- [ ] Scaffold Python + FastAPI backend (`be/`) and load `synthetic-data/` into database
-- [ ] Implement `/api/v1/global-elements`, `/api/v1/pages/{page_id}`, and batched component-data endpoints
-- [ ] Connect `fe/` config orchestrator to live FastAPI endpoints + global filter bar
+## Phase 4: Python + FastAPI Backend, SQLite DB, RBAC Roles & 6-Month Global Scale
+
+### 4.1 Architecture & Database Design (`docs/architecture.md` & `docs/case-study.md`)
+- [x] Document the full SQLite relational + JSON-config DB schema (ERD + table definitions) in `docs/architecture.md`
+- [x] Document the REST vs. GraphQL architectural decision for config-driven UI and AI Agent `@tool` integration
+- [x] Expand `docs/case-study.md` with 4 countries (USA, UK, Germany, Japan), 16–20 global stores, 4 regional hubs, 6-month telemetry scale, and 3 RBAC role personas (`store_manager`, `country_manager`, `executive`)
+
+### 4.2 FastAPI + SQLite Backend Foundation (`be/`)
+- [x] Scaffold Python 3.14 + FastAPI + SQLAlchemy/SQLModel + Pydantic v2 project inside `be/` using `uv`
+- [x] Define SQLite database schema covering:
+  - **Auth & RBAC:** `users` (role, `assigned_country`, `assigned_store_id`, theme preference), `sessions` / tokens
+  - **Retail Master Data:** `countries`, `stores` (sq.ft, region, format), `warehouses`, `skus`
+  - **6-Month Time-Series Telemetry:** `daily_store_metrics` (180 days × all stores: revenue, online attribution, orders, footfall, dwell time, conversion, queue SLA, returns), `hourly_footfall_metrics`, `ecommerce_daily_funnel`, `ecommerce_cohorts`, `sensor_health_snapshots`, `warehouse_sku_inventory`, `operational_events`, `ai_insights`
+  - **Config-Driven Templates:** `role_global_configs` (`IGlobalElements` per role) and `page_templates` (`IPage` layouts per role & page)
+- [x] Implement deterministic 6-month synthetic data generator & SQLite seed CLI (`be/seed.py`)
+- [x] Implement Auth endpoints (`POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`, `GET /api/v1/auth/demo-users`)
+- [x] Implement Config & Batched Data endpoints with strict RBAC scoping & timeline filtering:
+  - `GET /api/v1/global-elements` (role-specific nav, footer, user, available drill-down scope options)
+  - `GET /api/v1/pages/{page_id}` (role-specific `IPage` template JSON)
+  - `POST /api/v1/retail/executive`, `/api/v1/retail/stores`, `/api/v1/retail/ecommerce`, `/api/v1/retail/warehouse` (accepting `{ dateRange, countryCode?, storeId?, components[] }` and enforcing user's RBAC scope on the server)
+
+### 4.3 Frontend Live API Integration, Sign-In, Timeline & Scope Drill-Down (`fe/`)
+- [x] Remove static mock JSON data from `fe/public/mock-api/` and wire `fe/` API client to FastAPI (`VITE_API_BASE_URL` / Vite dev proxy)
+- [x] Build **Sign-In Page** (`SignInPage.tsx` + Storybook stories) with test user quick-login cards across all roles (`CEO`, `Country Manager`, `Store Manager`) + Sign Out in `AppHeader`
+- [x] Build **Global Filter & Scope Drill-Down Bar** (`GlobalFilterBar.tsx` + Storybook stories):
+  - Timeline selector (`7D`, `30D`, `90D`, `6M`) on applicable pages
+  - Role-gated Scope / Drill-Down selector:
+    - `store_manager`: locked badge to own store
+    - `country_manager`: Country aggregate ↔ drill down into any store in their country
+    - `executive`: Global aggregate ↔ drill down by Country ↔ drill down into Store
+- [x] Trigger batched data re-fetch (with `AbortController` cancellation) whenever timeline or drill-down scope changes
+
+### 4.4 Backend Unit Tests, Frontend Tests & Demo Guide (`docs/demo.md`)
+- [x] Add `pytest` suite in `be/tests/` covering auth/RBAC isolation, 6-month aggregations, timeline filters, drill-down scoping, and batched endpoints (`>= 80%` backend coverage)
+- [x] Update frontend Vitest unit tests (`npm run test:coverage`) and Storybook tests (`npx storybook tools test run --changed`)
+- [x] Write `docs/demo.md` with a step-by-step client walkthrough script covering all roles, drill-downs, timeline filters, and config-driven architecture
+- [ ] **Pause for user review before Phase 5 (AI Agent Assistant)**
+
+---
+
+## Phase 5: AI Agent Assistant & Intelligent Insights *(Planned — next after Phase 4 review)*
+- [ ] Build AI Analytics Agent service in `be/` with typed `@tool`s querying SQLite telemetry
+- [ ] Add conversational AI Assistant drawer/panel in `fe/`
 - [ ] **Pause for user review**

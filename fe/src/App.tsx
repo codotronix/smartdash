@@ -1,13 +1,21 @@
 import { useMemo, useState } from 'react';
+import { SignInPage } from './components/auth/SignInPage';
 import { AppFooter } from './components/chrome/AppFooter';
 import { AppHeader } from './components/chrome/AppHeader';
+import { GlobalFilterBar } from './components/chrome/GlobalFilterBar';
 import { PageRenderer } from './components/page/PageRenderer';
 import { useSmartDashApp } from './hooks/useSmartDashApp';
-import { fetchBatchedComponentData } from './mocks/mockConfigApi';
+import { fetchBatchedComponentData } from './services/apiClient';
 import type { NavCallbackFn } from './types/global';
 
 export function App() {
   const {
+    demoUsers,
+    isAuthenticated,
+    isAuthLoading,
+    authError,
+    signIn,
+    signOut,
     globalElements,
     activePage,
     activeNavId,
@@ -17,6 +25,12 @@ export function App() {
     isPageLoading,
     error,
     loadPage,
+    dateRange,
+    setDateRange,
+    countryCode,
+    setCountryCode,
+    storeId,
+    setStoreId,
   } = useSmartDashApp();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -30,6 +44,28 @@ export function App() {
     [loadPage],
   );
 
+  const filterParams = useMemo(
+    () => ({
+      dateRange,
+      countryCode,
+      storeId,
+    }),
+    [dateRange, countryCode, storeId],
+  );
+
+  if (!isAuthenticated) {
+    return (
+      <div data-theme={theme}>
+        <SignInPage
+          demoUsers={demoUsers}
+          onSignIn={signIn}
+          isLoading={isAuthLoading}
+          error={authError}
+        />
+      </div>
+    );
+  }
+
   if (isBooting || !globalElements) {
     return (
       <div
@@ -39,7 +75,7 @@ export function App() {
         <div className="space-y-3 text-center">
           <div className="mx-auto h-9 w-9 animate-pulse rounded-lg bg-[var(--sd-accent)]" />
           <p className="text-xs font-medium text-[var(--sd-text-muted)]">
-            Loading SmartDash configuration...
+            Loading SmartDash workspace...
           </p>
         </div>
       </div>
@@ -59,12 +95,25 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onSearch={setSearchTerm}
+        onSignOut={() => void signOut()}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
+        <GlobalFilterBar
+          dateRange={dateRange}
+          onDateRangeChange={setDateRange}
+          countryCode={countryCode}
+          onCountryChange={setCountryCode}
+          storeId={storeId}
+          onStoreChange={setStoreId}
+          scopeOptions={globalElements.scopeOptions}
+          user={globalElements.user}
+        />
+
         {searchTerm.trim() && (
           <div className="mb-4 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-3 py-2 text-xs text-[var(--sd-text-secondary)]">
-            Filtering telemetry view for: <strong className="text-[var(--sd-text-primary)]">{searchTerm}</strong>
+            Filtering telemetry view for:{' '}
+            <strong className="text-[var(--sd-text-primary)]">{searchTerm}</strong>
           </div>
         )}
 
@@ -84,6 +133,7 @@ export function App() {
           <PageRenderer
             page={activePage}
             fetcher={fetchBatchedComponentData}
+            filterParams={filterParams}
             showDebugMeta={true}
           />
         ) : null}

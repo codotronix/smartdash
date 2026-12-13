@@ -3,6 +3,7 @@ import type {
   IBatchedComponentRequest,
   IComponent,
   IPage,
+  IRetailFilterParams,
 } from '../types/page';
 
 export type BatchedDataFetcher = (
@@ -14,7 +15,10 @@ export type BatchedDataFetcher = (
  * Groups all components on an IPage by their unique `api` URL so the frontend
  * makes 1 batched request per unique endpoint instead of N individual card requests.
  */
-export function buildBatchedRequests(page: IPage): IBatchedComponentRequest[] {
+export function buildBatchedRequests(
+  page: IPage,
+  filters?: IRetailFilterParams,
+): IBatchedComponentRequest[] {
   const byApi = new Map<string, IBatchedComponentRequest['components']>();
 
   for (const component of Object.values(page.components)) {
@@ -30,6 +34,9 @@ export function buildBatchedRequests(page: IPage): IBatchedComponentRequest[] {
 
   return Array.from(byApi.entries()).map(([api, components]) => ({
     api,
+    dateRange: filters?.dateRange,
+    countryCode: filters?.countryCode ?? null,
+    storeId: filters?.storeId ?? null,
     components,
   }));
 }
@@ -42,8 +49,9 @@ export async function batchResolvePageData(
   page: IPage,
   fetcher: BatchedDataFetcher,
   signal?: AbortSignal,
+  filters?: IRetailFilterParams,
 ): Promise<Record<string, IComponent>> {
-  const requests = buildBatchedRequests(page);
+  const requests = buildBatchedRequests(page, filters);
   const responses = await Promise.all(requests.map((req) => fetcher(req, signal)));
 
   if (signal?.aborted) {

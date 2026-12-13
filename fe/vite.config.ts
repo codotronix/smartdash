@@ -10,6 +10,14 @@ import { playwright } from '@vitest/browser-playwright';
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
+    },
+  },
   test: {
     coverage: {
       provider: 'v8',
