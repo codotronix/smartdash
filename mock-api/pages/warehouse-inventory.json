@@ -1,0 +1,112 @@
+{
+  "id": "page-warehouse-inventory",
+  "slug": "warehouse-inventory",
+  "title": "Warehouse & Inventory Operations",
+  "subtitle": "Regional fulfillment SLAs, SKU stockout risk, and automated replenishment",
+  "badge": "6 Hubs",
+  "compositions": {
+    ":600": "layout-mobile",
+    "600:": "layout-desktop"
+  },
+  "layouts": {
+    "layout-mobile": {
+      "id": "layout-mobile",
+      "rowIds": ["row-ai-m", "row-sla-m", "row-bars-m", "row-table-m", "row-feed-m"]
+    },
+    "layout-desktop": {
+      "id": "layout-desktop",
+      "rowIds": ["row-top-sla-ai", "row-bars-feed", "row-table"]
+    }
+  },
+  "rows": {
+    "row-top-sla-ai": {
+      "id": "row-top-sla-ai",
+      "componentIds": ["wh-fulfillment-sla", "wh-ai-insight"],
+      "flexWidthRatio": "2:3"
+    },
+    "row-bars-feed": {
+      "id": "row-bars-feed",
+      "title": "Hub Throughput & Operations Feed",
+      "componentIds": ["wh-region-bars", "wh-activity"],
+      "flexWidthRatio": "3:2"
+    },
+    "row-table": {
+      "id": "row-table",
+      "title": "Inventory Risk Watchlist",
+      "componentIds": ["wh-sku-table"],
+      "flexWidthRatio": "1"
+    },
+    "row-ai-m": { "id": "row-ai-m", "componentIds": ["wh-ai-insight"], "flexWidthRatio": "1" },
+    "row-sla-m": { "id": "row-sla-m", "componentIds": ["wh-fulfillment-sla"], "flexWidthRatio": "1" },
+    "row-bars-m": { "id": "row-bars-m", "componentIds": ["wh-region-bars"], "flexWidthRatio": "1" },
+    "row-table-m": { "id": "row-table-m", "componentIds": ["wh-sku-table"], "flexWidthRatio": "1" },
+    "row-feed-m": { "id": "row-feed-m", "componentIds": ["wh-activity"], "flexWidthRatio": "1" }
+  },
+  "components": {
+    "wh-fulfillment-sla": {
+      "id": "wh-fulfillment-sla",
+      "templateId": "progress-goal",
+      "title": "Same-Day Dispatch SLA",
+      "subtitle": "Orders shipped before 4:00 PM cutoff",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/warehouse",
+      "values": {},
+      "fields": [
+        { "name": "sla", "type": "progress", "value": { "current": 0, "target": 100 } },
+        { "name": "note", "type": "text", "value": "" }
+      ]
+    },
+    "wh-ai-insight": {
+      "id": "wh-ai-insight",
+      "templateId": "insight-callout",
+      "title": "Supply Chain Anomaly Alert",
+      "badge": "AI Forecast",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/warehouse",
+      "values": {},
+      "fields": [
+        {
+          "name": "insight",
+          "type": "insight",
+          "value": { "severity": "warning", "headline": "Loading...", "description": "" }
+        }
+      ]
+    },
+    "wh-region-bars": {
+      "id": "wh-region-bars",
+      "templateId": "bar-chart",
+      "title": "Weekly Parcel Volume by Hub",
+      "subtitle": "Thousands of orders by shipping tier",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/warehouse",
+      "values": {},
+      "fields": [
+        { "name": "regionShipments", "type": "bar-chart", "value": { "series": [], "data": [] } }
+      ]
+    },
+    "wh-activity": {
+      "id": "wh-activity",
+      "templateId": "activity-feed",
+      "title": "Warehouse & Replenishment Log",
+      "subtitle": "Live WMS & RFID events",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/warehouse",
+      "values": {},
+      "fields": [
+        { "name": "events", "type": "activity-feed", "value": { "events": [] } }
+      ]
+    },
+    "wh-sku-table": {
+      "id": "wh-sku-table",
+      "templateId": "data-table",
+      "title": "Critical SKU Stockout Watchlist",
+      "subtitle": "Sorted by days of inventory cover remaining",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/warehouse",
+      "values": {},
+      "fields": [
+        { "name": "skuTable", "type": "table", "value": { "columns": [], "rows": [] } }
+      ]
+    }
+  }
+}
