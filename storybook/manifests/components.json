@@ -1,0 +1,3133 @@
+{
+  "v": 0,
+  "components": {
+    "components-base-basecard": {
+      "id": "components-base-basecard",
+      "path": "./src/components/base/BaseCard.stories.tsx",
+      "name": "BaseCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "BaseCard",
+        "definedInFile": "src/components/base/BaseCard.tsx",
+        "actualName": "BaseCard",
+        "exportName": "BaseCard",
+        "props": {
+          "fields": {
+            "required": false,
+            "tsType": {
+              "name": "IBaseCard['fields']",
+              "raw": "IBaseCard['fields']"
+            },
+            "description": ""
+          },
+          "headerExtra": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": ""
+          },
+          "children": {
+            "required": false,
+            "tsType": {
+              "name": "ReactReactNode",
+              "raw": "React.ReactNode"
+            },
+            "description": ""
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''",
+              "computed": false
+            }
+          },
+          "defaultCollapsed": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          },
+          "isLoading": {
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            },
+            "required": false
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "components-base-basecard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BaseCard\n    title=\"Active Sessions\"\n    subtitle=\"Real-time connected users\"\n    badge=\"Live\"\n    isCollapsible\n    fields={[{ name: 'placeholder', type: 'text', value: 'ok' }]}\n  >\n    <div className=\"text-sm text-[var(--sd-text-secondary)]\">\n      Card body slot — any analytics template renders inside this shell.\n    </div>\n  </BaseCard>\n);"
+        },
+        {
+          "id": "components-base-basecard--collapsible-interaction",
+          "name": "Collapsible Interaction",
+          "snippet": "const CollapsibleInteraction = () => (\n  <BaseCard\n    title=\"Collapsible Card\"\n    subtitle=\"Real-time connected users\"\n    badge=\"Live\"\n    isCollapsible\n    fields={[{ name: 'placeholder', type: 'text', value: 'ok' }]}\n  >\n    <div className=\"text-sm text-[var(--sd-text-secondary)]\">\n      Card body slot — any analytics template renders inside this shell.\n    </div>\n  </BaseCard>\n);"
+        },
+        {
+          "id": "components-base-basecard--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <BaseCard\n    title=\"Monthly Recurring Revenue\"\n    subtitle=\"Syncing Stripe ledger...\"\n    isCollapsible={false}\n    isLoading\n  />\n);"
+        },
+        {
+          "id": "components-base-basecard--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <BaseCard\n    title=\"Conversion Events\"\n    subtitle=\"Last 24 hours\"\n    isCollapsible={false}\n    fields={[]}\n    emptyMessage=\"No conversion events recorded yet.\"\n  />\n);"
+        },
+        {
+          "id": "components-base-basecard--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => (\n  <BaseCard\n    title=\"API Error Rate\"\n    subtitle=\"us-east-1 cluster\"\n    isCollapsible={false}\n    error=\"Upstream telemetry timeout after 5000ms.\"\n  />\n);"
+        },
+        {
+          "id": "components-base-basecard--custom-styled",
+          "name": "Custom Styled",
+          "snippet": "const CustomStyled = () => (\n  <BaseCard\n    title=\"Custom Styled Card\"\n    subtitle=\"Demonstrates inline CSS overrides via styles prop\"\n    isCollapsible\n    styles={{\n      'border-color': 'var(--sd-accent)',\n      'border-width': '1.5px',\n    }}\n    fields={[{ name: 'note', type: 'text', value: 'Styled' }]}\n  >\n    <p className=\"text-sm text-[var(--sd-text-secondary)]\">\n      Border overridden using <code>styles</code> key-value map.\n    </p>\n  </BaseCard>\n);"
+        }
+      ],
+      "import": "import { BaseCard } from './BaseCard';"
+    },
+    "components-cards-activityfeedcard": {
+      "id": "components-cards-activityfeedcard",
+      "path": "./src/components/cards/ActivityFeedCard.stories.tsx",
+      "name": "ActivityFeedCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ActivityFeedCard",
+        "definedInFile": "src/components/cards/ActivityFeedCard.tsx",
+        "actualName": "ActivityFeedCard",
+        "exportName": "ActivityFeedCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-activityfeedcard--deployment-and-audit-log",
+          "name": "Deployment And Audit Log",
+          "snippet": "const DeploymentAndAuditLog = () => (\n  <ActivityFeedCard\n    title=\"Workspace Activity\"\n    subtitle={'Recent deployments & billing alerts'}\n    isCollapsible\n    fields={[\n      {\n        name: 'events',\n        type: 'activity-feed',\n        value: {\n          events: [\n            {\n              id: '1',\n              actor: 'CI/CD Pipeline',\n              action: 'promoted release',\n              target: 'v2.14.0 to production',\n              timestamp: '4m ago',\n              tone: 'positive',\n            },\n            {\n              id: '2',\n              actor: 'Anomaly Detector',\n              action: 'flagged latency spike in',\n              target: 'eu-central-1',\n              timestamp: '22m ago',\n              tone: 'warning',\n            },\n            {\n              id: '3',\n              actor: 'Maya Lin',\n              action: 'updated retention policy for',\n              target: 'Raw Events',\n              timestamp: '1h ago',\n              tone: 'info',\n            },\n            {\n              id: '4',\n              actor: 'Stripe Webhook',\n              action: 'reported failed invoice for',\n              target: 'Cobalt Systems',\n              timestamp: '3h ago',\n              tone: 'negative',\n            },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { ActivityFeedCard } from './ActivityFeedCard';"
+    },
+    "components-cards-barchartcard": {
+      "id": "components-cards-barchartcard",
+      "path": "./src/components/cards/BarChartCard.stories.tsx",
+      "name": "BarChartCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "BarChartCard",
+        "definedInFile": "src/components/cards/BarChartCard.tsx",
+        "actualName": "BarChartCard",
+        "exportName": "BarChartCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'bar-chart', IBarChartFieldValue>\n| ICardField<'number', INumberFieldValue>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'bar-chart'"
+                        },
+                        {
+                          "name": "IBarChartFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'bar-chart', IBarChartFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'number'"
+                        },
+                        {
+                          "name": "INumberFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'number', INumberFieldValue>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-barchartcard--stacked-revenue-by-tier",
+          "name": "Stacked Revenue By Tier",
+          "snippet": "const StackedRevenueByTier = () => (\n  <BarChartCard\n    title=\"Monthly Revenue by Plan Tier\"\n    subtitle=\"Stacked recurring revenue ($K)\"\n    badge=\"H2\"\n    isCollapsible\n    fields={[\n      {\n        name: 'totalH2',\n        type: 'number',\n        value: { amount: 642, prefix: '$', suffix: 'K' },\n      },\n      {\n        name: 'revenueBars',\n        type: 'bar-chart',\n        value: {\n          layout: 'vertical',\n          mode: 'stacked',\n          yAxisUnit: 'K',\n          series: [\n            { key: 'enterprise', label: 'Enterprise' },\n            { key: 'pro', label: 'Pro' },\n            { key: 'starter', label: 'Starter' },\n          ],\n          data: [\n            { label: 'Jul', enterprise: 52, pro: 28, starter: 12 },\n            { label: 'Aug', enterprise: 58, pro: 31, starter: 13 },\n            { label: 'Sep', enterprise: 64, pro: 33, starter: 14 },\n            { label: 'Oct', enterprise: 71, pro: 35, starter: 14 },\n            { label: 'Nov', enterprise: 78, pro: 38, starter: 15 },\n            { label: 'Dec', enterprise: 86, pro: 41, starter: 16 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-barchartcard--horizontal-channel-spend",
+          "name": "Horizontal Channel Spend",
+          "snippet": "const HorizontalChannelSpend = () => (\n  <BarChartCard\n    title=\"Acquisition Cost vs. Signups by Channel\"\n    subtitle=\"Grouped horizontal comparison\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'channelBars',\n        type: 'bar-chart',\n        value: {\n          layout: 'horizontal',\n          mode: 'grouped',\n          series: [\n            { key: 'signups', label: 'Signups' },\n            { key: 'qualified', label: 'Qualified Leads' },\n          ],\n          data: [\n            { label: 'Organic Search', signups: 1420, qualified: 680 },\n            { label: 'Paid Social', signups: 980, qualified: 340 },\n            { label: 'Referral', signups: 640, qualified: 410 },\n            { label: 'Direct', signups: 510, qualified: 290 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { BarChartCard } from './BarChartCard';"
+    },
+    "components-cards-comparisonmetriccard": {
+      "id": "components-cards-comparisonmetriccard",
+      "path": "./src/components/cards/ComparisonMetricCard.stories.tsx",
+      "name": "ComparisonMetricCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ComparisonMetricCard",
+        "definedInFile": "src/components/cards/ComparisonMetricCard.tsx",
+        "actualName": "ComparisonMetricCard",
+        "exportName": "ComparisonMetricCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'number', INumberFieldValue>\n| ICardField<'trend', ITrendFieldValue>\n| ICardField<'text', string>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'number'"
+                        },
+                        {
+                          "name": "INumberFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'number', INumberFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'trend'"
+                        },
+                        {
+                          "name": "ITrendFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'trend', ITrendFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'text'"
+                        },
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "ICardField<'text', string>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-comparisonmetriccard--period-over-period",
+          "name": "Period Over Period",
+          "snippet": "const PeriodOverPeriod = () => (\n  <ComparisonMetricCard\n    title=\"Weekly Active Users\"\n    subtitle=\"This week vs. prior week\"\n    badge=\"PoP\"\n    isCollapsible\n    fields={[\n      {\n        name: 'current',\n        type: 'number',\n        value: { label: 'This Week', amount: 48920, formatted: '48,920' },\n      },\n      {\n        name: 'previous',\n        type: 'number',\n        value: { label: 'Last Week', amount: 42150, formatted: '42,150' },\n      },\n      {\n        name: 'variance',\n        type: 'trend',\n        value: {\n          delta: 16.06,\n          direction: 'up',\n          tone: 'positive',\n          comparisonLabel: '+6,770 net users',\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-comparisonmetriccard--ab-experiment-variant",
+          "name": "Ab Experiment Variant",
+          "snippet": "const AbExperimentVariant = () => (\n  <ComparisonMetricCard\n    title=\"Checkout Conversion (Experiment #42)\"\n    subtitle=\"Single-page vs. multi-step flow\"\n    badge=\"99% sig.\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'variantB',\n        type: 'number',\n        value: { label: 'Variant B (New)', amount: 4.85, suffix: '%' },\n      },\n      {\n        name: 'control',\n        type: 'number',\n        value: { label: 'Control (A)', amount: 4.12, suffix: '%' },\n      },\n      {\n        name: 'lift',\n        type: 'trend',\n        value: {\n          delta: 17.7,\n          direction: 'up',\n          tone: 'positive',\n          comparisonLabel: 'relative lift',\n        },\n      },\n      {\n        name: 'sample',\n        type: 'text',\n        value: 'n = 24,500 sessions',\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { ComparisonMetricCard } from './ComparisonMetricCard';"
+    },
+    "components-cards-datatablecard": {
+      "id": "components-cards-datatablecard",
+      "path": "./src/components/cards/DataTableCard.stories.tsx",
+      "name": "DataTableCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "DataTableCard",
+        "definedInFile": "src/components/cards/DataTableCard.tsx",
+        "actualName": "DataTableCard",
+        "exportName": "DataTableCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-datatablecard--recent-enterprise-invoices",
+          "name": "Recent Enterprise Invoices",
+          "snippet": "const RecentEnterpriseInvoices = () => (\n  <DataTableCard\n    title=\"Top Customer Accounts\"\n    subtitle=\"Click column headers to sort by MRR or seats\"\n    badge=\"Billing\"\n    isCollapsible\n    fields={[\n      {\n        name: 'accountsTable',\n        type: 'table',\n        value: {\n          columns: [\n            { key: 'account', label: 'Account', sortable: true },\n            { key: 'plan', label: 'Plan' },\n            { key: 'seats', label: 'Seats', align: 'right', sortable: true },\n            { key: 'mrr', label: 'MRR ($)', align: 'right', sortable: true },\n            { key: 'status', label: 'Health', align: 'right' },\n          ],\n          rows: [\n            {\n              id: '1',\n              account: 'Acme Global',\n              plan: 'Enterprise',\n              seats: 240,\n              mrr: 14400,\n              status: { label: 'Healthy', tone: 'positive' },\n            },\n            {\n              id: '2',\n              account: 'Northstar Labs',\n              plan: 'Enterprise',\n              seats: 120,\n              mrr: 7200,\n              status: { label: 'At Risk', tone: 'warning' },\n            },\n            {\n              id: '3',\n              account: 'Vanguard AI',\n              plan: 'Pro',\n              seats: 48,\n              mrr: 1920,\n              status: { label: 'Healthy', tone: 'positive' },\n            },\n            {\n              id: '4',\n              account: 'Cobalt Systems',\n              plan: 'Pro',\n              seats: 32,\n              mrr: 1280,\n              status: { label: 'Past Due', tone: 'negative' },\n            },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { DataTableCard } from './DataTableCard';"
+    },
+    "components-cards-donutpiechartcard": {
+      "id": "components-cards-donutpiechartcard",
+      "path": "./src/components/cards/DonutPieChartCard.stories.tsx",
+      "name": "DonutPieChartCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "DonutPieChartCard",
+        "definedInFile": "src/components/cards/DonutPieChartCard.tsx",
+        "actualName": "DonutPieChartCard",
+        "exportName": "DonutPieChartCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-donutpiechartcard--traffic-by-device",
+          "name": "Traffic By Device",
+          "snippet": "const TrafficByDevice = () => (\n  <DonutPieChartCard\n    title=\"Sessions by Device\"\n    subtitle=\"Last 30 days\"\n    isCollapsible\n    fields={[\n      {\n        name: 'devices',\n        type: 'donut-chart',\n        value: {\n          variant: 'donut',\n          centerValue: '128.4K',\n          centerLabel: 'Sessions',\n          segments: [\n            { name: 'Desktop', value: 74200, formattedValue: '74.2K' },\n            { name: 'Mobile', value: 42100, formattedValue: '42.1K' },\n            { name: 'Tablet', value: 8900, formattedValue: '8.9K' },\n            { name: 'Other', value: 3200, formattedValue: '3.2K' },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-donutpiechartcard--cloud-spend-pie",
+          "name": "Cloud Spend Pie",
+          "snippet": "const CloudSpendPie = () => (\n  <DonutPieChartCard\n    title=\"Cloud Infrastructure Spend\"\n    subtitle=\"Monthly cost allocation\"\n    badge=\"Pie\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'cloudSpend',\n        type: 'donut-chart',\n        value: {\n          variant: 'pie',\n          segments: [\n            { name: 'Compute (EKS)', value: 18400, formattedValue: '$18,400' },\n            { name: 'Database (RDS)', value: 9200, formattedValue: '$9,200' },\n            { name: 'Storage & CDN', value: 4100, formattedValue: '$4,100' },\n            { name: 'Observability', value: 2600, formattedValue: '$2,600' },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { DonutPieChartCard } from './DonutPieChartCard';"
+    },
+    "components-cards-funnelcard": {
+      "id": "components-cards-funnelcard",
+      "path": "./src/components/cards/FunnelCard.stories.tsx",
+      "name": "FunnelCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "FunnelCard",
+        "definedInFile": "src/components/cards/FunnelCard.tsx",
+        "actualName": "FunnelCard",
+        "exportName": "FunnelCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-funnelcard--onboarding-conversion-funnel",
+          "name": "Onboarding Conversion Funnel",
+          "snippet": "const OnboardingConversionFunnel = () => (\n  <FunnelCard\n    title=\"Self-Serve Activation Funnel\"\n    subtitle=\"Signup to paid conversion (last 30 days)\"\n    badge=\"11.4% overall\"\n    isCollapsible\n    fields={[\n      {\n        name: 'activation',\n        type: 'funnel',\n        value: {\n          steps: [\n            { id: '1', label: 'Visited Pricing Page', count: 42000 },\n            { id: '2', label: 'Created Workspace', count: 16800 },\n            { id: '3', label: 'Connected Data Source', count: 9240 },\n            { id: '4', label: 'Invited Team Member', count: 5910 },\n            { id: '5', label: 'Upgraded to Paid Plan', count: 4788 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { FunnelCard } from './FunnelCard';"
+    },
+    "components-cards-heatmapmatrixcard": {
+      "id": "components-cards-heatmapmatrixcard",
+      "path": "./src/components/cards/HeatmapMatrixCard.stories.tsx",
+      "name": "HeatmapMatrixCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "HeatmapMatrixCard",
+        "definedInFile": "src/components/cards/HeatmapMatrixCard.tsx",
+        "actualName": "HeatmapMatrixCard",
+        "exportName": "HeatmapMatrixCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-heatmapmatrixcard--weekly-cohort-retention",
+          "name": "Weekly Cohort Retention",
+          "snippet": "const WeeklyCohortRetention = () => (\n  <HeatmapMatrixCard\n    title=\"Weekly Cohort Retention\"\n    subtitle=\"Percentage of active users returning by week\"\n    badge=\"Cohort\"\n    isCollapsible\n    fields={[\n      {\n        name: 'retention',\n        type: 'heatmap',\n        value: {\n          colorScale: 'emerald',\n          unit: '%',\n          xLabels: ['W0', 'W1', 'W2', 'W3', 'W4', 'W5'],\n          yLabels: ['Oct 07', 'Oct 14', 'Oct 21', 'Oct 28', 'Nov 04'],\n          cells: [\n            { y: 'Oct 07', x: 'W0', value: 100 },\n            { y: 'Oct 07', x: 'W1', value: 64 },\n            { y: 'Oct 07', x: 'W2', value: 52 },\n            { y: 'Oct 07', x: 'W3', value: 46 },\n            { y: 'Oct 07', x: 'W4', value: 41 },\n            { y: 'Oct 07', x: 'W5', value: 39 },\n\n            { y: 'Oct 14', x: 'W0', value: 100 },\n            { y: 'Oct 14', x: 'W1', value: 68 },\n            { y: 'Oct 14', x: 'W2', value: 55 },\n            { y: 'Oct 14', x: 'W3', value: 49 },\n            { y: 'Oct 14', x: 'W4', value: 44 },\n\n            { y: 'Oct 21', x: 'W0', value: 100 },\n            { y: 'Oct 21', x: 'W1', value: 71 },\n            { y: 'Oct 21', x: 'W2', value: 59 },\n            { y: 'Oct 21', x: 'W3', value: 53 },\n\n            { y: 'Oct 28', x: 'W0', value: 100 },\n            { y: 'Oct 28', x: 'W1', value: 74 },\n            { y: 'Oct 28', x: 'W2', value: 62 },\n\n            { y: 'Nov 04', x: 'W0', value: 100 },\n            { y: 'Nov 04', x: 'W1', value: 77 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { HeatmapMatrixCard } from './HeatmapMatrixCard';"
+    },
+    "components-cards-insightcalloutcard": {
+      "id": "components-cards-insightcalloutcard",
+      "path": "./src/components/cards/InsightCalloutCard.stories.tsx",
+      "name": "InsightCalloutCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "InsightCalloutCard",
+        "definedInFile": "src/components/cards/InsightCalloutCard.tsx",
+        "actualName": "InsightCalloutCard",
+        "exportName": "InsightCalloutCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          },
+          "onAction": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-insightcalloutcard--conversion-anomaly-warning",
+          "name": "Conversion Anomaly Warning",
+          "snippet": "const ConversionAnomalyWarning = () => (\n  <InsightCalloutCard\n    title=\"Automated Insight\"\n    subtitle=\"Detected 15 minutes ago\"\n    badge=\"Smart Alert\"\n    isCollapsible\n    onAction={fn()}\n    fields={[\n      {\n        name: 'insight',\n        type: 'insight',\n        value: {\n          severity: 'warning',\n          headline: 'Mobile Safari checkout drop-off increased',\n          description:\n            'Step 3 payment validation errors rose by 34% on iOS 18 Safari after the 14:20 UTC deployment.',\n          metricImpact: '-4.2% conv.',\n          actionLabel: 'Inspect Error Logs',\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-insightcalloutcard--growth-opportunity",
+          "name": "Growth Opportunity",
+          "snippet": "const GrowthOpportunity = () => (\n  <InsightCalloutCard\n    title=\"Revenue Signal\"\n    isCollapsible={false}\n    onAction={fn()}\n    fields={[\n      {\n        name: 'insight',\n        type: 'insight',\n        value: {\n          severity: 'positive',\n          headline: '14 Pro workspaces exceeded seat quota',\n          description:\n            'Accounts hitting 95%+ seat utilization this week have a 3.1x higher Enterprise upgrade rate.',\n          metricImpact: '+$28K ARR potential',\n          actionLabel: 'View Upgrade Candidates',\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { InsightCalloutCard } from './InsightCalloutCard';\nimport { fn } from 'storybook/test';"
+    },
+    "components-cards-kpimetriccard": {
+      "id": "components-cards-kpimetriccard",
+      "path": "./src/components/cards/KpiMetricCard.stories.tsx",
+      "name": "KpiMetricCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "KpiMetricCard",
+        "definedInFile": "src/components/cards/KpiMetricCard.tsx",
+        "actualName": "KpiMetricCard",
+        "exportName": "KpiMetricCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'number', INumberFieldValue>\n| ICardField<'trend', ITrendFieldValue>\n| ICardField<'sparkline', ISparklineFieldValue>\n| ICardField<'text', string>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'number'"
+                        },
+                        {
+                          "name": "INumberFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'number', INumberFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'trend'"
+                        },
+                        {
+                          "name": "ITrendFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'trend', ITrendFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'sparkline'"
+                        },
+                        {
+                          "name": "ISparklineFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'sparkline', ISparklineFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'text'"
+                        },
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "ICardField<'text', string>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-kpimetriccard--monthly-recurring-revenue",
+          "name": "Monthly Recurring Revenue",
+          "snippet": "const MonthlyRecurringRevenue = () => (\n  <KpiMetricCard\n    title=\"Monthly Recurring Revenue\"\n    subtitle=\"Net MRR across active subscriptions\"\n    badge=\"USD\"\n    isCollapsible\n    fields={[\n      {\n        name: 'mrr',\n        type: 'number',\n        value: { amount: 142850, prefix: '$', formatted: '$142,850' },\n      },\n      {\n        name: 'mrrTrend',\n        type: 'trend',\n        value: {\n          delta: 12.4,\n          direction: 'up',\n          tone: 'positive',\n          comparisonLabel: 'vs. last 30 days',\n        },\n      },\n      {\n        name: 'mrrSparkline',\n        type: 'sparkline',\n        value: {\n          color: 'var(--sd-positive)',\n          points: [\n            { label: 'W1', value: 118 },\n            { label: 'W2', value: 121 },\n            { label: 'W3', value: 125 },\n            { label: 'W4', value: 124 },\n            { label: 'W5', value: 132 },\n            { label: 'W6', value: 138 },\n            { label: 'W7', value: 142.8 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-kpimetriccard--api-latency-inverted-trend",
+          "name": "Api Latency Inverted Trend",
+          "snippet": "const ApiLatencyInvertedTrend = () => (\n  <KpiMetricCard\n    title=\"P95 API Latency\"\n    subtitle=\"Gateway edge response time\"\n    badge=\"ms\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'latency',\n        type: 'number',\n        value: { amount: 84, suffix: ' ms' },\n      },\n      {\n        name: 'latencyTrend',\n        type: 'trend',\n        value: {\n          delta: -18.2,\n          direction: 'down',\n          tone: 'positive',\n          comparisonLabel: 'faster than last week',\n        },\n      },\n      {\n        name: 'latencySparkline',\n        type: 'sparkline',\n        value: {\n          color: 'var(--sd-chart-2)',\n          points: [\n            { label: 'Mon', value: 112 },\n            { label: 'Tue', value: 105 },\n            { label: 'Wed', value: 98 },\n            { label: 'Thu', value: 94 },\n            { label: 'Fri', value: 89 },\n            { label: 'Sat', value: 86 },\n            { label: 'Sun', value: 84 },\n          ],\n        },\n      },\n      {\n        name: 'footnote',\n        type: 'text',\n        value: 'SLA target: < 120 ms',\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-kpimetriccard--churn-alert",
+          "name": "Churn Alert",
+          "snippet": "const ChurnAlert = () => (\n  <KpiMetricCard\n    title=\"Logo Churn Rate\"\n    subtitle=\"Trailing 30-day cancellations\"\n    isCollapsible\n    fields={[\n      {\n        name: 'churn',\n        type: 'number',\n        value: { amount: 3.8, suffix: '%' },\n        styles: { color: 'var(--sd-negative)' },\n      },\n      {\n        name: 'churnTrend',\n        type: 'trend',\n        value: {\n          delta: 0.9,\n          direction: 'up',\n          tone: 'negative',\n          comparisonLabel: 'above 3.0% threshold',\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { KpiMetricCard } from './KpiMetricCard';"
+    },
+    "components-cards-lineareachartcard": {
+      "id": "components-cards-lineareachartcard",
+      "path": "./src/components/cards/LineAreaChartCard.stories.tsx",
+      "name": "LineAreaChartCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "LineAreaChartCard",
+        "definedInFile": "src/components/cards/LineAreaChartCard.tsx",
+        "actualName": "LineAreaChartCard",
+        "exportName": "LineAreaChartCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'line-chart', ILineChartFieldValue>\n| ICardField<'number', INumberFieldValue>\n| ICardField<'trend', ITrendFieldValue>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'line-chart'"
+                        },
+                        {
+                          "name": "ILineChartFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'line-chart', ILineChartFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'number'"
+                        },
+                        {
+                          "name": "INumberFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'number', INumberFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'trend'"
+                        },
+                        {
+                          "name": "ITrendFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'trend', ITrendFieldValue>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-lineareachartcard--traffic-area-chart",
+          "name": "Traffic Area Chart",
+          "snippet": "const TrafficAreaChart = () => (\n  <LineAreaChartCard\n    title={'Daily Active Users & Sessions'}\n    subtitle=\"Web and mobile telemetry over 7 days\"\n    badge=\"7D\"\n    isCollapsible\n    fields={[\n      {\n        name: 'totalDau',\n        type: 'number',\n        value: { amount: 24680, formatted: '24,680 avg DAU' },\n      },\n      {\n        name: 'dauTrend',\n        type: 'trend',\n        value: { delta: 9.4, direction: 'up', tone: 'positive', comparisonLabel: 'vs. prior 7d' },\n      },\n      {\n        name: 'trafficSeries',\n        type: 'line-chart',\n        value: {\n          variant: 'area',\n          showLegend: true,\n          series: [\n            { key: 'sessions', label: 'Sessions' },\n            { key: 'users', label: 'Unique Users' },\n          ],\n          data: [\n            { label: 'Mon', sessions: 31200, users: 21400 },\n            { label: 'Tue', sessions: 33800, users: 22900 },\n            { label: 'Wed', sessions: 35400, users: 24100 },\n            { label: 'Thu', sessions: 34900, users: 23700 },\n            { label: 'Fri', sessions: 38200, users: 26300 },\n            { label: 'Sat', sessions: 29400, users: 20100 },\n            { label: 'Sun', sessions: 31900, users: 22400 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-lineareachartcard--multi-line-latency-comparison",
+          "name": "Multi Line Latency Comparison",
+          "snippet": "const MultiLineLatencyComparison = () => (\n  <LineAreaChartCard\n    title=\"API Latency Percentiles\"\n    subtitle=\"p50 vs. p95 vs. p99 (ms)\"\n    isCollapsible\n    fields={[\n      {\n        name: 'latencyChart',\n        type: 'line-chart',\n        value: {\n          variant: 'line',\n          yAxisUnit: 'ms',\n          showLegend: true,\n          series: [\n            { key: 'p50', label: 'p50', color: 'var(--sd-chart-3)' },\n            { key: 'p95', label: 'p95', color: 'var(--sd-chart-1)' },\n            { key: 'p99', label: 'p99', color: 'var(--sd-chart-5)' },\n          ],\n          data: [\n            { label: '00:00', p50: 22, p95: 68, p99: 145 },\n            { label: '04:00', p50: 19, p95: 61, p99: 130 },\n            { label: '08:00', p50: 28, p95: 84, p99: 192 },\n            { label: '12:00', p50: 34, p95: 96, p99: 215 },\n            { label: '16:00', p50: 31, p95: 89, p99: 188 },\n            { label: '20:00', p50: 25, p95: 74, p99: 156 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { LineAreaChartCard } from './LineAreaChartCard';"
+    },
+    "components-cards-multimetriccard": {
+      "id": "components-cards-multimetriccard",
+      "path": "./src/components/cards/MultiMetricCard.stories.tsx",
+      "name": "MultiMetricCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "MultiMetricCard",
+        "definedInFile": "src/components/cards/MultiMetricCard.tsx",
+        "actualName": "MultiMetricCard",
+        "exportName": "MultiMetricCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'number', INumberFieldValue>\n| ICardField<'trend', ITrendFieldValue>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'number'"
+                        },
+                        {
+                          "name": "INumberFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'number', INumberFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'trend'"
+                        },
+                        {
+                          "name": "ITrendFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'trend', ITrendFieldValue>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          },
+          "columns": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "2 | 3 | 4",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "2"
+                },
+                {
+                  "name": "literal",
+                  "value": "3"
+                },
+                {
+                  "name": "literal",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-multimetriccard--executive-summary-strip",
+          "name": "Executive Summary Strip",
+          "snippet": "const ExecutiveSummaryStrip = () => (\n  <MultiMetricCard\n    title={'Revenue & Growth Overview'}\n    subtitle=\"Consolidated billing metrics (last 30 days)\"\n    badge=\"Q4\"\n    isCollapsible\n    columns={4}\n    fields={[\n      {\n        name: 'arr',\n        type: 'number',\n        value: { label: 'Annual Run Rate', amount: 1714200, formatted: '$1.71M' },\n      },\n      {\n        name: 'arrTrend',\n        type: 'trend',\n        value: { delta: 14.2, direction: 'up', tone: 'positive' },\n      },\n      {\n        name: 'customers',\n        type: 'number',\n        value: { label: 'Paying Accounts', amount: 1284 },\n      },\n      {\n        name: 'customersTrend',\n        type: 'trend',\n        value: { delta: 6.1, direction: 'up', tone: 'positive' },\n      },\n      {\n        name: 'arpu',\n        type: 'number',\n        value: { label: 'Avg Revenue / User', amount: 111.25, prefix: '$' },\n      },\n      {\n        name: 'arpuTrend',\n        type: 'trend',\n        value: { delta: 2.3, direction: 'up', tone: 'positive' },\n      },\n      {\n        name: 'refundRate',\n        type: 'number',\n        value: { label: 'Refund Rate', amount: 0.42, suffix: '%' },\n      },\n      {\n        name: 'refundRateTrend',\n        type: 'trend',\n        value: { delta: -0.15, direction: 'down', tone: 'positive' },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-multimetriccard--two-column-telemetry",
+          "name": "Two Column Telemetry",
+          "snippet": "const TwoColumnTelemetry = () => (\n  <MultiMetricCard\n    title=\"Checkout Health\"\n    subtitle=\"Payment gateway throughput\"\n    isCollapsible={false}\n    columns={2}\n    fields={[\n      {\n        name: 'authRate',\n        type: 'number',\n        value: { label: 'Authorization Rate', amount: 98.4, suffix: '%' },\n      },\n      {\n        name: 'authRateTrend',\n        type: 'trend',\n        value: { delta: 0.4, direction: 'up', tone: 'positive' },\n      },\n      {\n        name: 'disputes',\n        type: 'number',\n        value: { label: 'Open Disputes', amount: 19 },\n      },\n      {\n        name: 'disputesTrend',\n        type: 'trend',\n        value: { delta: 11.8, direction: 'up', tone: 'negative' },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { MultiMetricCard } from './MultiMetricCard';"
+    },
+    "components-cards-progressgoalcard": {
+      "id": "components-cards-progressgoalcard",
+      "path": "./src/components/cards/ProgressGoalCard.stories.tsx",
+      "name": "ProgressGoalCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ProgressGoalCard",
+        "definedInFile": "src/components/cards/ProgressGoalCard.tsx",
+        "actualName": "ProgressGoalCard",
+        "exportName": "ProgressGoalCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'progress', IProgressFieldValue>\n| ICardField<'text', string>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'progress'"
+                        },
+                        {
+                          "name": "IProgressFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'progress', IProgressFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'text'"
+                        },
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "ICardField<'text', string>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-progressgoalcard--quarterly-sales-quota",
+          "name": "Quarterly Sales Quota",
+          "snippet": "const QuarterlySalesQuota = () => (\n  <ProgressGoalCard\n    title=\"Q4 Enterprise Pipeline Goal\"\n    subtitle=\"Closed-won ARR against quarterly target\"\n    badge=\"78% of quarter elapsed\"\n    isCollapsible\n    fields={[\n      {\n        name: 'quota',\n        type: 'progress',\n        value: {\n          current: 845000,\n          target: 1000000,\n          formattedCurrent: '$845K',\n          formattedTarget: '$1.00M',\n          statusLabel: 'On track (+6.5% ahead of pace)',\n          tone: 'positive',\n        },\n      },\n      {\n        name: 'daysLeft',\n        type: 'text',\n        value: '19 days remaining',\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-progressgoalcard--storage-usage-warning",
+          "name": "Storage Usage Warning",
+          "snippet": "const StorageUsageWarning = () => (\n  <ProgressGoalCard\n    title=\"Data Warehouse Storage\"\n    subtitle=\"Allocated cluster capacity\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'storage',\n        type: 'progress',\n        value: {\n          current: 8.7,\n          target: 10,\n          unit: 'TB',\n          statusLabel: 'Approaching capacity',\n          tone: 'warning',\n        },\n      },\n      {\n        name: 'forecast',\n        type: 'text',\n        value: 'Auto-scale triggers at 90%',\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { ProgressGoalCard } from './ProgressGoalCard';"
+    },
+    "components-cards-radialgaugecard": {
+      "id": "components-cards-radialgaugecard",
+      "path": "./src/components/cards/RadialGaugeCard.stories.tsx",
+      "name": "RadialGaugeCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "RadialGaugeCard",
+        "definedInFile": "src/components/cards/RadialGaugeCard.tsx",
+        "actualName": "RadialGaugeCard",
+        "exportName": "RadialGaugeCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "union",
+                  "raw": "| ICardField<'radial-chart', IRadialChartFieldValue>\n| ICardField<'text', string>",
+                  "elements": [
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'radial-chart'"
+                        },
+                        {
+                          "name": "IRadialChartFieldValue"
+                        }
+                      ],
+                      "raw": "ICardField<'radial-chart', IRadialChartFieldValue>"
+                    },
+                    {
+                      "name": "ICardField",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'text'"
+                        },
+                        {
+                          "name": "string"
+                        }
+                      ],
+                      "raw": "ICardField<'text', string>"
+                    }
+                  ]
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-radialgaugecard--sla-compliance-healthy",
+          "name": "Sla Compliance Healthy",
+          "snippet": "const SlaComplianceHealthy = () => (\n  <RadialGaugeCard\n    title=\"SLA Uptime Compliance\"\n    subtitle=\"Rolling 30-day availability\"\n    isCollapsible\n    fields={[\n      {\n        name: 'sla',\n        type: 'radial-chart',\n        value: {\n          value: 99.94,\n          min: 95,\n          max: 100,\n          unit: '%',\n          label: 'Availability',\n          thresholds: { warning: 99.5, critical: 99.0, invert: true },\n        },\n      },\n      {\n        name: 'note',\n        type: 'text',\n        value: 'Target: 99.90% monthly SLA',\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-radialgaugecard--cpu-utilization-warning",
+          "name": "Cpu Utilization Warning",
+          "snippet": "const CpuUtilizationWarning = () => (\n  <RadialGaugeCard\n    title=\"Cluster CPU Load\"\n    subtitle=\"prod-us-east-1\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'cpu',\n        type: 'radial-chart',\n        value: {\n          value: 82,\n          min: 0,\n          max: 100,\n          unit: '%',\n          label: 'Utilization',\n          thresholds: { warning: 75, critical: 90, invert: false },\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { RadialGaugeCard } from './RadialGaugeCard';"
+    },
+    "components-cards-rankedbreakdowncard": {
+      "id": "components-cards-rankedbreakdowncard",
+      "path": "./src/components/cards/RankedBreakdownCard.stories.tsx",
+      "name": "RankedBreakdownCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "RankedBreakdownCard",
+        "definedInFile": "src/components/cards/RankedBreakdownCard.tsx",
+        "actualName": "RankedBreakdownCard",
+        "exportName": "RankedBreakdownCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-rankedbreakdowncard--top-referrers",
+          "name": "Top Referrers",
+          "snippet": "const TopReferrers = () => (\n  <RankedBreakdownCard\n    title=\"Top Traffic Referrers\"\n    subtitle=\"Attributed signups this month\"\n    isCollapsible\n    fields={[\n      {\n        name: 'referrers',\n        type: 'ranked-list',\n        value: {\n          totalLabel: 'Total: 18,420 attributed visits',\n          items: [\n            { id: '1', label: 'google.com', count: 8420, percentage: 45.7 },\n            { id: '2', label: 'github.com', count: 4190, percentage: 22.7 },\n            { id: '3', label: 'news.ycombinator.com', count: 2810, percentage: 15.3 },\n            { id: '4', label: 'x.com', count: 1850, percentage: 10.0 },\n            { id: '5', label: 'Direct / Unknown', count: 1150, percentage: 6.3 },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { RankedBreakdownCard } from './RankedBreakdownCard';"
+    },
+    "components-cards-scatterbubblecard": {
+      "id": "components-cards-scatterbubblecard",
+      "path": "./src/components/cards/ScatterBubbleCard.stories.tsx",
+      "name": "ScatterBubbleCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "ScatterBubbleCard",
+        "definedInFile": "src/components/cards/ScatterBubbleCard.tsx",
+        "actualName": "ScatterBubbleCard",
+        "exportName": "ScatterBubbleCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-scatterbubblecard--account-usage-vs-nps",
+          "name": "Account Usage Vs Nps",
+          "snippet": "const AccountUsageVsNps = () => (\n  <ScatterBubbleCard\n    title=\"Feature Adoption vs. NPS Score\"\n    subtitle=\"Bubble size represents seat count\"\n    badge=\"Correlation\"\n    isCollapsible\n    fields={[\n      {\n        name: 'correlation',\n        type: 'scatter-chart',\n        value: {\n          xLabel: 'Weekly Active Features',\n          yLabel: 'NPS Score',\n          showBubbles: true,\n          points: [\n            { label: 'Acme Corp', x: 8, y: 74, z: 240, group: 'Enterprise' },\n            { label: 'Globex', x: 6, y: 62, z: 180, group: 'Enterprise' },\n            { label: 'Initech', x: 3, y: 38, z: 90, group: 'Pro' },\n            { label: 'Umbrella', x: 9, y: 82, z: 320, group: 'Enterprise' },\n            { label: 'Soylent', x: 5, y: 55, z: 110, group: 'Pro' },\n            { label: 'Stark Ind', x: 7, y: 69, z: 210, group: 'Enterprise' },\n            { label: 'Hooli', x: 2, y: 29, z: 70, group: 'Starter' },\n            { label: 'Pied Piper', x: 7, y: 78, z: 140, group: 'Pro' },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { ScatterBubbleCard } from './ScatterBubbleCard';"
+    },
+    "components-cards-sparklinelistcard": {
+      "id": "components-cards-sparklinelistcard",
+      "path": "./src/components/cards/SparklineListCard.stories.tsx",
+      "name": "SparklineListCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "SparklineListCard",
+        "definedInFile": "src/components/cards/SparklineListCard.tsx",
+        "actualName": "SparklineListCard",
+        "exportName": "SparklineListCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-sparklinelistcard--top-api-endpoints",
+          "name": "Top Api Endpoints",
+          "snippet": "const TopApiEndpoints = () => (\n  <SparklineListCard\n    title=\"Top API Endpoints\"\n    subtitle={'Requests per minute & 24h trend'}\n    badge=\"Edge\"\n    isCollapsible\n    fields={[\n      {\n        name: 'endpoints',\n        type: 'ranked-list',\n        value: {\n          valueHeader: 'Req / min',\n          items: [\n            {\n              id: '1',\n              label: 'POST /v1/events/ingest',\n              sublabel: '99.98% 2xx',\n              value: '14,280',\n              delta: '+18.4%',\n              tone: 'positive',\n              points: [\n                { label: '1', value: 95 },\n                { label: '2', value: 102 },\n                { label: '3', value: 118 },\n                { label: '4', value: 124 },\n                { label: '5', value: 142 },\n              ],\n            },\n            {\n              id: '2',\n              label: 'GET /v1/dashboards/query',\n              sublabel: '99.92% 2xx',\n              value: '8,410',\n              delta: '+6.1%',\n              tone: 'positive',\n              points: [\n                { label: '1', value: 78 },\n                { label: '2', value: 79 },\n                { label: '3', value: 81 },\n                { label: '4', value: 83 },\n                { label: '5', value: 84 },\n              ],\n            },\n            {\n              id: '3',\n              label: 'POST /v1/auth/token',\n              sublabel: '98.40% 2xx',\n              value: '3,190',\n              delta: '-4.2%',\n              tone: 'negative',\n              points: [\n                { label: '1', value: 38 },\n                { label: '2', value: 36 },\n                { label: '3', value: 35 },\n                { label: '4', value: 33 },\n                { label: '5', value: 31 },\n              ],\n            },\n            {\n              id: '4',\n              label: 'GET /v1/exports/csv',\n              sublabel: '99.70% 2xx',\n              value: '920',\n              delta: '+1.2%',\n              tone: 'neutral',\n              points: [\n                { label: '1', value: 90 },\n                { label: '2', value: 92 },\n                { label: '3', value: 91 },\n                { label: '4', value: 93 },\n                { label: '5', value: 92 },\n              ],\n            },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { SparklineListCard } from './SparklineListCard';"
+    },
+    "components-cards-systemhealthcard": {
+      "id": "components-cards-systemhealthcard",
+      "path": "./src/components/cards/SystemHealthCard.stories.tsx",
+      "name": "SystemHealthCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "SystemHealthCard",
+        "definedInFile": "src/components/cards/SystemHealthCard.tsx",
+        "actualName": "SystemHealthCard",
+        "exportName": "SystemHealthCard",
+        "props": {
+          "id": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "title": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "subtitle": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "badge": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isCollapsible": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "defaultCollapsed": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "emptyMessage": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "styles": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{ [cssProperty: string]: string }",
+              "signature": {
+                "properties": [
+                  {
+                    "key": {
+                      "name": "string"
+                    },
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "fields": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "ICardField"
+                }
+              ],
+              "raw": "TField[]"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-cards-systemhealthcard--cluster-services-status",
+          "name": "Cluster Services Status",
+          "snippet": "const ClusterServicesStatus = () => (\n  <SystemHealthCard\n    title=\"Core Infrastructure Health\"\n    subtitle={'Live uptime & p95 latency'}\n    badge=\"4/5 Healthy\"\n    isCollapsible\n    fields={[\n      {\n        name: 'services',\n        type: 'health-status',\n        value: {\n          services: [\n            {\n              id: '1',\n              name: 'Ingestion API Gateway',\n              region: 'us-east-1',\n              status: 'operational',\n              uptimePercent: 99.99,\n              latencyMs: 38,\n            },\n            {\n              id: '2',\n              name: 'ClickHouse Query Engine',\n              region: 'us-east-1',\n              status: 'operational',\n              uptimePercent: 99.95,\n              latencyMs: 112,\n            },\n            {\n              id: '3',\n              name: 'Webhook Dispatcher',\n              region: 'eu-central-1',\n              status: 'degraded',\n              uptimePercent: 98.4,\n              latencyMs: 420,\n            },\n            {\n              id: '4',\n              name: 'Auth & SSO Service',\n              region: 'global',\n              status: 'operational',\n              uptimePercent: 100.0,\n              latencyMs: 24,\n            },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { SystemHealthCard } from './SystemHealthCard';"
+    },
+    "components-chrome-appfooter": {
+      "id": "components-chrome-appfooter",
+      "path": "./src/components/chrome/AppFooter.stories.tsx",
+      "name": "AppFooter",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AppFooter",
+        "definedInFile": "src/components/chrome/AppFooter.tsx",
+        "actualName": "AppFooter",
+        "exportName": "AppFooter",
+        "props": {
+          "footer": {
+            "required": true,
+            "tsType": {
+              "name": "IFooter"
+            },
+            "description": ""
+          },
+          "callbacks": {
+            "required": false,
+            "tsType": {
+              "name": "Record",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "signature",
+                  "type": "function",
+                  "raw": "(id: string, data?: Record<string, unknown>) => void",
+                  "signature": {
+                    "arguments": [
+                      {
+                        "type": {
+                          "name": "string"
+                        },
+                        "name": "id"
+                      },
+                      {
+                        "type": {
+                          "name": "Record",
+                          "elements": [
+                            {
+                              "name": "string"
+                            },
+                            {
+                              "name": "unknown"
+                            }
+                          ],
+                          "raw": "Record<string, unknown>"
+                        },
+                        "name": "data"
+                      }
+                    ],
+                    "return": {
+                      "name": "void"
+                    }
+                  }
+                }
+              ],
+              "raw": "Record<string, NavCallbackFn>"
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-chrome-appfooter--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AppFooter\n    footer={globalConfig.footer}\n    callbacks={{\n      loadPage: fn(),\n    }}\n  />\n);",
+          "warning": "Incomplete snippet: `globalConfig` could not be resolved statically."
+        }
+      ],
+      "import": "import { AppFooter } from './AppFooter';\nimport { fn } from 'storybook/test';"
+    },
+    "components-chrome-appheader": {
+      "id": "components-chrome-appheader",
+      "path": "./src/components/chrome/AppHeader.stories.tsx",
+      "name": "AppHeader",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AppHeader",
+        "definedInFile": "src/components/chrome/AppHeader.tsx",
+        "actualName": "AppHeader",
+        "exportName": "AppHeader",
+        "props": {
+          "header": {
+            "required": true,
+            "tsType": {
+              "name": "IHeader"
+            },
+            "description": ""
+          },
+          "user": {
+            "required": false,
+            "tsType": {
+              "name": "IUser"
+            },
+            "description": ""
+          },
+          "activeNavId": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "callbacks": {
+            "required": false,
+            "tsType": {
+              "name": "Record",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "signature",
+                  "type": "function",
+                  "raw": "(id: string, data?: Record<string, unknown>) => void",
+                  "signature": {
+                    "arguments": [
+                      {
+                        "type": {
+                          "name": "string"
+                        },
+                        "name": "id"
+                      },
+                      {
+                        "type": {
+                          "name": "Record",
+                          "elements": [
+                            {
+                              "name": "string"
+                            },
+                            {
+                              "name": "unknown"
+                            }
+                          ],
+                          "raw": "Record<string, unknown>"
+                        },
+                        "name": "data"
+                      }
+                    ],
+                    "return": {
+                      "name": "void"
+                    }
+                  }
+                }
+              ],
+              "raw": "Record<string, NavCallbackFn>"
+            },
+            "description": ""
+          },
+          "theme": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'light' | 'dark'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'light'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'dark'"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'light'",
+              "computed": false
+            }
+          },
+          "onToggleTheme": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onSearch": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(query: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "query"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-chrome-appheader--default-with-search-and-nesting",
+          "name": "Default With Search And Nesting",
+          "snippet": "const DefaultWithSearchAndNesting = () => (\n  <AppHeader\n    header={globalConfig.header}\n    user={globalConfig.user}\n    activeNavId=\"nav-exec\"\n    theme=\"light\"\n    onToggleTheme={fn()}\n    onSearch={fn()}\n    callbacks={{\n      loadPage: fn(),\n    }}\n  />\n);",
+          "warning": "Incomplete snippet: `globalConfig` could not be resolved statically."
+        },
+        {
+          "id": "components-chrome-appheader--without-searchbar",
+          "name": "Without Searchbar",
+          "snippet": "const WithoutSearchbar = () => (\n  <AppHeader\n    header={{\n      ...globalConfig.header,\n      showSearchbar: false,\n    }}\n    user={globalConfig.user}\n    activeNavId=\"nav-store\"\n    callbacks={{\n      loadPage: fn(),\n    }}\n  />\n);",
+          "warning": "Incomplete snippet: `...globalConfig.header`, `globalConfig` could not be resolved statically."
+        }
+      ],
+      "import": "import { AppHeader } from './AppHeader';\nimport { fn } from 'storybook/test';"
+    },
+    "components-page-smartretailpages": {
+      "id": "components-page-smartretailpages",
+      "path": "./src/components/page/SmartRetailPages.stories.tsx",
+      "name": "DashboardShell",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "DashboardShell",
+        "definedInFile": "src/components/page/DashboardShell.tsx",
+        "actualName": "DashboardShell",
+        "exportName": "DashboardShell",
+        "props": {
+          "pages": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "IPage"
+                }
+              ],
+              "raw": "IPage[]"
+            },
+            "description": ""
+          },
+          "initialSlug": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "fetcher": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(\n  request: IBatchedComponentRequest,\n  signal?: AbortSignal,\n) => Promise<BatchedComponentResponse>",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "IBatchedComponentRequest"
+                    },
+                    "name": "request"
+                  },
+                  {
+                    "type": {
+                      "name": "AbortSignal"
+                    },
+                    "name": "signal"
+                  }
+                ],
+                "return": {
+                  "name": "Promise",
+                  "elements": [
+                    {
+                      "name": "Record",
+                      "elements": [
+                        {
+                          "name": "string"
+                        },
+                        {
+                          "name": "Record",
+                          "elements": [
+                            {
+                              "name": "string"
+                            },
+                            {
+                              "name": "unknown"
+                            }
+                          ],
+                          "raw": "Record<string, unknown>"
+                        }
+                      ],
+                      "raw": "Record<string, Record<string, unknown>>"
+                    }
+                  ],
+                  "raw": "Promise<BatchedComponentResponse>"
+                }
+              }
+            },
+            "description": ""
+          },
+          "forcedWidthPx": {
+            "required": false,
+            "tsType": {
+              "name": "number"
+            },
+            "description": ""
+          },
+          "showDebugMeta": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-page-smartretailpages--executive-omnichannel-overview",
+          "name": "Executive Omnichannel Overview",
+          "snippet": "const ExecutiveOmnichannelOverview = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--in-store-sensor-intelligence",
+          "name": "In Store Sensor Intelligence",
+          "snippet": "const InStoreSensorIntelligence = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"store-intelligence\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--ecommerce-conversion-funnel",
+          "name": "Ecommerce Conversion Funnel",
+          "snippet": "const EcommerceConversionFunnel = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"ecommerce-funnel\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--warehouse-inventory-operations",
+          "name": "Warehouse Inventory Operations",
+          "snippet": "const WarehouseInventoryOperations = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"warehouse-inventory\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--mobile-composition-375-px",
+          "name": "Mobile Composition 375 Px",
+          "snippet": "const MobileComposition375px = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    forcedWidthPx={375}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        },
+        {
+          "id": "components-page-smartretailpages--multipage-navigation-test",
+          "name": "Multipage Navigation Test",
+          "snippet": "const MultipageNavigationTest = () => (\n  <DashboardShell\n    pages={[\n      executiveOverviewJson as unknown as IPage,\n      storeIntelligenceJson as unknown as IPage,\n      ecommerceFunnelJson as unknown as IPage,\n      warehouseInventoryJson as unknown as IPage,\n    ]}\n    initialSlug=\"executive-overview\"\n    fetcher={syntheticBatchedFetcher}\n    showDebugMeta\n  />\n);",
+          "warning": "Incomplete snippet: `IPage` could not be resolved statically."
+        }
+      ],
+      "import": "import { DashboardShell } from './DashboardShell';\nimport executiveOverviewJson from '../../../../synthetic-data/pages/executive-overview.json';\nimport storeIntelligenceJson from '../../../../synthetic-data/pages/store-intelligence.json';\nimport ecommerceFunnelJson from '../../../../synthetic-data/pages/ecommerce-funnel.json';\nimport warehouseInventoryJson from '../../../../synthetic-data/pages/warehouse-inventory.json';\nimport { syntheticBatchedFetcher } from '../../mocks/syntheticFetcher';"
+    },
+    "example-button": {
+      "id": "example-button",
+      "path": "./src/stories/Button.stories.tsx",
+      "name": "Button",
+      "description": "Primary UI component for user interaction",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "Primary UI component for user interaction",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "src/stories/Button.tsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "primary": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Is this the principal call to action on the page?",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "backgroundColor": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "What background color to use"
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'small' | 'medium' | 'large'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'small'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'medium'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'large'"
+                }
+              ]
+            },
+            "description": "How large should the button be?",
+            "defaultValue": {
+              "value": "'medium'",
+              "computed": false
+            }
+          },
+          "label": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "Button contents"
+          },
+          "onClick": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": "Optional click handler"
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "example-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button onClick={fn()} primary label=\"Button\" />;"
+        },
+        {
+          "id": "example-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button onClick={fn()} label=\"Button\" />;"
+        },
+        {
+          "id": "example-button--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Button onClick={fn()} size=\"large\" label=\"Button\" />;"
+        },
+        {
+          "id": "example-button--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Button onClick={fn()} size=\"small\" label=\"Button\" />;"
+        }
+      ],
+      "import": "import { Button } from './Button';\nimport { fn } from 'storybook/test';"
+    },
+    "example-header": {
+      "id": "example-header",
+      "path": "./src/stories/Header.stories.tsx",
+      "name": "Header",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Header",
+        "definedInFile": "src/stories/Header.tsx",
+        "actualName": "Header",
+        "exportName": "Header",
+        "props": {
+          "user": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "object",
+              "raw": "{\n  name: string;\n}",
+              "signature": {
+                "properties": [
+                  {
+                    "key": "name",
+                    "value": {
+                      "name": "string",
+                      "required": true
+                    }
+                  }
+                ]
+              }
+            },
+            "description": ""
+          },
+          "onLogin": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onLogout": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "onCreateAccount": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "example-header--logged-in",
+          "name": "Logged In",
+          "snippet": "const LoggedIn = () => (\n  <Header\n    onLogin={fn()}\n    onLogout={fn()}\n    onCreateAccount={fn()}\n    user={{\n      name: 'Jane Doe',\n    }}\n  />\n);"
+        },
+        {
+          "id": "example-header--logged-out",
+          "name": "Logged Out",
+          "snippet": "const LoggedOut = () => (\n  <Header onLogin={fn()} onLogout={fn()} onCreateAccount={fn()} />\n);"
+        }
+      ],
+      "import": "import { Header } from './Header';\nimport { fn } from 'storybook/test';"
+    },
+    "example-page": {
+      "id": "example-page",
+      "path": "./src/stories/Page.stories.tsx",
+      "name": "Page",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Page",
+        "definedInFile": "src/stories/Page.tsx",
+        "actualName": "Page",
+        "exportName": "Page"
+      },
+      "stories": [
+        {
+          "id": "example-page--logged-out",
+          "name": "Logged Out",
+          "snippet": "const LoggedOut = () => <Page />;"
+        },
+        {
+          "id": "example-page--logged-in",
+          "name": "Logged In",
+          "snippet": "const LoggedIn = () => <Page />;"
+        }
+      ],
+      "import": "import { Page } from './Page';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 371
+  }
+}
