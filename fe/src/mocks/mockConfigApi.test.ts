@@ -22,7 +22,7 @@ describe('mockConfigApi & syntheticBatchedFetcher', () => {
     const controller = new AbortController();
     const promise = fetchPageStructure('executive-overview', controller.signal);
     controller.abort();
-    await expect(promise).rejects.toThrow('Aborted');
+    await expect(promise).rejects.toMatchObject({ name: 'AbortError' });
   });
 
   it('filters batched component data to requested fields', async () => {

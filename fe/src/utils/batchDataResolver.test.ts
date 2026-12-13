@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { batchResolvePageData, buildBatchedRequests } from './batchDataResolver';
-import type { IPage } from '../types/page';
+import { batchResolvePageData, buildBatchedRequests, type BatchedDataFetcher } from './batchDataResolver';
+import type { BatchedComponentResponse, IPage } from '../types/page';
 
 const SAMPLE_PAGE: IPage = {
   id: 'p1',
@@ -50,7 +50,7 @@ describe('batchDataResolver', () => {
   });
 
   it('merges fetched values into component.values and clears isLoading', async () => {
-    const fetcher = vi.fn(async (req) => {
+    const fetcher = vi.fn<BatchedDataFetcher>(async (req): Promise<BatchedComponentResponse> => {
       if (req.api === '/api/a') {
         return { c1: { metric: { amount: 99 } } };
       }

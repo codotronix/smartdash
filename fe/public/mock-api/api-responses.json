@@ -1,0 +1,346 @@
+{
+  "/api/v1/retail/executive": {
+    "exec-summary-strip": {
+      "grossRevenue": { "label": "Gross Omnichannel Sales", "amount": 18420000, "formatted": "$18.42M" },
+      "grossRevenueTrend": { "delta": 14.6, "direction": "up", "tone": "positive" },
+      "totalOrders": { "label": "Total Orders", "amount": 214890, "formatted": "214,890" },
+      "totalOrdersTrend": { "delta": 11.2, "direction": "up", "tone": "positive" },
+      "blendedAov": { "label": "Blended AOV", "amount": 85.72, "prefix": "$" },
+      "blendedAovTrend": { "delta": 3.1, "direction": "up", "tone": "positive" },
+      "returnRate": { "label": "Return Rate", "amount": 4.2, "suffix": "%" },
+      "returnRateTrend": { "delta": -0.6, "direction": "down", "tone": "positive" }
+    },
+    "exec-revenue-trend": {
+      "total7d": { "amount": 4280000, "formatted": "$4.28M (7D)" },
+      "total7dTrend": { "delta": 12.8, "direction": "up", "tone": "positive", "comparisonLabel": "vs. prior 7 days" },
+      "revenueSeries": {
+        "variant": "area",
+        "yAxisUnit": "K",
+        "showLegend": true,
+        "series": [
+          { "key": "inStore", "label": "Physical Stores ($K)" },
+          { "key": "online", "label": "Online App & Web ($K)" }
+        ],
+        "data": [
+          { "label": "Mon", "inStore": 342, "online": 218 },
+          { "label": "Tue", "inStore": 358, "online": 229 },
+          { "label": "Wed", "inStore": 374, "online": 241 },
+          { "label": "Thu", "inStore": 391, "online": 255 },
+          { "label": "Fri", "inStore": 448, "online": 276 },
+          { "label": "Sat", "inStore": 512, "online": 294 },
+          { "label": "Sun", "inStore": 465, "online": 277 }
+        ]
+      }
+    },
+    "exec-channel-share": {
+      "channelDonut": {
+        "variant": "donut",
+        "centerValue": "$18.42M",
+        "centerLabel": "Total Sales",
+        "segments": [
+          { "name": "Flagship & Regional POS", "value": 11420000, "formattedValue": "$11.42M" },
+          { "name": "iOS & Android App", "value": 4420000, "formattedValue": "$4.42M" },
+          { "name": "Desktop Web", "value": 1840000, "formattedValue": "$1.84M" },
+          { "name": "Click & Collect", "value": 740000, "formattedValue": "$0.74M" }
+        ]
+      }
+    },
+    "exec-q4-quota": {
+      "quota": {
+        "current": 48600000,
+        "target": 55000000,
+        "formattedCurrent": "$48.6M",
+        "formattedTarget": "$55.0M",
+        "statusLabel": "Ahead of pace (+4.8%)",
+        "tone": "positive"
+      },
+      "note": "16 days remaining in Q4"
+    },
+    "exec-store-vs-online": {
+      "storeAov": { "label": "Physical Store AOV", "amount": 94.4, "prefix": "$" },
+      "onlineAov": { "label": "Online App AOV", "amount": 76.2, "prefix": "$" },
+      "aovDiff": {
+        "delta": 23.9,
+        "direction": "up",
+        "tone": "info",
+        "comparisonLabel": "higher basket size in-store"
+      }
+    },
+    "exec-top-stores": {
+      "stores": {
+        "valueHeader": "7D Revenue",
+        "items": [
+          {
+            "id": "nyc-soho",
+            "label": "NYC SoHo Flagship",
+            "sublabel": "Conv: 31.4% · 18.2K visitors",
+            "value": "$642K",
+            "delta": "+16.2%",
+            "tone": "positive",
+            "points": [
+              { "label": "1", "value": 78 },
+              { "label": "2", "value": 81 },
+              { "label": "3", "value": 84 },
+              { "label": "4", "value": 89 },
+              { "label": "5", "value": 95 }
+            ]
+          },
+          {
+            "id": "london-regent",
+            "label": "London Regent St.",
+            "sublabel": "Conv: 28.9% · 15.6K visitors",
+            "value": "$518K",
+            "delta": "+9.4%",
+            "tone": "positive",
+            "points": [
+              { "label": "1", "value": 68 },
+              { "label": "2", "value": 70 },
+              { "label": "3", "value": 71 },
+              { "label": "4", "value": 74 },
+              { "label": "5", "value": 76 }
+            ]
+          },
+          {
+            "id": "tokyo-shibuya",
+            "label": "Tokyo Shibuya",
+            "sublabel": "Conv: 34.1% · 19.8K visitors",
+            "value": "$495K",
+            "delta": "+21.0%",
+            "tone": "positive",
+            "points": [
+              { "label": "1", "value": 61 },
+              { "label": "2", "value": 66 },
+              { "label": "3", "value": 72 },
+              { "label": "4", "value": 78 },
+              { "label": "5", "value": 84 }
+            ]
+          },
+          {
+            "id": "berlin-mitte",
+            "label": "Berlin Mitte",
+            "sublabel": "Conv: 22.1% · 9.4K visitors",
+            "value": "$284K",
+            "delta": "-3.1%",
+            "tone": "negative",
+            "points": [
+              { "label": "1", "value": 46 },
+              { "label": "2", "value": 45 },
+              { "label": "3", "value": 43 },
+              { "label": "4", "value": 42 },
+              { "label": "5", "value": 41 }
+            ]
+          }
+        ]
+      }
+    },
+    "exec-ai-insight": {
+      "insight": {
+        "severity": "positive",
+        "headline": "Tokyo Shibuya & NYC SoHo weekend conversion surged 21%",
+        "description": "Computer-vision queue telemetry shows sub-90s checkout wait times drove +14% impulse accessory attach rates. Replicating 2 floating mobile POS units in Berlin Mitte is projected to recover $42K/week.",
+        "metricImpact": "+$42K/wk est.",
+        "actionLabel": "Open Store Staffing Plan"
+      }
+    }
+  },
+  "/api/v1/retail/stores": {
+    "store-footfall-kpi": {
+      "footfall": { "amount": 284600, "formatted": "284,600" },
+      "footfallTrend": { "delta": 8.4, "direction": "up", "tone": "positive", "comparisonLabel": "vs. last 7 days" },
+      "footfallSpark": {
+        "color": "var(--sd-chart-1)",
+        "points": [
+          { "label": "Mon", "value": 34 },
+          { "label": "Tue", "value": 36 },
+          { "label": "Wed", "value": 38 },
+          { "label": "Thu", "value": 40 },
+          { "label": "Fri", "value": 45 },
+          { "label": "Sat", "value": 51 },
+          { "label": "Sun", "value": 40 }
+        ]
+      }
+    },
+    "store-queue-sla": {
+      "queueSla": {
+        "value": 94.2,
+        "min": 80,
+        "max": 100,
+        "unit": "%",
+        "label": "Under 2m Wait",
+        "thresholds": { "warning": 92, "critical": 88, "invert": true }
+      },
+      "note": "45 of 48 stores within SLA"
+    },
+    "store-dwell-kpi": {
+      "dwell": { "amount": 18.4, "suffix": " min" },
+      "dwellTrend": { "delta": 6.2, "direction": "up", "tone": "positive", "comparisonLabel": "avg zone dwell time" }
+    },
+    "store-footfall-heatmap": {
+      "heatmap": {
+        "colorScale": "blue",
+        "unit": "",
+        "xLabels": ["10am", "12pm", "2pm", "4pm", "6pm", "8pm"],
+        "yLabels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "cells": [
+          { "y": "Mon", "x": "10am", "value": 240 }, { "y": "Mon", "x": "12pm", "value": 420 }, { "y": "Mon", "x": "2pm", "value": 380 }, { "y": "Mon", "x": "4pm", "value": 510 }, { "y": "Mon", "x": "6pm", "value": 640 }, { "y": "Mon", "x": "8pm", "value": 310 },
+          { "y": "Tue", "x": "10am", "value": 260 }, { "y": "Tue", "x": "12pm", "value": 450 }, { "y": "Tue", "x": "2pm", "value": 400 }, { "y": "Tue", "x": "4pm", "value": 530 }, { "y": "Tue", "x": "6pm", "value": 670 }, { "y": "Tue", "x": "8pm", "value": 330 },
+          { "y": "Wed", "x": "10am", "value": 280 }, { "y": "Wed", "x": "12pm", "value": 470 }, { "y": "Wed", "x": "2pm", "value": 430 }, { "y": "Wed", "x": "4pm", "value": 560 }, { "y": "Wed", "x": "6pm", "value": 710 }, { "y": "Wed", "x": "8pm", "value": 360 },
+          { "y": "Thu", "x": "10am", "value": 300 }, { "y": "Thu", "x": "12pm", "value": 490 }, { "y": "Thu", "x": "2pm", "value": 460 }, { "y": "Thu", "x": "4pm", "value": 610 }, { "y": "Thu", "x": "6pm", "value": 780 }, { "y": "Thu", "x": "8pm", "value": 410 },
+          { "y": "Fri", "x": "10am", "value": 350 }, { "y": "Fri", "x": "12pm", "value": 560 }, { "y": "Fri", "x": "2pm", "value": 590 }, { "y": "Fri", "x": "4pm", "value": 740 }, { "y": "Fri", "x": "6pm", "value": 920 }, { "y": "Fri", "x": "8pm", "value": 540 },
+          { "y": "Sat", "x": "10am", "value": 520 }, { "y": "Sat", "x": "12pm", "value": 840 }, { "y": "Sat", "x": "2pm", "value": 980 }, { "y": "Sat", "x": "4pm", "value": 960 }, { "y": "Sat", "x": "6pm", "value": 880 }, { "y": "Sat", "x": "8pm", "value": 580 },
+          { "y": "Sun", "x": "10am", "value": 410 }, { "y": "Sun", "x": "12pm", "value": 690 }, { "y": "Sun", "x": "2pm", "value": 790 }, { "y": "Sun", "x": "4pm", "value": 740 }, { "y": "Sun", "x": "6pm", "value": 560 }, { "y": "Sun", "x": "8pm", "value": 310 }
+        ]
+      }
+    },
+    "store-scatter": {
+      "scatter": {
+        "xLabel": "Daily Footfall (Visitors)",
+        "yLabel": "Daily Revenue ($K)",
+        "showBubbles": true,
+        "points": [
+          { "label": "NYC SoHo", "x": 2600, "y": 92, "z": 18000, "group": "Flagship" },
+          { "label": "Tokyo Shibuya", "x": 2850, "y": 86, "z": 15500, "group": "Flagship" },
+          { "label": "London Regent", "x": 2240, "y": 74, "z": 14000, "group": "Flagship" },
+          { "label": "Chicago Loop", "x": 1480, "y": 49, "z": 9500, "group": "Regional" },
+          { "label": "Paris Marais", "x": 1620, "y": 54, "z": 8800, "group": "Regional" },
+          { "label": "Berlin Mitte", "x": 1340, "y": 40, "z": 8200, "group": "Regional" },
+          { "label": "Austin Domain", "x": 980, "y": 33, "z": 6400, "group": "Boutique" }
+        ]
+      }
+    },
+    "store-sensor-health": {
+      "sensors": {
+        "services": [
+          { "id": "cam-cv", "name": "Edge Vision Footfall Cameras", "region": "48 stores (312 nodes)", "status": "operational", "uptimePercent": 99.92, "latencyMs": 42 },
+          { "id": "pos-gw", "name": "In-Store POS Payment Terminals", "region": "Global", "status": "operational", "uptimePercent": 99.99, "latencyMs": 68 },
+          { "id": "rfid-shelf", "name": "Smart Shelf RFID Readers", "region": "EU & APAC", "status": "degraded", "uptimePercent": 98.15, "latencyMs": 310 },
+          { "id": "ble-beacon", "name": "Zone Dwell BLE Beacons", "region": "Global", "status": "operational", "uptimePercent": 99.84, "latencyMs": 29 }
+        ]
+      }
+    }
+  },
+  "/api/v1/retail/ecommerce": {
+    "ecom-funnel": {
+      "funnel": {
+        "steps": [
+          { "id": "1", "label": "App & Web Sessions", "count": 420000 },
+          { "id": "2", "label": "Product Detail Views", "count": 247800 },
+          { "id": "3", "label": "Added to Bag", "count": 79800 },
+          { "id": "4", "label": "Initiated Checkout", "count": 41200 },
+          { "id": "5", "label": "Completed Order", "count": 27720 }
+        ]
+      }
+    },
+    "ecom-referrers": {
+      "referrers": {
+        "totalLabel": "Total: 420K attributed sessions",
+        "items": [
+          { "id": "1", "label": "Direct / App Push", "count": 168000, "percentage": 40.0 },
+          { "id": "2", "label": "Organic Search", "count": 109200, "percentage": 26.0 },
+          { "id": "3", "label": "Paid Social (IG / TikTok)", "count": 79800, "percentage": 19.0 },
+          { "id": "4", "label": "Email Loyalty Campaigns", "count": 42000, "percentage": 10.0 },
+          { "id": "5", "label": "Affiliate Partners", "count": 21000, "percentage": 5.0 }
+        ]
+      }
+    },
+    "ecom-cohort-retention": {
+      "retention": {
+        "colorScale": "emerald",
+        "unit": "%",
+        "xLabels": ["M0", "M1", "M2", "M3", "M4", "M5"],
+        "yLabels": ["Jul Cohort", "Aug Cohort", "Sep Cohort", "Oct Cohort", "Nov Cohort"],
+        "cells": [
+          { "y": "Jul Cohort", "x": "M0", "value": 100 }, { "y": "Jul Cohort", "x": "M1", "value": 42 }, { "y": "Jul Cohort", "x": "M2", "value": 34 }, { "y": "Jul Cohort", "x": "M3", "value": 29 }, { "y": "Jul Cohort", "x": "M4", "value": 26 }, { "y": "Jul Cohort", "x": "M5", "value": 24 },
+          { "y": "Aug Cohort", "x": "M0", "value": 100 }, { "y": "Aug Cohort", "x": "M1", "value": 45 }, { "y": "Aug Cohort", "x": "M2", "value": 37 }, { "y": "Aug Cohort", "x": "M3", "value": 31 }, { "y": "Aug Cohort", "x": "M4", "value": 28 },
+          { "y": "Sep Cohort", "x": "M0", "value": 100 }, { "y": "Sep Cohort", "x": "M1", "value": 48 }, { "y": "Sep Cohort", "x": "M2", "value": 39 }, { "y": "Sep Cohort", "x": "M3", "value": 33 },
+          { "y": "Oct Cohort", "x": "M0", "value": 100 }, { "y": "Oct Cohort", "x": "M1", "value": 51 }, { "y": "Oct Cohort", "x": "M2", "value": 42 },
+          { "y": "Nov Cohort", "x": "M0", "value": 100 }, { "y": "Nov Cohort", "x": "M1", "value": 54 }
+        ]
+      }
+    },
+    "ecom-channel-bars": {
+      "channelBars": {
+        "layout": "horizontal",
+        "mode": "grouped",
+        "yAxisUnit": "%",
+        "series": [
+          { "key": "conv", "label": "Conversion Rate (%)" },
+          { "key": "repeat", "label": "Repeat Buyer (%)" }
+        ],
+        "data": [
+          { "label": "iOS App", "conv": 7.8, "repeat": 44 },
+          { "label": "Android App", "conv": 6.9, "repeat": 39 },
+          { "label": "Desktop Web", "conv": 5.4, "repeat": 31 },
+          { "label": "Mobile Web", "conv": 3.6, "repeat": 22 }
+        ]
+      }
+    }
+  },
+  "/api/v1/retail/warehouse": {
+    "wh-fulfillment-sla": {
+      "sla": {
+        "current": 96.4,
+        "target": 98.0,
+        "unit": "%",
+        "statusLabel": "1.6% below target (peak season load)",
+        "tone": "warning"
+      },
+      "note": "Same-day dispatch cutoff: 4:00 PM local"
+    },
+    "wh-region-bars": {
+      "regionShipments": {
+        "layout": "vertical",
+        "mode": "stacked",
+        "yAxisUnit": "K",
+        "series": [
+          { "key": "sameDay", "label": "Same-Day" },
+          { "key": "nextDay", "label": "Next-Day" },
+          { "key": "standard", "label": "Standard" }
+        ],
+        "data": [
+          { "label": "Newark Hub", "sameDay": 24, "nextDay": 19, "standard": 8 },
+          { "label": "Dallas Hub", "sameDay": 18, "nextDay": 15, "standard": 7 },
+          { "label": "Rotterdam", "sameDay": 21, "nextDay": 17, "standard": 6 },
+          { "label": "Tokyo Bay", "sameDay": 26, "nextDay": 14, "standard": 5 }
+        ]
+      }
+    },
+    "wh-sku-table": {
+      "skuTable": {
+        "columns": [
+          { "key": "sku", "label": "SKU", "sortable": true },
+          { "key": "product", "label": "Product Name" },
+          { "key": "hub", "label": "Hub" },
+          { "key": "onHand", "label": "On Hand", "align": "right", "sortable": true },
+          { "key": "daysLeft", "label": "Cover (Days)", "align": "right", "sortable": true },
+          { "key": "status", "label": "Risk", "align": "right" }
+        ],
+        "rows": [
+          { "id": "1", "sku": "AET-402", "product": "Merino Wool Overcoat", "hub": "Rotterdam", "onHand": 142, "daysLeft": 2.4, "status": { "label": "Critical", "tone": "negative" } },
+          { "id": "2", "sku": "AET-118", "product": "Carbon Trail Runner", "hub": "Newark", "onHand": 410, "daysLeft": 4.8, "status": { "label": "Low", "tone": "warning" } },
+          { "id": "3", "sku": "AET-890", "product": "Everyday Tech Backpack", "hub": "Tokyo Bay", "onHand": 1840, "daysLeft": 18.2, "status": { "label": "Healthy", "tone": "positive" } },
+          { "id": "4", "sku": "AET-255", "product": "Cashmere Crewneck", "hub": "Dallas", "onHand": 215, "daysLeft": 3.1, "status": { "label": "Low", "tone": "warning" } }
+        ]
+      }
+    },
+    "wh-activity": {
+      "events": {
+        "events": [
+          { "id": "1", "actor": "Auto-Replenish AI", "action": "created transfer order", "target": "800 units AET-402 → Rotterdam", "timestamp": "8m ago", "tone": "info" },
+          { "id": "2", "actor": "Tokyo Bay WMS", "action": "cleared morning wave", "target": "4,120 parcels", "timestamp": "34m ago", "tone": "positive" },
+          { "id": "3", "actor": "EU RFID Gateway", "action": "reported packet loss on", "target": "Dock 4 Scanner", "timestamp": "1h ago", "tone": "warning" },
+          { "id": "4", "actor": "Newark Hub", "action": "flagged carrier delay for", "target": "Northeast Route #12", "timestamp": "2h ago", "tone": "negative" }
+        ]
+      }
+    },
+    "wh-ai-insight": {
+      "insight": {
+        "severity": "warning",
+        "headline": "Winter SKU AET-402 projected to stock out in Rotterdam within 58 hours",
+        "description": "EU cold-front demand is running 2.3x above 30-day baseline. Rerouting 800 units from Dallas surplus avoids an estimated $94K in lost weekend sales.",
+        "metricImpact": "$94K at risk",
+        "actionLabel": "Approve Inter-Hub Transfer"
+      }
+    }
+  }
+}

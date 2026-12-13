@@ -1,0 +1,204 @@
+{
+  "id": "page-exec-overview",
+  "slug": "executive-overview",
+  "title": "Executive Omnichannel Overview",
+  "subtitle": "Global store & digital revenue performance across 48 locations",
+  "badge": "Aether Retail",
+  "compositions": {
+    ":400": "layout-mobile",
+    "400:900": "layout-tablet",
+    "900:1200": "layout-laptop",
+    "1200:": "layout-desktop"
+  },
+  "layouts": {
+    "layout-mobile": {
+      "id": "layout-mobile",
+      "name": "Mobile Stack",
+      "rowIds": ["row-summary", "row-insight-single", "row-trend-single", "row-donut-single", "row-quota-single", "row-comp-single", "row-stores-single"]
+    },
+    "layout-tablet": {
+      "id": "layout-tablet",
+      "name": "Tablet 2-Col",
+      "rowIds": ["row-summary", "row-insight-single", "row-trend-single", "row-donut-quota", "row-comp-stores"]
+    },
+    "layout-laptop": {
+      "id": "layout-laptop",
+      "name": "Laptop",
+      "rowIds": ["row-summary", "row-trend-donut", "row-quota-comp", "row-stores-insight"]
+    },
+    "layout-desktop": {
+      "id": "layout-desktop",
+      "name": "Desktop Bento",
+      "rowIds": ["row-summary", "row-trend-donut", "row-quota-comp", "row-stores-insight"]
+    }
+  },
+  "rows": {
+    "row-summary": {
+      "id": "row-summary",
+      "componentIds": ["exec-summary-strip"],
+      "flexWidthRatio": "1"
+    },
+    "row-trend-donut": {
+      "id": "row-trend-donut",
+      "title": "Revenue Velocity & Channel Mix",
+      "componentIds": ["exec-revenue-trend", "exec-channel-share"],
+      "flexWidthRatio": "2:1"
+    },
+    "row-quota-comp": {
+      "id": "row-quota-comp",
+      "title": "Quarterly Target & Basket Comparison",
+      "componentIds": ["exec-q4-quota", "exec-store-vs-online"],
+      "flexWidthRatio": "1:1"
+    },
+    "row-stores-insight": {
+      "id": "row-stores-insight",
+      "title": "Flagship Leaderboard & AI Signal",
+      "componentIds": ["exec-top-stores", "exec-ai-insight"],
+      "flexWidthRatio": "3:2"
+    },
+    "row-insight-single": {
+      "id": "row-insight-single",
+      "componentIds": ["exec-ai-insight"],
+      "flexWidthRatio": "1"
+    },
+    "row-trend-single": {
+      "id": "row-trend-single",
+      "componentIds": ["exec-revenue-trend"],
+      "flexWidthRatio": "1"
+    },
+    "row-donut-single": {
+      "id": "row-donut-single",
+      "componentIds": ["exec-channel-share"],
+      "flexWidthRatio": "1"
+    },
+    "row-quota-single": {
+      "id": "row-quota-single",
+      "componentIds": ["exec-q4-quota"],
+      "flexWidthRatio": "1"
+    },
+    "row-comp-single": {
+      "id": "row-comp-single",
+      "componentIds": ["exec-store-vs-online"],
+      "flexWidthRatio": "1"
+    },
+    "row-stores-single": {
+      "id": "row-stores-single",
+      "componentIds": ["exec-top-stores"],
+      "flexWidthRatio": "1"
+    },
+    "row-donut-quota": {
+      "id": "row-donut-quota",
+      "componentIds": ["exec-channel-share", "exec-q4-quota"],
+      "flexWidthRatio": "1:1"
+    },
+    "row-comp-stores": {
+      "id": "row-comp-stores",
+      "componentIds": ["exec-store-vs-online", "exec-top-stores"],
+      "flexWidthRatio": "1:1"
+    }
+  },
+  "components": {
+    "exec-summary-strip": {
+      "id": "exec-summary-strip",
+      "templateId": "multi-metric",
+      "title": "Global Omnichannel Pulse",
+      "subtitle": "Trailing 30-day consolidated performance",
+      "badge": "Live",
+      "isCollapsible": false,
+      "columns": 4,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "grossRevenue", "type": "number", "value": { "label": "Gross Sales", "amount": 0 } },
+        { "name": "grossRevenueTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } },
+        { "name": "totalOrders", "type": "number", "value": { "label": "Total Orders", "amount": 0 } },
+        { "name": "totalOrdersTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } },
+        { "name": "blendedAov", "type": "number", "value": { "label": "Blended AOV", "amount": 0 } },
+        { "name": "blendedAovTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } },
+        { "name": "returnRate", "type": "number", "value": { "label": "Return Rate", "amount": 0 } },
+        { "name": "returnRateTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } }
+      ]
+    },
+    "exec-revenue-trend": {
+      "id": "exec-revenue-trend",
+      "templateId": "line-area-chart",
+      "title": "7-Day Revenue Split",
+      "subtitle": "Physical Stores vs. Digital App & Web",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "total7d", "type": "number", "value": { "amount": 0 } },
+        { "name": "total7dTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } },
+        { "name": "revenueSeries", "type": "line-chart", "value": { "series": [], "data": [] } }
+      ]
+    },
+    "exec-channel-share": {
+      "id": "exec-channel-share",
+      "templateId": "donut-chart",
+      "title": "Revenue by Channel",
+      "subtitle": "30-day attribution",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "channelDonut", "type": "donut-chart", "value": { "segments": [] } }
+      ]
+    },
+    "exec-q4-quota": {
+      "id": "exec-q4-quota",
+      "templateId": "progress-goal",
+      "title": "Q4 Revenue Target",
+      "subtitle": "Global omnichannel quota",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "quota", "type": "progress", "value": { "current": 0, "target": 100 } },
+        { "name": "note", "type": "text", "value": "" }
+      ]
+    },
+    "exec-store-vs-online": {
+      "id": "exec-store-vs-online",
+      "templateId": "comparison-metric",
+      "title": "Basket Size: Store vs. App",
+      "subtitle": "Average order value comparison",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "storeAov", "type": "number", "value": { "amount": 0 } },
+        { "name": "onlineAov", "type": "number", "value": { "amount": 0 } },
+        { "name": "aovDiff", "type": "trend", "value": { "delta": 0, "direction": "flat" } }
+      ]
+    },
+    "exec-top-stores": {
+      "id": "exec-top-stores",
+      "templateId": "sparkline-list",
+      "title": "Flagship Store Velocity",
+      "subtitle": "7-day revenue & visitor conversion",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        { "name": "stores", "type": "ranked-list", "value": { "items": [] } }
+      ]
+    },
+    "exec-ai-insight": {
+      "id": "exec-ai-insight",
+      "templateId": "insight-callout",
+      "title": "AI Operations Recommendation",
+      "badge": "SmartDash AI",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/executive",
+      "values": {},
+      "fields": [
+        {
+          "name": "insight",
+          "type": "insight",
+          "value": { "severity": "info", "headline": "Loading...", "description": "" }
+        }
+      ]
+    }
+  }
+}

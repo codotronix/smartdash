@@ -1,74 +1,61 @@
-import globalElementsJson from '../../../synthetic-data/global-elements.json';
-import executiveOverviewJson from '../../../synthetic-data/pages/executive-overview.json';
-import storeIntelligenceJson from '../../../synthetic-data/pages/store-intelligence.json';
-import ecommerceFunnelJson from '../../../synthetic-data/pages/ecommerce-funnel.json';
-import warehouseInventoryJson from '../../../synthetic-data/pages/warehouse-inventory.json';
-import apiResponsesJson from '../../../synthetic-data/api-responses.json';
 import type { IGlobalElements } from '../types/global';
 import type { BatchedComponentResponse, IBatchedComponentRequest, IPage } from '../types/page';
 
-const PAGE_MAP: Record<string, IPage> = {
-  'executive-overview': executiveOverviewJson as unknown as IPage,
-  'store-intelligence': storeIntelligenceJson as unknown as IPage,
-  'ecommerce-funnel': ecommerceFunnelJson as unknown as IPage,
-  'warehouse-inventory': warehouseInventoryJson as unknown as IPage,
-};
-
-const API_RESPONSES = apiResponsesJson as Record<string, BatchedComponentResponse>;
-
-function delayWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(new DOMException('Aborted', 'AbortError'));
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      signal?.removeEventListener('abort', onAbort);
-      resolve();
-    }, ms);
-
-    const onAbort = () => {
-      window.clearTimeout(timer);
-      reject(new DOMException('Aborted', 'AbortError'));
-    };
-
-    signal?.addEventListener('abort', onAbort, { once: true });
+async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
   });
+
+  if (!response.ok) {
+    throw new Error(`Request failed (${response.status}): ${url}`);
+  }
+
+  return (await response.json()) as T;
 }
 
 /**
- * Call 1: Fetch GlobalElements (header, footer, user).
+ * Call 1: Fetch GlobalElements (header, footer, user) via real HTTP fetch.
  */
 export async function fetchGlobalElements(signal?: AbortSignal): Promise<IGlobalElements> {
-  await delayWithAbort(120, signal);
-  return globalElementsJson as unknown as IGlobalElements;
+  return fetchJson<IGlobalElements>('./mock-api/global-elements.json', signal);
 }
 
 /**
- * Call 2: Fetch IPage structure JSON by pageId.
+ * Call 2: Fetch IPage structure JSON by pageId via real HTTP fetch.
  */
 export async function fetchPageStructure(
   pageId: string,
   signal?: AbortSignal,
 ): Promise<IPage> {
-  await delayWithAbort(140, signal);
-  const page = PAGE_MAP[pageId];
-  if (!page) {
+  try {
+    return await fetchJson<IPage>(
+      `./mock-api/pages/${encodeURIComponent(pageId)}.json`,
+      signal,
+    );
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw err;
+    }
     throw new Error(`Page "${pageId}" not found.`);
   }
-  return page;
 }
 
 /**
- * Call 3: Batched component data fetcher per unique `api` URL with AbortSignal support.
+ * Call 3: Batched component data fetcher per unique `api` URL via real HTTP fetch.
+ * Includes `?endpoint=...` query param so each batched call is clearly visible in DevTools.
  */
 export async function fetchBatchedComponentData(
   request: IBatchedComponentRequest,
   signal?: AbortSignal,
 ): Promise<BatchedComponentResponse> {
-  await delayWithAbort(240, signal);
-  const endpointData = API_RESPONSES[request.api] ?? {};
+  const allResponses = await fetchJson<Record<string, BatchedComponentResponse>>(
+    `./mock-api/api-responses.json?endpoint=${encodeURIComponent(request.api)}`,
+    signal,
+  );
+
+  const endpointData = allResponses[request.api] ?? {};
   const result: BatchedComponentResponse = {};
 
   for (const item of request.components) {

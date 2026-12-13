@@ -1,0 +1,143 @@
+{
+  "id": "page-store-intel",
+  "slug": "store-intelligence",
+  "title": "In-Store Sensor & Footfall Intelligence",
+  "subtitle": "Edge computer-vision footfall, checkout queue SLAs, and hardware telemetry",
+  "badge": "48 Stores",
+  "compositions": {
+    ":400": "layout-mobile",
+    "400:900": "layout-tablet",
+    "900:": "layout-desktop"
+  },
+  "layouts": {
+    "layout-mobile": {
+      "id": "layout-mobile",
+      "name": "Mobile",
+      "rowIds": ["row-footfall-single", "row-sla-single", "row-dwell-single", "row-heatmap-single", "row-scatter-single", "row-health-single"]
+    },
+    "layout-tablet": {
+      "id": "layout-tablet",
+      "name": "Tablet",
+      "rowIds": ["row-kpis-tablet", "row-heatmap-single", "row-scatter-health"]
+    },
+    "layout-desktop": {
+      "id": "layout-desktop",
+      "name": "Desktop",
+      "rowIds": ["row-top-kpis", "row-heatmap-scatter", "row-health"]
+    }
+  },
+  "rows": {
+    "row-top-kpis": {
+      "id": "row-top-kpis",
+      "componentIds": ["store-footfall-kpi", "store-queue-sla", "store-dwell-kpi"],
+      "flexWidthRatio": "1:1:1"
+    },
+    "row-kpis-tablet": {
+      "id": "row-kpis-tablet",
+      "componentIds": ["store-footfall-kpi", "store-queue-sla"],
+      "flexWidthRatio": "1:1"
+    },
+    "row-heatmap-scatter": {
+      "id": "row-heatmap-scatter",
+      "title": "Spatial Traffic & Revenue Correlation",
+      "componentIds": ["store-footfall-heatmap", "store-scatter"],
+      "flexWidthRatio": "1:1"
+    },
+    "row-health": {
+      "id": "row-health",
+      "title": "In-Store IoT & Edge Camera Fleet",
+      "componentIds": ["store-sensor-health"],
+      "flexWidthRatio": "1"
+    },
+    "row-footfall-single": { "id": "row-footfall-single", "componentIds": ["store-footfall-kpi"], "flexWidthRatio": "1" },
+    "row-sla-single": { "id": "row-sla-single", "componentIds": ["store-queue-sla"], "flexWidthRatio": "1" },
+    "row-dwell-single": { "id": "row-dwell-single", "componentIds": ["store-dwell-kpi"], "flexWidthRatio": "1" },
+    "row-heatmap-single": { "id": "row-heatmap-single", "componentIds": ["store-footfall-heatmap"], "flexWidthRatio": "1" },
+    "row-scatter-single": { "id": "row-scatter-single", "componentIds": ["store-scatter"], "flexWidthRatio": "1" },
+    "row-health-single": { "id": "row-health-single", "componentIds": ["store-sensor-health"], "flexWidthRatio": "1" },
+    "row-scatter-health": {
+      "id": "row-scatter-health",
+      "componentIds": ["store-scatter", "store-sensor-health"],
+      "flexWidthRatio": "1:1"
+    }
+  },
+  "components": {
+    "store-footfall-kpi": {
+      "id": "store-footfall-kpi",
+      "templateId": "kpi-metric",
+      "title": "Weekly Store Footfall",
+      "subtitle": "Edge camera unique entries",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "footfall", "type": "number", "value": { "amount": 0 } },
+        { "name": "footfallTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } },
+        { "name": "footfallSpark", "type": "sparkline", "value": { "points": [] } }
+      ]
+    },
+    "store-queue-sla": {
+      "id": "store-queue-sla",
+      "templateId": "radial-gauge",
+      "title": "Checkout Queue SLA",
+      "subtitle": "Wait time < 2 minutes",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "queueSla", "type": "radial-chart", "value": { "value": 0, "label": "SLA" } },
+        { "name": "note", "type": "text", "value": "" }
+      ]
+    },
+    "store-dwell-kpi": {
+      "id": "store-dwell-kpi",
+      "templateId": "kpi-metric",
+      "title": "Avg Zone Dwell Time",
+      "subtitle": "Apparel & footwear zones",
+      "isCollapsible": false,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "dwell", "type": "number", "value": { "amount": 0 } },
+        { "name": "dwellTrend", "type": "trend", "value": { "delta": 0, "direction": "flat" } }
+      ]
+    },
+    "store-footfall-heatmap": {
+      "id": "store-footfall-heatmap",
+      "templateId": "heatmap",
+      "title": "Hourly Footfall Intensity",
+      "subtitle": "Avg visitors per hour across 48 stores",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "heatmap", "type": "heatmap", "value": { "xLabels": [], "yLabels": [], "cells": [] } }
+      ]
+    },
+    "store-scatter": {
+      "id": "store-scatter",
+      "templateId": "scatter-chart",
+      "title": "Footfall vs. Store Revenue",
+      "subtitle": "Bubble size = store square footage",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "scatter", "type": "scatter-chart", "value": { "xLabel": "Footfall", "yLabel": "Revenue", "points": [] } }
+      ]
+    },
+    "store-sensor-health": {
+      "id": "store-sensor-health",
+      "templateId": "system-health",
+      "title": "Edge Telemetry & Hardware Status",
+      "subtitle": "Cameras, POS terminals & RFID shelves",
+      "badge": "3/4 Healthy",
+      "isCollapsible": true,
+      "api": "/api/v1/retail/stores",
+      "values": {},
+      "fields": [
+        { "name": "sensors", "type": "health-status", "value": { "services": [] } }
+      ]
+    }
+  }
+}

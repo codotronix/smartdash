@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "build:gh-pages": "npm run build && npm run build-storybook && rm -rf dist/storybook && cp -r storybook-static dist/storybook && touch dist/.nojekyll",
+    "build:gh-pages": "npm run sync:mock-api && npm run build && npm run build-storybook && rm -rf dist/storybook && cp -r storybook-static dist/storybook && touch dist/.nojekyll",
+    "sync:mock-api": "rm -rf public/mock-api && mkdir -p public/mock-api && cp -r ../synthetic-data/* public/mock-api/",
     "deploy:gh-pages": "npm run build:gh-pages && npx --yes gh-pages -d dist --dotfiles",
     "test": "vitest run --project unit",
     "test:coverage": "vitest run --project unit --coverage"
