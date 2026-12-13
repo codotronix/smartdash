@@ -5,6 +5,7 @@
 [![Live App](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github)](https://codotronix.github.io/smartdash/)
 [![Storybook](https://img.shields.io/badge/Storybook-11-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://codotronix.github.io/smartdash/storybook/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/codotronix/smartdash/deploy-storybook.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/codotronix/smartdash/actions/workflows/deploy-storybook.yml)
+[![Test Coverage](https://img.shields.io/badge/Coverage-89.8%25-10b981?style=for-the-badge&logo=vitest&logoColor=white)](#quick-start)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -88,6 +89,8 @@ npm install
 | `npm run build` | Type-check (`tsc -b`) and build the Vite production bundle |
 | `npm run build-storybook` | Build static Storybook into `fe/storybook-static` |
 | `npx storybook tools test run --changed` | Run Storybook component & accessibility tests in headless Chromium |
+| `npm run test` | Run frontend unit tests in headless Chromium via Vitest |
+| `npm run test:coverage` | Run unit tests with V8 coverage report (`>= 80%` threshold) |
 | `npm run deploy:gh-pages` | Build both App + Storybook (`dist/` + `dist/storybook/`) and publish to `gh-pages` |
 
 ---
