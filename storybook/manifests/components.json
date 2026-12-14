@@ -1,6 +1,237 @@
 {
   "v": 0,
   "components": {
+    "components-agent-aiassistantdrawer": {
+      "id": "components-agent-aiassistantdrawer",
+      "path": "./src/components/agent/AiAssistantDrawer.stories.tsx",
+      "name": "AiAssistantDrawer",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "AiAssistantDrawer",
+        "definedInFile": "src/components/agent/AiAssistantDrawer.tsx",
+        "actualName": "AiAssistantDrawer",
+        "exportName": "AiAssistantDrawer",
+        "props": {
+          "isOpen": {
+            "required": true,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": ""
+          },
+          "onClose": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "assistantName": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Ana'",
+              "computed": false
+            }
+          },
+          "messages": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "IAgentMessage"
+                }
+              ],
+              "raw": "IAgentMessage[]"
+            },
+            "description": ""
+          },
+          "uiContext": {
+            "required": true,
+            "tsType": {
+              "name": "IAgentUiContext"
+            },
+            "description": ""
+          },
+          "userRoleKey": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isSending": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "statusText": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null",
+              "computed": false
+            }
+          },
+          "onSendMessage": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(message: string) => Promise<void> | void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "message"
+                  }
+                ],
+                "return": {
+                  "name": "union",
+                  "raw": "Promise<void> | void",
+                  "elements": [
+                    {
+                      "name": "Promise",
+                      "elements": [
+                        {
+                          "name": "void"
+                        }
+                      ],
+                      "raw": "Promise<void>"
+                    },
+                    {
+                      "name": "void"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "onResolveHitl": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(proposalId: string, decision: 'approved' | 'rejected') => Promise<void> | void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "proposalId"
+                  },
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "'approved' | 'rejected'",
+                      "elements": [
+                        {
+                          "name": "literal",
+                          "value": "'approved'"
+                        },
+                        {
+                          "name": "literal",
+                          "value": "'rejected'"
+                        }
+                      ]
+                    },
+                    "name": "decision"
+                  }
+                ],
+                "return": {
+                  "name": "union",
+                  "raw": "Promise<void> | void",
+                  "elements": [
+                    {
+                      "name": "Promise",
+                      "elements": [
+                        {
+                          "name": "void"
+                        }
+                      ],
+                      "raw": "Promise<void>"
+                    },
+                    {
+                      "name": "void"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": ""
+          },
+          "onNewChat": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-agent-aiassistantdrawer--empty-with-suggestions",
+          "name": "Empty With Suggestions",
+          "snippet": "const EmptyWithSuggestions = () => (\n  <AiAssistantDrawer\n    isOpen\n    onClose={fn()}\n    messages={[]}\n    uiContext={{\n      pageId: 'warehouse-inventory',\n      pageTitle: 'Warehouse & Inventory Operations',\n      visibleCards: ['Same-Day Dispatch SLA', 'Critical SKU Stockout Watchlist'],\n      dateRange: '30D' as const,\n      countryCode: null,\n      storeId: null,\n    }}\n    userRoleKey=\"executive\"\n    onSendMessage={fn()}\n    onResolveHitl={fn()}\n  />\n);"
+        },
+        {
+          "id": "components-agent-aiassistantdrawer--grounded-with-hitl-proposal",
+          "name": "Grounded With Hitl Proposal",
+          "snippet": "const GroundedWithHitlProposal = () => (\n  <AiAssistantDrawer\n    isOpen\n    onClose={fn()}\n    uiContext={{\n      pageId: 'warehouse-inventory',\n      pageTitle: 'Warehouse & Inventory Operations',\n      visibleCards: ['Same-Day Dispatch SLA', 'Critical SKU Stockout Watchlist'],\n      dateRange: '30D' as const,\n      countryCode: null,\n      storeId: null,\n    }}\n    userRoleKey=\"executive\"\n    onSendMessage={fn()}\n    onResolveHitl={fn()}\n    onNewChat={fn()}\n    messages={[\n      {\n        id: '1',\n        role: 'user',\n        content: 'Draft a transfer of 800 units of AET-402 from Newark Hub to Rotterdam EU Hub.',\n      },\n      {\n        id: '2',\n        role: 'assistant',\n        content:\n          'Rotterdam EU Hub currently has 142 units (2.4 days cover, Critical). I drafted transfer proposal trf-901 to move 800 units from Newark Hub. Please approve to execute.',\n        toolsCalled: ['get_sku_stockout_risks', 'draft_inter_hub_transfer'],\n        groundingStatus: 'grounded',\n        hitlProposal: {\n          proposalId: 'trf-901',\n          type: 'inventory_transfer',\n          status: 'pending',\n          sku: 'AET-402',\n          fromWarehouse: 'Newark Hub',\n          toWarehouse: 'Rotterdam EU Hub',\n          quantity: 800,\n          rationale: 'Prevent Rotterdam stockout',\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-agent-aiassistantdrawer--streaming-status",
+          "name": "Streaming Status",
+          "snippet": "const StreamingStatus = () => (\n  <AiAssistantDrawer\n    isOpen\n    onClose={fn()}\n    uiContext={{\n      pageId: 'warehouse-inventory',\n      pageTitle: 'Warehouse & Inventory Operations',\n      visibleCards: ['Same-Day Dispatch SLA', 'Critical SKU Stockout Watchlist'],\n      dateRange: '30D' as const,\n      countryCode: null,\n      storeId: null,\n    }}\n    isSending\n    statusText=\"Executed tools: get_revenue_and_kpi_summary\"\n    onSendMessage={fn()}\n    messages={[\n      { id: '1', role: 'user', content: 'Summarize global revenue in the last 30 days' },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { AiAssistantDrawer } from './AiAssistantDrawer';\nimport { fn } from 'storybook/test';"
+    },
     "components-auth-signinpage": {
       "id": "components-auth-signinpage",
       "path": "./src/components/auth/SignInPage.stories.tsx",
@@ -2865,6 +3096,32 @@
               }
             },
             "description": ""
+          },
+          "onToggleAi": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "() => void",
+              "signature": {
+                "arguments": [],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "aiAssistantName": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Ana'",
+              "computed": false
+            }
           }
         }
       },
@@ -3241,6 +3498,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 898
+    "durationMs": 748
   }
 }

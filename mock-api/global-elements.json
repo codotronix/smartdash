@@ -1,4 +1,8 @@
 {
+  "ai-chat": {
+    "enabled": true,
+    "name": "Ana"
+  },
   "header": {
     "brandTitle": "SmartDash · Aether Retail",
     "showSearchbar": true,
