@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Bot, ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { IHeader, INavItem, IUser, NavCallbackFn } from '../../types/global';
 
 export interface AppHeaderProps {
@@ -11,6 +11,8 @@ export interface AppHeaderProps {
   onToggleTheme?: () => void;
   onSearch?: (query: string) => void;
   onSignOut?: () => void;
+  onToggleAi?: () => void;
+  aiAssistantName?: string;
 }
 
 const DefaultLogo: React.FC = () => (
@@ -38,6 +40,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onToggleTheme,
   onSearch,
   onSignOut,
+  onToggleAi,
+  aiAssistantName = 'Ana',
 }) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -211,6 +215,18 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                 className="h-8 w-44 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)] pl-8 pr-3 text-xs text-[var(--sd-text-primary)] placeholder:text-[var(--sd-text-muted)] focus:border-[var(--sd-accent)] focus:outline-none lg:w-56"
               />
             </form>
+          )}
+
+          {onToggleAi && (
+            <button
+              type="button"
+              onClick={onToggleAi}
+              aria-label={`Ask ${aiAssistantName}`}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--sd-accent)] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--sd-accent-hover)]"
+            >
+              <Bot className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Ask {aiAssistantName}</span>
+            </button>
           )}
 
           {onToggleTheme && (

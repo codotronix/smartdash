@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, String, Text
@@ -174,3 +174,58 @@ class PageTemplate(Base):
     role: Mapped[str] = mapped_column(String(32), index=True)
     slug: Mapped[str] = mapped_column(String(48), index=True)
     page_json: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+
+class AgentThread(Base):
+    __tablename__ = "agent_threads"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str] = mapped_column(String(160), default="SmartDash Assistant")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+
+
+class AgentMessage(Base):
+    __tablename__ = "agent_messages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    thread_id: Mapped[str] = mapped_column(ForeignKey("agent_threads.id"), index=True)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)  # user | assistant
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    ui_context: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    tool_names: Mapped[list[str]] = mapped_column(JSON, default=list)
+    citations: Mapped[list[str]] = mapped_column(JSON, default=list)
+    grounding_status: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    hitl_proposal_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+
+
+class AgentAuditLog(Base):
+    __tablename__ = "agent_audit_logs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    user_role: Mapped[str] = mapped_column(String(32), nullable=False)
+    page_slug: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    tools_called: Mapped[list[str]] = mapped_column(JSON, default=list)
+    grounding_status: Mapped[str] = mapped_column(String(24), nullable=False)
+    blocked_reason: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    latency_ms: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+
+
+class TransferProposal(Base):
+    __tablename__ = "transfer_proposals"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    requested_by_user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    sku: Mapped[str] = mapped_column(ForeignKey("skus.sku"), nullable=False)
+    from_warehouse_id: Mapped[str] = mapped_column(ForeignKey("warehouses.id"), nullable=False)
+    to_warehouse_id: Mapped[str] = mapped_column(ForeignKey("warehouses.id"), nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    rationale: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="pending")  # pending | approved | rejected
+    resolved_by_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

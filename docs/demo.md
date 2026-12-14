@@ -56,3 +56,9 @@ npm run dev
 ### Act 4: Responsive Layouts & Storybook Showcase
 1. Resize the browser window below `400px` and between `400px–900px`: observe `PageRenderer`'s debug pill switching between `layout-mobile`, `layout-tablet`, and `layout-desktop` (`IPage.compositions`).
 2. Click **Storybook** in the navigation bar (or open `http://localhost:6006`) to showcase all 17 standalone card templates, Light/Dark switcher, and interactive controls.
+
+### Act 5: Ana — Agentic AI Assistant (LangGraph + OpenRouter + HITL)
+1. Click **Ask Ana** in the header (configured via `ai-chat: { enabled: true, name: "Ana" }` in `/api/v1/global-elements`; keep `OPENROUTER_API_KEY` set in `be/.env` for live LLM reasoning).
+2. **Page-Context Persistence:** On **Executive Overview**, ask *"Summarize gross sales and store performance for this timeline."* Then navigate to **Warehouse & Inventory** *without closing or resetting the chat*, and ask *"Which SKU on this page is at critical stockout risk?"* — notice the context banner updates automatically and answers from the active page.
+3. **RBAC Enforcement:** Sign in as **Claire Vance (NYC Store Manager)** and ask *"What were Tokyo Shibuya's sales?"* — the tool returns `RBAC_DENIED`, and the assistant refuses cleanly without leaking data.
+4. **Human-in-the-Loop (HITL) Execution:** As **Maya Lin (CEO)** on **Warehouse & Inventory**, click the suggested prompt *"Draft a transfer of 800 units of AET-402 from wh-us-newark to wh-de-rotterdam"*. Review the rendered **HITL Approval Card**, click **Approve & Execute**, and watch the **Critical SKU Stockout Watchlist** table and **Operational Log** update live from SQLite!

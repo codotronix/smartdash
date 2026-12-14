@@ -91,6 +91,7 @@ export interface IRetailFilterParams {
   dateRange: DateRangeKey;
   countryCode?: string | null;
   storeId?: string | null;
+  refreshNonce?: number;
 }
 
 /**

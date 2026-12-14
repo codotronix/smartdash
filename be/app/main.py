@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.database import SessionLocal
-from app.routers import auth, config, retail
+from app.routers import agent, auth, config, retail
 from app.seed import seed_database
 
 
@@ -40,6 +40,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(config.router)
 app.include_router(retail.router)
+app.include_router(agent.router)
 
 
 @app.get("/health")

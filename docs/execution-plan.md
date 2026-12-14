@@ -187,11 +187,36 @@
 - [x] Add `pytest` suite in `be/tests/` covering auth/RBAC isolation, 6-month aggregations, timeline filters, drill-down scoping, and batched endpoints (`>= 80%` backend coverage)
 - [x] Update frontend Vitest unit tests (`npm run test:coverage`) and Storybook tests (`npx storybook tools test run --changed`)
 - [x] Write `docs/demo.md` with a step-by-step client walkthrough script covering all roles, drill-downs, timeline filters, and config-driven architecture
-- [ ] **Pause for user review before Phase 5 (AI Agent Assistant)**
+- [x] **Pause for user review before Phase 5 (AI Agent Assistant)**
 
 ---
 
-## Phase 5: AI Agent Assistant & Intelligent Insights *(Planned — next after Phase 4 review)*
-- [ ] Build AI Analytics Agent service in `be/` with typed `@tool`s querying SQLite telemetry
-- [ ] Add conversational AI Assistant drawer/panel in `fe/`
+## Phase 5: Agentic AI Assistant (LangGraph + LangChain + OpenRouter + LangSmith)
+
+### 5.1 Agentic Architecture & Planning (`docs/agentic-architecture.md`)
+- [x] Research industry Smart Retail AI assistant patterns (Supervisor–Specialist, Grounding Verifier, RBAC tool isolation)
+- [x] Write `docs/agentic-architecture.md` covering multi-agent topology, 13 `@tool` definitions, RBAC enforcement, page-aware context injection, guardrails, and LangSmith observability
+
+### 5.2 Backend Agent Foundation, Tools & Safety (`be/app/agent/`)
+- [x] Add `langgraph`, `langchain-core`, `langchain-openai`, `langsmith`, and `langgraph-checkpoint-sqlite` to `be/pyproject.toml` via `uv`
+- [x] Configure environment settings (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`) and `.env.example`
+- [x] Implement `be/app/agent/tools.py` with all 14 strictly-typed `@tool`s (13 read-only + 1 HITL `draft_inter_hub_transfer`) reading `AuthContext` from `RunnableConfig` and enforcing `resolve_effective_scope()`
+- [x] Implement local documentation index (`search_app_documentation`) over `docs/case-study.md`, `docs/architecture.md`, `docs/demo.md`, and active `IPage` schemas
+- [x] Implement `be/app/agent/guardrails.py` (input injection/off-topic filter, numeric/entity grounding verifier against `raw_tool_evidence`, PII/secret output filter, and `agent_audit_logs` ORM persistence)
+
+### 5.3 LangGraph Multi-Agent Workflow & Streaming API (`be/app/agent/` & `be/app/routers/agent.py`)
+- [x] Implement `AgentState` (`messages`, `auth_context`, `ui_context`, `raw_tool_evidence`, `next_agent`, `grounding_status`, `citations`)
+- [x] Build LangGraph `StateGraph` (`input_guardrail` → `supervisor` → [`revenue_analyst`, `ops_analyst`, `app_guide`] → `verifier` → `END`) with SQLite thread & message persistence keyed by `user_id`
+- [x] Implement UI context prefix injection at the start of each user turn without resetting chat history across page transitions
+- [x] Implement `POST /api/v1/agent/chat`, `POST /api/v1/agent/chat/stream` (SSE streaming), `GET /api/v1/agent/history/{thread_id}`, and `POST /api/v1/agent/hitl/{proposal_id}/resolve`
+
+### 5.4 Frontend AI Assistant Drawer & Context Sync (`fe/`)
+- [x] Build `AiAssistantDrawer` + HITL approval card + suggested prompt chips (dynamically tailored to active role & page) inside `fe/src/components/agent/`
+- [x] Create Storybook stories for `AiAssistantDrawer` (empty/suggestions, streaming tool progress, grounded citations + HITL approval)
+- [x] Mount `AiAssistantDrawer` persistently in `fe/src/App.tsx` (preserving chat history across page navigation, timeline changes, and scope drill-downs, while passing current `uiContext` on every message; reset on `signOut`; plus static offline showcase mode)
+
+### 5.5 Verification, Evaluation & Documentation
+- [x] Write `be/tests/test_agent.py` using deterministic mocked/fake tool-calling LLM covering: RBAC isolation (`store_manager` vs `country_manager` vs `executive`), multi-domain routing, page-context injection across page switches, HITL inventory execution, honest abstention, and grounding verification (`>= 80%` backend coverage)
+- [x] Add frontend unit tests (`AiAssistantDrawer.test.tsx`, `agentClient.test.ts`, `App.test.tsx`) and Storybook story tests (`>= 80%` frontend coverage)
+- [x] Update `docs/demo.md` and `README.md` with AI Assistant demo prompts & OpenRouter/LangSmith setup instructions
 - [ ] **Pause for user review**

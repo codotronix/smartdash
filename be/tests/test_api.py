@@ -61,6 +61,8 @@ def test_role_based_global_configs_and_page_templates(client: TestClient):
     nyc_token = _login(client, "claire.vance@aether.retail")
 
     ceo_cfg = client.get("/api/v1/global-elements", headers={"Authorization": f"Bearer {ceo_token}"}).json()
+    assert ceo_cfg["ai-chat"]["enabled"] is True
+    assert ceo_cfg["ai-chat"]["name"] == "Ana"
     assert ceo_cfg["scopeOptions"]["canSelectCountry"] is True
     assert len(ceo_cfg["scopeOptions"]["countries"]) == 4
     assert len(ceo_cfg["scopeOptions"]["stores"]) == 16

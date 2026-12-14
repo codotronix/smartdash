@@ -6,9 +6,10 @@
 [![Live App](https://img.shields.io/badge/Static%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github)](https://codotronix.github.io/smartdash/)
 [![Storybook](https://img.shields.io/badge/Storybook-11-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://codotronix.github.io/smartdash/storybook/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/codotronix/smartdash/deploy-storybook.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/codotronix/smartdash/actions/workflows/deploy-storybook.yml)
-[![FE Coverage](https://img.shields.io/badge/FE%20Coverage-86.6%25-10b981?style=for-the-badge&logo=vitest&logoColor=white)](#quick-start)
-[![BE Coverage](https://img.shields.io/badge/BE%20Coverage-96.7%25-10b981?style=for-the-badge&logo=pytest&logoColor=white)](#quick-start)
+[![FE Coverage](https://img.shields.io/badge/FE%20Coverage-84.4%25-10b981?style=for-the-badge&logo=vitest&logoColor=white)](#quick-start)
+[![BE Coverage](https://img.shields.io/badge/BE%20Coverage-91.8%25-10b981?style=for-the-badge&logo=pytest&logoColor=white)](#quick-start)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.12-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](docs/agentic-architecture.md)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -113,12 +114,13 @@ npm install
 ## Documentation & Roadmap
 
 - **[docs/architecture.md](docs/architecture.md)** — Config-driven contracts, SQLite ERD, RBAC scoping, batched APIs, `AbortController` lifecycle
+- **[docs/agentic-architecture.md](docs/agentic-architecture.md)** — LangGraph Supervisor–Specialist AI architecture, 14 RBAC `@tool`s, HITL approvals, guardrails & LangSmith tracing
 - **[docs/visual-guide.md](docs/visual-guide.md)** — Design tokens, Light/Dark themes, typography, accessibility, Storybook rules
 - **[docs/case-study.md](docs/case-study.md)** — Aether Retail Group 6-month global dataset, 16 stores, 4 countries & RBAC roles
-- **[docs/demo.md](docs/demo.md)** — Step-by-step 10-minute client walkthrough script across CEO, Country Director & Store Manager roles
-- **[execution-plan.md](execution-plan.md)** — Detailed phased checklist:
+- **[docs/demo.md](docs/demo.md)** — Step-by-step 10-minute client walkthrough script across CEO, Country Director, Store Manager & AI Assistant
+- **[docs/execution-plan.md](docs/execution-plan.md)** — Detailed phased checklist:
   - [x] **Phase 1:** Vite + React + TypeScript + Storybook + 17 Card Templates
   - [x] **Phase 2:** Page Architecture (`IPage`, `IPageLayout`, `IPageRow`, `IComponent`), Synthetic Data & 4 Retail Pages
   - [x] **Phase 3:** Global Chrome (`IGlobalElements`), 3-Step Config Boot, `AbortController` Cancellation & Standalone App
   - [x] **Phase 4:** Python + FastAPI Backend (`be/`), SQLite 6-Month Telemetry, RBAC Roles, Sign-In, Drill-Downs & Timeline Filters
-  - [ ] **Phase 5:** AI Agent Assistant & Typed Analytics `@tool`s *(Next)*
+  - [x] **Phase 5:** Agentic AI Assistant (LangGraph + OpenRouter + LangSmith + HITL + RBAC Guardrails)

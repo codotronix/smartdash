@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { Bot } from 'lucide-react';
+import { AiAssistantDrawer } from './components/agent/AiAssistantDrawer';
 import { SignInPage } from './components/auth/SignInPage';
 import { AppFooter } from './components/chrome/AppFooter';
 import { AppHeader } from './components/chrome/AppHeader';
 import { GlobalFilterBar } from './components/chrome/GlobalFilterBar';
 import { PageRenderer } from './components/page/PageRenderer';
+import { useAiAssistant } from './hooks/useAiAssistant';
 import { useSmartDashApp } from './hooks/useSmartDashApp';
 import { fetchBatchedComponentData } from './services/apiClient';
+import type { IAgentUiContext } from './types/agent';
 import type { NavCallbackFn } from './types/global';
 
 export function App() {
@@ -34,6 +38,13 @@ export function App() {
   } = useSmartDashApp();
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [refreshNonce, setRefreshNonce] = useState(0);
+
+  const handleDataMutated = useCallback(() => {
+    setRefreshNonce((n) => n + 1);
+  }, []);
+
+  const ai = useAiAssistant(globalElements?.user?.id, isAuthenticated, handleDataMutated);
 
   const callbacks = useMemo<Record<string, NavCallbackFn>>(
     () => ({
@@ -49,8 +60,23 @@ export function App() {
       dateRange,
       countryCode,
       storeId,
+      refreshNonce,
     }),
-    [dateRange, countryCode, storeId],
+    [dateRange, countryCode, storeId, refreshNonce],
+  );
+
+  const uiContext = useMemo<IAgentUiContext>(
+    () => ({
+      pageId: activePage?.slug ?? 'executive-overview',
+      pageTitle: activePage?.title ?? 'SmartDash',
+      visibleCards: activePage
+        ? Object.values(activePage.components).map((c) => c.title)
+        : [],
+      dateRange,
+      countryCode,
+      storeId,
+    }),
+    [activePage, dateRange, countryCode, storeId],
   );
 
   if (!isAuthenticated) {
@@ -82,6 +108,9 @@ export function App() {
     );
   }
 
+  const aiEnabled = globalElements['ai-chat']?.enabled ?? false;
+  const aiName = globalElements['ai-chat']?.name ?? 'Ana';
+
   return (
     <div
       data-theme={theme}
@@ -96,6 +125,8 @@ export function App() {
         onToggleTheme={toggleTheme}
         onSearch={setSearchTerm}
         onSignOut={() => void signOut()}
+        onToggleAi={aiEnabled ? () => ai.setIsOpen((prev) => !prev) : undefined}
+        aiAssistantName={aiName}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
@@ -140,6 +171,34 @@ export function App() {
       </main>
 
       <AppFooter footer={globalElements.footer} callbacks={callbacks} />
+
+      {aiEnabled && !ai.isOpen && (
+        <button
+          type="button"
+          onClick={() => ai.setIsOpen(true)}
+          aria-label={`Ask ${aiName}`}
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[var(--sd-accent)] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[var(--sd-accent-hover)]"
+        >
+          <Bot className="h-4 w-4" />
+          <span>Ask {aiName}</span>
+        </button>
+      )}
+
+      {aiEnabled && (
+        <AiAssistantDrawer
+          isOpen={ai.isOpen}
+          onClose={() => ai.setIsOpen(false)}
+          assistantName={aiName}
+          messages={ai.messages}
+          uiContext={uiContext}
+          userRoleKey={globalElements.user?.roleKey}
+          isSending={ai.isSending}
+          statusText={ai.statusText}
+          onSendMessage={(msg) => ai.sendMessage(msg, uiContext)}
+          onResolveHitl={ai.handleResolveHitl}
+          onNewChat={ai.startNewChat}
+        />
+      )}
     </div>
   );
 }

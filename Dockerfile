@@ -53,6 +53,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY --from=be-builder --chown=smartdash:smartdash /app/be/.venv /app/be/.venv
 COPY --from=be-builder --chown=smartdash:smartdash /app/be/app /app/be/app
 COPY --from=fe-builder --chown=smartdash:smartdash /app/fe/dist /app/be/static
+COPY --chown=smartdash:smartdash docs /app/docs
 
 USER smartdash
 EXPOSE 8000

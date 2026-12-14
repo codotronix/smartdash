@@ -134,6 +134,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
 
     return {
         "executive": {
+            "ai-chat": {"enabled": True, "name": "Ana"},
             "header": {
                 "brandTitle": "SmartDash · Global Executive",
                 "showSearchbar": True,
@@ -156,6 +157,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
             "footer": footer,
         },
         "country_manager": {
+            "ai-chat": {"enabled": True, "name": "Ana"},
             "header": {
                 "brandTitle": "SmartDash · Country Ops",
                 "showSearchbar": True,
@@ -170,6 +172,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
             "footer": footer,
         },
         "store_manager": {
+            "ai-chat": {"enabled": True, "name": "Ana"},
             "header": {
                 "brandTitle": "SmartDash · Store Console",
                 "showSearchbar": False,

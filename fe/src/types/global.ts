@@ -81,9 +81,15 @@ export interface IScopeOptions {
   stores: IScopeStore[];
 }
 
+export interface IAiChatConfig {
+  enabled: boolean;
+  name?: string;
+}
+
 export interface IGlobalElements {
   header: IHeader;
   footer: IFooter;
   user?: IUser;
   scopeOptions?: IScopeOptions;
+  'ai-chat'?: IAiChatConfig;
 }

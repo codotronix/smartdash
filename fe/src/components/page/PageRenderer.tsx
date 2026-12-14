@@ -115,7 +115,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
       // Cancel all in-flight component calls on page switch, filter change, or unmount
       controller.abort();
     };
-  }, [page, fetcher, filterParams?.dateRange, filterParams?.countryCode, filterParams?.storeId]);
+  }, [page, fetcher, filterParams?.dateRange, filterParams?.countryCode, filterParams?.storeId, filterParams?.refreshNonce]);
 
   const activeWidth = forcedWidthPx ?? measuredWidth;
   const { rangeKey, layout } = useMemo(
