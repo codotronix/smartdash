@@ -1,11 +1,16 @@
-import { getStoredToken, IS_STATIC_DEMO } from './apiClient';
-import type { IAgentChatResponse, IAgentMessage, IAgentUiContext } from '../types/agent';
+import { getStoredToken, IS_STATIC_DEMO } from "./apiClient";
+import type {
+  IAgentChatResponse,
+  IAgentMessage,
+  IAgentUiContext,
+} from "../types/agent";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+const API_BASE =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
 
 function buildHeaders(extra?: Record<string, string>): HeadersInit {
   const headers: Record<string, string> = {
-    Accept: 'application/json',
+    Accept: "application/json",
     ...extra,
   };
   const token = getStoredToken();
@@ -20,40 +25,44 @@ function simulatedStaticResponse(
   uiContext: IAgentUiContext,
   threadId: string | null,
 ): IAgentChatResponse {
-  const tid = threadId ?? 'static-demo-thread';
+  const tid = threadId ?? "static-demo-thread";
   const lower = message.toLowerCase();
 
-  if (lower.includes('transfer') || lower.includes('aet-402') || lower.includes('stockout')) {
+  if (
+    lower.includes("transfer") ||
+    lower.includes("aet-402") ||
+    lower.includes("stockout")
+  ) {
     return {
       threadId: tid,
-      toolsCalled: ['get_sku_stockout_risks', 'draft_inter_hub_transfer'],
-      groundingStatus: 'static_demo',
+      toolsCalled: ["get_sku_stockout_risks", "draft_inter_hub_transfer"],
+      groundingStatus: "static_demo",
       answer:
         `[Offline Static Demo · Page: ${uiContext.pageTitle ?? uiContext.pageId}] ` +
         `SKU AET-402 (Merino Wool Overcoat) in Rotterdam EU Hub has 142 units (2.4 days cover, Critical). ` +
         `I have drafted an inter-hub transfer of 800 units from Newark Hub (920 units on hand) for your approval.`,
       hitlProposal: {
-        proposalId: 'trf-static-demo',
-        type: 'inventory_transfer',
-        status: 'pending',
-        sku: 'AET-402',
-        productName: 'Merino Wool Overcoat',
-        fromWarehouse: 'Newark Hub',
-        toWarehouse: 'Rotterdam EU Hub',
+        proposalId: "trf-static-demo",
+        type: "inventory_transfer",
+        status: "pending",
+        sku: "AET-402",
+        productName: "Merino Wool Overcoat",
+        fromWarehouse: "Newark Hub",
+        toWarehouse: "Rotterdam EU Hub",
         quantity: 800,
-        rationale: 'Prevent weekend stockout in Rotterdam EU Hub',
+        rationale: "Prevent weekend stockout in Rotterdam EU Hub",
       },
     };
   }
 
   return {
     threadId: tid,
-    toolsCalled: ['get_user_scope_and_context', 'get_revenue_and_kpi_summary'],
-    groundingStatus: 'static_demo',
+    toolsCalled: ["get_user_scope_and_context", "get_revenue_and_kpi_summary"],
+    groundingStatus: "static_demo",
     answer:
       `[Offline Static Demo · Page: "${uiContext.pageTitle ?? uiContext.pageId}" | Timeline: ${uiContext.dateRange}] ` +
       `You are viewing the static GitHub Pages showcase. Connect to the live FastAPI + OpenRouter backend ` +
-      `(see docs/demo.md or https://smartdash-nfg8.onrender.com/) to run live LangGraph multi-agent queries.`,
+      `(see docs/demo.md or https://barick-smartdash.onrender.com/) to run live LangGraph multi-agent queries.`,
     hitlProposal: null,
   };
 }
@@ -69,14 +78,18 @@ export async function sendAgentChatStream(
   onToken?: (delta: string) => void,
 ): Promise<IAgentChatResponse> {
   if (IS_STATIC_DEMO) {
-    onStatus?.('Running in static showcase mode...');
+    onStatus?.("Running in static showcase mode...");
     await new Promise((r) => setTimeout(r, 250));
-    return simulatedStaticResponse(payload.message, payload.uiContext, payload.threadId);
+    return simulatedStaticResponse(
+      payload.message,
+      payload.uiContext,
+      payload.threadId,
+    );
   }
 
   const response = await fetch(`${API_BASE}/api/v1/agent/chat/stream`, {
-    method: 'POST',
-    headers: buildHeaders({ 'Content-Type': 'application/json' }),
+    method: "POST",
+    headers: buildHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(payload),
     signal,
   });
@@ -87,7 +100,7 @@ export async function sendAgentChatStream(
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
-  let buffer = '';
+  let buffer = "";
   let finalResponse: IAgentChatResponse | null = null;
 
   while (true) {
@@ -95,31 +108,31 @@ export async function sendAgentChatStream(
     if (done) break;
     buffer += decoder.decode(value, { stream: true });
 
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
+    const lines = buffer.split("\n");
+    buffer = lines.pop() ?? "";
 
     for (const line of lines) {
-      if (!line.startsWith('data: ')) continue;
+      if (!line.startsWith("data: ")) continue;
       const rawJson = line.slice(6).trim();
       if (!rawJson) continue;
       const evt = JSON.parse(rawJson) as {
-        type: 'status' | 'token' | 'answer' | 'error' | 'done';
+        type: "status" | "token" | "answer" | "error" | "done";
         message?: string;
         delta?: string;
       } & Partial<IAgentChatResponse>;
 
-      if (evt.type === 'status' && evt.message) {
+      if (evt.type === "status" && evt.message) {
         onStatus?.(evt.message);
-      } else if (evt.type === 'token' && evt.delta) {
+      } else if (evt.type === "token" && evt.delta) {
         onToken?.(evt.delta);
-      } else if (evt.type === 'error') {
-        throw new Error(evt.message ?? 'Agent error');
-      } else if (evt.type === 'answer') {
+      } else if (evt.type === "error") {
+        throw new Error(evt.message ?? "Agent error");
+      } else if (evt.type === "answer") {
         finalResponse = {
-          threadId: evt.threadId ?? payload.threadId ?? '',
-          answer: evt.answer ?? '',
+          threadId: evt.threadId ?? payload.threadId ?? "",
+          answer: evt.answer ?? "",
           toolsCalled: evt.toolsCalled ?? [],
-          groundingStatus: evt.groundingStatus ?? 'grounded',
+          groundingStatus: evt.groundingStatus ?? "grounded",
           hitlProposal: evt.hitlProposal ?? null,
         };
       }
@@ -127,7 +140,7 @@ export async function sendAgentChatStream(
   }
 
   if (!finalResponse) {
-    throw new Error('Assistant stream ended without an answer.');
+    throw new Error("Assistant stream ended without an answer.");
   }
   return finalResponse;
 }
@@ -137,10 +150,13 @@ export async function fetchAgentHistory(
   signal?: AbortSignal,
 ): Promise<IAgentMessage[]> {
   if (IS_STATIC_DEMO) return [];
-  const res = await fetch(`${API_BASE}/api/v1/agent/history/${encodeURIComponent(threadId)}`, {
-    headers: buildHeaders(),
-    signal,
-  });
+  const res = await fetch(
+    `${API_BASE}/api/v1/agent/history/${encodeURIComponent(threadId)}`,
+    {
+      headers: buildHeaders(),
+      signal,
+    },
+  );
   if (!res.ok) return [];
   const data = (await res.json()) as { messages?: IAgentMessage[] };
   return data.messages ?? [];
@@ -148,17 +164,20 @@ export async function fetchAgentHistory(
 
 export async function resolveHitlProposal(
   proposalId: string,
-  decision: 'approved' | 'rejected',
-): Promise<{ proposalId: string; status: 'approved' | 'rejected' }> {
+  decision: "approved" | "rejected",
+): Promise<{ proposalId: string; status: "approved" | "rejected" }> {
   if (IS_STATIC_DEMO) {
     return { proposalId, status: decision };
   }
 
-  const res = await fetch(`${API_BASE}/api/v1/agent/hitl/${encodeURIComponent(proposalId)}/resolve`, {
-    method: 'POST',
-    headers: buildHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify({ decision }),
-  });
+  const res = await fetch(
+    `${API_BASE}/api/v1/agent/hitl/${encodeURIComponent(proposalId)}/resolve`,
+    {
+      method: "POST",
+      headers: buildHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ decision }),
+    },
+  );
 
   if (!res.ok) {
     let detail = `Failed to resolve proposal (${res.status})`;
@@ -171,5 +190,8 @@ export async function resolveHitlProposal(
     throw new Error(detail);
   }
 
-  return (await res.json()) as { proposalId: string; status: 'approved' | 'rejected' };
+  return (await res.json()) as {
+    proposalId: string;
+    status: "approved" | "rejected";
+  };
 }

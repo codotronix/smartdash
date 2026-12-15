@@ -2,7 +2,7 @@
 
 **A config-driven, JSON-backed multipage analytics platform** — compose responsive executive, operational, and telemetry dashboards from 17+ typed card templates, viewport-aware layouts, and batched API endpoints.
 
-[![Full-Stack Live](https://img.shields.io/badge/Live%20Full--Stack-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://smartdash-nfg8.onrender.com/)
+[![Full-Stack Live](https://img.shields.io/badge/Live%20Full--Stack-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://barick-smartdash.onrender.com/)
 [![Live App](https://img.shields.io/badge/Static%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github)](https://codotronix.github.io/smartdash/)
 [![Storybook](https://img.shields.io/badge/Storybook-11-FF4785?style=for-the-badge&logo=storybook&logoColor=white)](https://codotronix.github.io/smartdash/storybook/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/codotronix/smartdash/deploy-storybook.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/codotronix/smartdash/actions/workflows/deploy-storybook.yml)
@@ -19,8 +19,8 @@
 
 ## Live Showcase
 
-- **Full-Stack App (FastAPI + SQLite + RBAC + 6-Month Telemetry):** [https://smartdash-nfg8.onrender.com/](https://smartdash-nfg8.onrender.com/)
-  *(Sign in with any quick-launch persona — Global CEO, Country Director, or Store Manager — or explore API docs at `/docs`)*
+- **Full-Stack App (FastAPI + SQLite + RBAC + 6-Month Telemetry):** [https://barick-smartdash.onrender.com/](https://barick-smartdash.onrender.com/)
+  _(Sign in with any quick-launch persona — Global CEO, Country Director, or Store Manager — or explore API docs at `/docs`)_
 - **Static Frontend Showcase (GitHub Pages):** [https://codotronix.github.io/smartdash/](https://codotronix.github.io/smartdash/)
 - **Interactive Card & Page Storybook:** [https://codotronix.github.io/smartdash/storybook/](https://codotronix.github.io/smartdash/storybook/)
 
@@ -31,7 +31,7 @@
 Most dashboards hardcode pages, routes, and data fetches. SmartDash separates **presentation templates** from **page composition** and **data binding**:
 
 - **100% JSON Config-Driven:** Global navigation, footer, user theme preferences, page rows, viewport breakpoints, and card fields are all defined via typed JSON contracts (`IGlobalElements` → `IPage` → `IPageLayout` → `IPageRow` → `IComponent`).
-- **Batched API Orchestration:** Instead of firing *N* requests for *N* cards, `PageRenderer` groups all components on a page by unique `api` URL and issues **one batched request per endpoint**, injecting resolved values back into each card.
+- **Batched API Orchestration:** Instead of firing _N_ requests for _N_ cards, `PageRenderer` groups all components on a page by unique `api` URL and issues **one batched request per endpoint**, injecting resolved values back into each card.
 - **Memory-Safe Navigation (`AbortController`):** Switching pages mid-flight immediately cancels pending structure and component requests, paints skeleton loaders for the incoming page, and prevents stale state updates.
 - **Viewport-Adaptive Compositions:** Every `IPage` maps breakpoint ranges (`:400`, `400:900`, `900:1200`, `1200:`) to dedicated `IPageLayout`s and `flexWidthRatio` CSS Grids (`1:2:1`, `3:2`) without duplicating component configs.
 - **Precision Telemetry UI:** Built with semantic Light & Dark theme tokens, `tabular-nums` alignment, collapsible card shells, inline CSS `styles` overrides, and WCAG-tested Storybook stories.
@@ -58,13 +58,13 @@ Read the deep dive in **[docs/architecture.md](docs/architecture.md)** and desig
 
 Every card template derives from `IBaseCard` + `ICardField[]` ([`fe/src/types/card.ts`](fe/src/types/card.ts)) with built-in loading skeletons, empty states, error states, and collapsible headers:
 
-| Category | Templates |
-| :--- | :--- |
-| **KPI & Metrics** | `KpiMetricCard` · `MultiMetricCard` · `ComparisonMetricCard` · `ProgressGoalCard` |
-| **Trends & Time-Series** | `LineAreaChartCard` · `BarChartCard` · `SparklineListCard` |
-| **Distribution & Composition** | `DonutPieChartCard` · `RadialGaugeCard` · `RankedBreakdownCard` |
-| **Conversion & Correlation** | `FunnelCard` · `HeatmapMatrixCard` · `ScatterBubbleCard` |
-| **Tabular, Activity & Health** | `DataTableCard` · `ActivityFeedCard` · `SystemHealthCard` · `InsightCalloutCard` |
+| Category                       | Templates                                                                         |
+| :----------------------------- | :-------------------------------------------------------------------------------- |
+| **KPI & Metrics**              | `KpiMetricCard` · `MultiMetricCard` · `ComparisonMetricCard` · `ProgressGoalCard` |
+| **Trends & Time-Series**       | `LineAreaChartCard` · `BarChartCard` · `SparklineListCard`                        |
+| **Distribution & Composition** | `DonutPieChartCard` · `RadialGaugeCard` · `RankedBreakdownCard`                   |
+| **Conversion & Correlation**   | `FunnelCard` · `HeatmapMatrixCard` · `ScatterBubbleCard`                          |
+| **Tabular, Activity & Health** | `DataTableCard` · `ActivityFeedCard` · `SystemHealthCard` · `InsightCalloutCard`  |
 
 ---
 
@@ -84,30 +84,33 @@ See **[docs/case-study.md](docs/case-study.md)** and [`synthetic-data/`](synthet
 ## Quick Start
 
 ### 1. Backend (`be/` — Python + FastAPI + SQLite)
+
 ```sh
 cd be
 uv sync
 uv run python -m app.seed
 uv run uvicorn app.main:app --reload --port 8000
 ```
+
 - Run backend tests & coverage: `cd be && uv run pytest --cov=app --cov-report=term-missing`
 
 ### 2. Frontend (`fe/` — Vite + React + Storybook)
+
 ```sh
 cd fe
 npm install
 ```
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Run the standalone JSON-driven SmartDash app locally |
-| `npm run storybook` | Launch Storybook (`http://localhost:6006`) to explore all 17 cards & 4 demo pages |
-| `npm run build` | Type-check (`tsc -b`) and build the Vite production bundle |
-| `npm run build-storybook` | Build static Storybook into `fe/storybook-static` |
-| `npx storybook tools test run --changed` | Run Storybook component & accessibility tests in headless Chromium |
-| `npm run test` | Run frontend unit tests in headless Chromium via Vitest |
-| `npm run test:coverage` | Run unit tests with V8 coverage report (`>= 80%` threshold) |
-| `npm run deploy:gh-pages` | Build both App + Storybook (`dist/` + `dist/storybook/`) and publish to `gh-pages` |
+| Command                                  | Description                                                                        |
+| :--------------------------------------- | :--------------------------------------------------------------------------------- |
+| `npm run dev`                            | Run the standalone JSON-driven SmartDash app locally                               |
+| `npm run storybook`                      | Launch Storybook (`http://localhost:6006`) to explore all 17 cards & 4 demo pages  |
+| `npm run build`                          | Type-check (`tsc -b`) and build the Vite production bundle                         |
+| `npm run build-storybook`                | Build static Storybook into `fe/storybook-static`                                  |
+| `npx storybook tools test run --changed` | Run Storybook component & accessibility tests in headless Chromium                 |
+| `npm run test`                           | Run frontend unit tests in headless Chromium via Vitest                            |
+| `npm run test:coverage`                  | Run unit tests with V8 coverage report (`>= 80%` threshold)                        |
+| `npm run deploy:gh-pages`                | Build both App + Storybook (`dist/` + `dist/storybook/`) and publish to `gh-pages` |
 
 ---
 
