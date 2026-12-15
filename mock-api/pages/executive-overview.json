@@ -42,7 +42,7 @@
       "id": "row-trend-donut",
       "title": "Revenue Velocity & Channel Mix",
       "componentIds": ["exec-revenue-trend", "exec-channel-share"],
-      "flexWidthRatio": "2:1"
+      "flexWidthRatio": "3:2"
     },
     "row-quota-comp": {
       "id": "row-quota-comp",

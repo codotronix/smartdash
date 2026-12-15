@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">24 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">24/24 infos</a><span class="filter-pill ok" aria-disabled="true">50 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">9/50 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">24 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">24/24 infos</a><span class="filter-pill ok" aria-disabled="true">51 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">9/51 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.5s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -2209,7 +2209,7 @@ title: string</code></pre>
       <div class="badges">
         <label for="c-9-components-cards-donutpiechartcard-props" class="badge ok as-toggle">11 prop types</label>
         <label for="c-9-components-cards-donutpiechartcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-components-cards-donutpiechartcard-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-9-components-cards-donutpiechartcard-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2340,6 +2340,39 @@ title: string</code></pre>
             { name: &#39;Database (RDS)&#39;, value: 9200, formattedValue: &#39;$9,200&#39; },
             { name: &#39;Storage &amp; CDN&#39;, value: 4100, formattedValue: &#39;$4,100&#39; },
             { name: &#39;Observability&#39;, value: 2600, formattedValue: &#39;$2,600&#39; },
+          ],
+        },
+      },
+    ]}
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Revenue By Channel Long Labels</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RevenueByChannelLongLabels = () =&gt; (
+  &lt;DonutPieChartCard
+    title=&quot;Revenue by Channel&quot;
+    subtitle=&quot;30-day attribution&quot;
+    isCollapsible
+    fields={[
+      {
+        name: &#39;channelDonut&#39;,
+        type: &#39;donut-chart&#39;,
+        value: {
+          variant: &#39;donut&#39;,
+          centerValue: &#39;$18.42M&#39;,
+          centerLabel: &#39;Total Sales&#39;,
+          segments: [
+            { name: &#39;Flagship &amp; Regional POS&#39;, value: 11420000, formattedValue: &#39;$11.42M&#39; },
+            { name: &#39;iOS &amp; Android App&#39;, value: 4420000, formattedValue: &#39;$4.42M&#39; },
+            { name: &#39;Desktop Web&#39;, value: 1840000, formattedValue: &#39;$1.84M&#39; },
+            { name: &#39;Click &amp; Collect&#39;, value: 740000, formattedValue: &#39;$0.74M&#39; },
           ],
         },
       },

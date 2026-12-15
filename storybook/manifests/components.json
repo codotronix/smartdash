@@ -1152,6 +1152,11 @@
           "id": "components-cards-donutpiechartcard--cloud-spend-pie",
           "name": "Cloud Spend Pie",
           "snippet": "const CloudSpendPie = () => (\n  <DonutPieChartCard\n    title=\"Cloud Infrastructure Spend\"\n    subtitle=\"Monthly cost allocation\"\n    badge=\"Pie\"\n    isCollapsible={false}\n    fields={[\n      {\n        name: 'cloudSpend',\n        type: 'donut-chart',\n        value: {\n          variant: 'pie',\n          segments: [\n            { name: 'Compute (EKS)', value: 18400, formattedValue: '$18,400' },\n            { name: 'Database (RDS)', value: 9200, formattedValue: '$9,200' },\n            { name: 'Storage & CDN', value: 4100, formattedValue: '$4,100' },\n            { name: 'Observability', value: 2600, formattedValue: '$2,600' },\n          ],\n        },\n      },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "components-cards-donutpiechartcard--revenue-by-channel-long-labels",
+          "name": "Revenue By Channel Long Labels",
+          "snippet": "const RevenueByChannelLongLabels = () => (\n  <DonutPieChartCard\n    title=\"Revenue by Channel\"\n    subtitle=\"30-day attribution\"\n    isCollapsible\n    fields={[\n      {\n        name: 'channelDonut',\n        type: 'donut-chart',\n        value: {\n          variant: 'donut',\n          centerValue: '$18.42M',\n          centerLabel: 'Total Sales',\n          segments: [\n            { name: 'Flagship & Regional POS', value: 11420000, formattedValue: '$11.42M' },\n            { name: 'iOS & Android App', value: 4420000, formattedValue: '$4.42M' },\n            { name: 'Desktop Web', value: 1840000, formattedValue: '$1.84M' },\n            { name: 'Click & Collect', value: 740000, formattedValue: '$0.74M' },\n          ],\n        },\n      },\n    ]}\n  />\n);"
         }
       ],
       "import": "import { DonutPieChartCard } from './DonutPieChartCard';"
@@ -3509,6 +3514,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 457
+    "durationMs": 628
   }
 }
