@@ -105,6 +105,17 @@
               "computed": false
             }
           },
+          "streamingText": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''",
+              "computed": false
+            }
+          },
           "onSendMessage": {
             "required": true,
             "tsType": {
@@ -222,7 +233,7 @@
         {
           "id": "components-agent-aiassistantdrawer--grounded-with-hitl-proposal",
           "name": "Grounded With Hitl Proposal",
-          "snippet": "const GroundedWithHitlProposal = () => (\n  <AiAssistantDrawer\n    isOpen\n    onClose={fn()}\n    uiContext={{\n      pageId: 'warehouse-inventory',\n      pageTitle: 'Warehouse & Inventory Operations',\n      visibleCards: ['Same-Day Dispatch SLA', 'Critical SKU Stockout Watchlist'],\n      dateRange: '30D' as const,\n      countryCode: null,\n      storeId: null,\n    }}\n    userRoleKey=\"executive\"\n    onSendMessage={fn()}\n    onResolveHitl={fn()}\n    onNewChat={fn()}\n    messages={[\n      {\n        id: '1',\n        role: 'user',\n        content: 'Draft a transfer of 800 units of AET-402 from Newark Hub to Rotterdam EU Hub.',\n      },\n      {\n        id: '2',\n        role: 'assistant',\n        content:\n          'Rotterdam EU Hub currently has 142 units (2.4 days cover, Critical). I drafted transfer proposal trf-901 to move 800 units from Newark Hub. Please approve to execute.',\n        toolsCalled: ['get_sku_stockout_risks', 'draft_inter_hub_transfer'],\n        groundingStatus: 'grounded',\n        hitlProposal: {\n          proposalId: 'trf-901',\n          type: 'inventory_transfer',\n          status: 'pending',\n          sku: 'AET-402',\n          fromWarehouse: 'Newark Hub',\n          toWarehouse: 'Rotterdam EU Hub',\n          quantity: 800,\n          rationale: 'Prevent Rotterdam stockout',\n        },\n      },\n    ]}\n  />\n);"
+          "snippet": "const GroundedWithHitlProposal = () => (\n  <AiAssistantDrawer\n    isOpen\n    onClose={fn()}\n    uiContext={{\n      pageId: 'warehouse-inventory',\n      pageTitle: 'Warehouse & Inventory Operations',\n      visibleCards: ['Same-Day Dispatch SLA', 'Critical SKU Stockout Watchlist'],\n      dateRange: '30D' as const,\n      countryCode: null,\n      storeId: null,\n    }}\n    userRoleKey=\"executive\"\n    onSendMessage={fn()}\n    onResolveHitl={fn()}\n    onNewChat={fn()}\n    messages={[\n      {\n        id: '1',\n        role: 'user',\n        content: 'Draft a transfer of 800 units of AET-402 from Newark Hub to Rotterdam EU Hub.',\n      },\n      {\n        id: '2',\n        role: 'assistant',\n        content: [\n          '### Stockout Summary',\n          '',\n          '| SKU | Hub | On Hand | Cover |',\n          '| --- | --- | --- | --- |',\n          '| `AET-402` | Rotterdam EU | 142 | **2.4 days** |',\n          '| `AET-402` | Newark Hub | 920 | 14.5 days |',\n          '',\n          '- I drafted transfer proposal `trf-901` to move **800 units** to Rotterdam.',\n          '- Click **Approve & Execute** below to update SQLite inventory.',\n        ].join('\\n'),\n        toolsCalled: ['get_sku_stockout_risks', 'draft_inter_hub_transfer'],\n        groundingStatus: 'grounded',\n        hitlProposal: {\n          proposalId: 'trf-901',\n          type: 'inventory_transfer',\n          status: 'pending',\n          sku: 'AET-402',\n          fromWarehouse: 'Newark Hub',\n          toWarehouse: 'Rotterdam EU Hub',\n          quantity: 800,\n          rationale: 'Prevent Rotterdam stockout',\n        },\n      },\n    ]}\n  />\n);"
         },
         {
           "id": "components-agent-aiassistantdrawer--streaming-status",
@@ -3498,6 +3509,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 748
+    "durationMs": 583
   }
 }

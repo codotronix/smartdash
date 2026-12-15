@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -805,7 +805,7 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AiAssistantDrawer</h2>
       <div class="badges">
-        <label for="c-1-components-agent-aiassistantdrawer-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-1-components-agent-aiassistantdrawer-props" class="badge ok as-toggle">12 prop types</label>
         <label for="c-1-components-agent-aiassistantdrawer-info" class="badge info as-toggle">1 info</label>
         <label for="c-1-components-agent-aiassistantdrawer-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -841,7 +841,7 @@ title: string</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">12 prop types</span>
             </div>
             <pre><code>Component: src/components/agent/AiAssistantDrawer.tsx::AiAssistantDrawer</code></pre>
             <pre><code>Props:</code></pre>
@@ -862,6 +862,8 @@ onResolveHitl?: (proposalId: string, decision: &#39;approved&#39; | &#39;rejecte
 onSendMessage: (message: string) =&gt; Promise&lt;void&gt; | void
 
 statusText?: string | null = null
+
+streamingText?: string = &#39;&#39;
 
 uiContext: IAgentUiContext
 
@@ -941,8 +943,17 @@ import { fn } from 'storybook/test';</code></pre>
       {
         id: &#39;2&#39;,
         role: &#39;assistant&#39;,
-        content:
-          &#39;Rotterdam EU Hub currently has 142 units (2.4 days cover, Critical). I drafted transfer proposal trf-901 to move 800 units from Newark Hub. Please approve to execute.&#39;,
+        content: [
+          &#39;### Stockout Summary&#39;,
+          &#39;&#39;,
+          &#39;| SKU | Hub | On Hand | Cover |&#39;,
+          &#39;| --- | --- | --- | --- |&#39;,
+          &#39;| `AET-402` | Rotterdam EU | 142 | **2.4 days** |&#39;,
+          &#39;| `AET-402` | Newark Hub | 920 | 14.5 days |&#39;,
+          &#39;&#39;,
+          &#39;- I drafted transfer proposal `trf-901` to move **800 units** to Rotterdam.&#39;,
+          &#39;- Click **Approve &amp; Execute** below to update SQLite inventory.&#39;,
+        ].join(&#39;\n&#39;),
         toolsCalled: [&#39;get_sku_stockout_risks&#39;, &#39;draft_inter_hub_transfer&#39;],
         groundingStatus: &#39;grounded&#39;,
         hitlProposal: {

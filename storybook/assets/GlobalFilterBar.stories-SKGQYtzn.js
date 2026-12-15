@@ -1,0 +1,45 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{B as t,S as n,V as r,n as i,r as a,z as o}from"./iframe-C_m1nA5R.js";import{n as s,t as c}from"./createLucideIcon-Bco8cEq4.js";import{n as l,t as u}from"./earth-DEs9gR5S.js";var d,f;function p(){return(p=e((()=>{s(),d={name:`calendar`,size:24,node:[[`path`,{d:`M8 2v3`,key:`1ioesn`}],[`path`,{d:`M16 2v3`,key:`otl347`}],[`rect`,{x:`3`,y:`3`,width:`18`,height:`18`,rx:`2`,key:`h1oib`}],[`path`,{d:`M3 9h18`,key:`1pudct`}]]},d.node,f=c(d)})))()}var m,h;function g(){return(g=e((()=>{s(),m={name:`lock`,size:24,node:[[`rect`,{width:`18`,height:`11`,x:`3`,y:`11`,rx:`2`,ry:`2`,key:`1w4ew1`}],[`path`,{d:`M7 11V7a5 5 0 0 1 10 0v4`,key:`fwvmzm`}]]},m.node,h=c(m)})))()}var _,v;function y(){return(y=e((()=>{s(),_={name:`map-pin`,size:24,node:[[`path`,{d:`M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0`,key:`1r0f0z`}],[`circle`,{cx:`12`,cy:`10`,r:`3`,key:`ilqhr7`}]]},_.node,v=c(_)})))()}var b,x,S;function C(){return(C=e((()=>{o(),p(),l(),g(),y(),b=n(),x=[{value:`7D`,label:`Last 7 Days`},{value:`30D`,label:`Last 30 Days`},{value:`90D`,label:`Last 90 Days`},{value:`6M`,label:`Last 6 Months (180D)`}],S=({dateRange:e,onDateRangeChange:t,countryCode:n,onCountryChange:r,storeId:i,onStoreChange:a,scopeOptions:o,user:s})=>{let c=o?.canSelectCountry??!1,l=o?.canSelectStore??!1,d=o?.countries??[],p=o?.stores??[],m=n??s?.assignedCountry??null,g=m?p.filter(e=>e.countryCode===m):p;return(0,b.jsxs)(`div`,{className:`mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-4 py-3 shadow-[var(--sd-shadow-card)]`,children:[(0,b.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2.5`,children:[(0,b.jsxs)(`span`,{className:`inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sd-text-primary)]`,children:[(0,b.jsx)(u,{className:`h-4 w-4 text-[var(--sd-accent)]`}),`Active Scope:`]}),c?(0,b.jsxs)(`select`,{"aria-label":`Filter by country`,value:n??``,onChange:e=>{r(e.target.value||null),a(null)},className:`h-8 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)] px-2.5 text-xs font-medium text-[var(--sd-text-primary)] focus:border-[var(--sd-accent)] focus:outline-none`,children:[(0,b.jsx)(`option`,{value:``,children:`Global (All 4 Countries)`}),d.map(e=>(0,b.jsxs)(`option`,{value:e.code,children:[e.name,` (`,e.code,`)`]},e.code))]}):(0,b.jsxs)(`span`,{className:`inline-flex items-center gap-1 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--sd-text-secondary)]`,children:[(0,b.jsx)(h,{className:`h-3 w-3 text-[var(--sd-text-muted)]`}),d.find(e=>e.code===m)?.name??m??`Global`]}),l?(0,b.jsxs)(`div`,{className:`flex items-center gap-1.5`,children:[(0,b.jsx)(v,{className:`h-3.5 w-3.5 text-[var(--sd-text-muted)]`}),(0,b.jsxs)(`select`,{"aria-label":`Drill down into store`,value:i??``,onChange:e=>a(e.target.value||null),className:`h-8 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)] px-2.5 text-xs font-medium text-[var(--sd-text-primary)] focus:border-[var(--sd-accent)] focus:outline-none`,children:[(0,b.jsx)(`option`,{value:``,children:m?`All ${m} Stores (${g.length})`:`All Global Stores (${g.length})`}),g.map(e=>(0,b.jsxs)(`option`,{value:e.id,children:[e.name,` (`,e.city,`)`]},e.id))]})]}):(0,b.jsxs)(`span`,{className:`inline-flex items-center gap-1 rounded-lg bg-[var(--sd-accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--sd-accent)]`,children:[(0,b.jsx)(v,{className:`h-3 w-3`}),p[0]?.name??s?.assignedStoreId??`Assigned Store`]})]}),(0,b.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,b.jsx)(f,{className:`h-3.5 w-3.5 text-[var(--sd-text-muted)]`}),(0,b.jsx)(`label`,{htmlFor:`timeline-select`,className:`text-xs font-medium text-[var(--sd-text-secondary)]`,children:`Timeline`}),(0,b.jsx)(`select`,{id:`timeline-select`,"aria-label":`Select timeline`,value:e,onChange:e=>t(e.target.value),className:`h-8 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)] px-2.5 text-xs font-medium text-[var(--sd-text-primary)] focus:border-[var(--sd-accent)] focus:outline-none`,children:x.map(e=>(0,b.jsx)(`option`,{value:e.value,children:e.label},e.value))})]})]})},S.__docgenInfo={description:``,methods:[],displayName:`GlobalFilterBar`,props:{dateRange:{required:!0,tsType:{name:`union`,raw:`'7D' | '30D' | '90D' | '6M'`,elements:[{name:`literal`,value:`'7D'`},{name:`literal`,value:`'30D'`},{name:`literal`,value:`'90D'`},{name:`literal`,value:`'6M'`}]},description:``},onDateRangeChange:{required:!0,tsType:{name:`signature`,type:`function`,raw:`(next: DateRangeKey) => void`,signature:{arguments:[{type:{name:`union`,raw:`'7D' | '30D' | '90D' | '6M'`,elements:[{name:`literal`,value:`'7D'`},{name:`literal`,value:`'30D'`},{name:`literal`,value:`'90D'`},{name:`literal`,value:`'6M'`}]},name:`next`}],return:{name:`void`}}},description:``},countryCode:{required:!0,tsType:{name:`union`,raw:`string | null`,elements:[{name:`string`},{name:`null`}]},description:``},onCountryChange:{required:!0,tsType:{name:`signature`,type:`function`,raw:`(next: string | null) => void`,signature:{arguments:[{type:{name:`union`,raw:`string | null`,elements:[{name:`string`},{name:`null`}]},name:`next`}],return:{name:`void`}}},description:``},storeId:{required:!0,tsType:{name:`union`,raw:`string | null`,elements:[{name:`string`},{name:`null`}]},description:``},onStoreChange:{required:!0,tsType:{name:`signature`,type:`function`,raw:`(next: string | null) => void`,signature:{arguments:[{type:{name:`union`,raw:`string | null`,elements:[{name:`string`},{name:`null`}]},name:`next`}],return:{name:`void`}}},description:``},scopeOptions:{required:!1,tsType:{name:`IScopeOptions`},description:``},user:{required:!1,tsType:{name:`IUser`},description:``}}}})))()}var w,T,E,D,O,k,A,j;function M(){return(M=e((()=>{t(),i(),C(),r(),{expect:w,fn:T}=__STORYBOOK_MODULE_TEST__,E={canSelectCountry:!0,canSelectStore:!0,countries:[{code:`US`,name:`United States`,region:`North America`},{code:`DE`,name:`Germany`,region:`Europe`}],stores:[{id:`us-nyc-soho`,name:`NYC SoHo Flagship`,countryCode:`US`,city:`New York`,format:`Flagship`},{id:`de-ber-mitte`,name:`Berlin Mitte`,countryCode:`DE`,city:`Berlin`,format:`Flagship`}]},D=a.meta({component:S,parameters:{layout:`padded`}}),O=D.story({args:{dateRange:`30D`,countryCode:null,storeId:null,scopeOptions:E,onDateRangeChange:T(),onCountryChange:T(),onStoreChange:T()},play:async({args:e,canvas:t,userEvent:n})=>{let r=t.getByLabelText(/select timeline/i);await n.selectOptions(r,`6M`),await w(e.onDateRangeChange).toHaveBeenCalledWith(`6M`)}}),k=D.story({args:{dateRange:`30D`,countryCode:`US`,storeId:null,scopeOptions:{...E,canSelectCountry:!1,canSelectStore:!0},onDateRangeChange:T(),onCountryChange:T(),onStoreChange:T()}}),A=D.story({args:{dateRange:`7D`,countryCode:`US`,storeId:`us-nyc-soho`,scopeOptions:{canSelectCountry:!1,canSelectStore:!1,countries:[{code:`US`,name:`United States`,region:`North America`}],stores:[{id:`us-nyc-soho`,name:`NYC SoHo Flagship`,countryCode:`US`,city:`New York`,format:`Flagship`}]},onDateRangeChange:T(),onCountryChange:T(),onStoreChange:T()}}),j=[`ExecutiveGlobalDrillDown`,`CountryManagerLocked`,`StoreManagerLocked`],O.input.parameters={...O.input.parameters,docs:{...O.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    dateRange: '30D',
+    countryCode: null,
+    storeId: null,
+    scopeOptions: SCOPE_OPTIONS,
+    onDateRangeChange: fn(),
+    onCountryChange: fn(),
+    onStoreChange: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const timeline = canvas.getByLabelText(/select timeline/i);
+    await userEvent.selectOptions(timeline, '6M');
+    await expect(args.onDateRangeChange).toHaveBeenCalledWith('6M');
+  },
+})`,...O.input.parameters?.docs?.source}}},k.input.parameters={...k.input.parameters,docs:{...k.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    dateRange: '30D',
+    countryCode: 'US',
+    storeId: null,
+    scopeOptions: {
+      ...SCOPE_OPTIONS,
+      canSelectCountry: false,
+      canSelectStore: true,
+    },
+    onDateRangeChange: fn(),
+    onCountryChange: fn(),
+    onStoreChange: fn(),
+  },
+})`,...k.input.parameters?.docs?.source}}},A.input.parameters={...A.input.parameters,docs:{...A.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    dateRange: '7D',
+    countryCode: 'US',
+    storeId: 'us-nyc-soho',
+    scopeOptions: {
+      canSelectCountry: false,
+      canSelectStore: false,
+      countries: [{ code: 'US', name: 'United States', region: 'North America' }],
+      stores: [{ id: 'us-nyc-soho', name: 'NYC SoHo Flagship', countryCode: 'US', city: 'New York', format: 'Flagship' }],
+    },
+    onDateRangeChange: fn(),
+    onCountryChange: fn(),
+    onStoreChange: fn(),
+  },
+})`,...A.input.parameters?.docs?.source}}}})))()}M();export{k as CountryManagerLocked,O as ExecutiveGlobalDrillDown,A as StoreManagerLocked,j as __namedExportsOrder};
