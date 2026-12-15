@@ -19,11 +19,12 @@ export const DonutPieChartCard: React.FC<IDonutPieChartCard> = (props) => {
 
   return (
     <BaseCard {...props}>
-      <div
-        className="flex flex-col items-center gap-4 sm:flex-row sm:items-center"
-        style={toReactStyle(chartField.styles)}
-      >
-        <div className="relative h-44 w-44 shrink-0">
+      <div className="@container">
+        <div
+          className="flex flex-col items-center gap-4 @[420px]:flex-row @[420px]:items-center"
+          style={toReactStyle(chartField.styles)}
+        >
+          <div className="relative h-40 w-40 shrink-0 @[420px]:h-44 @[420px]:w-44">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -70,28 +71,31 @@ export const DonutPieChartCard: React.FC<IDonutPieChartCard> = (props) => {
           )}
         </div>
 
-        <div className="w-full flex-1 space-y-2">
-          {segments.map((seg, idx) => {
-            const pct = ((seg.value / total) * 100).toFixed(1);
-            const color = seg.color ?? CHART_COLORS[idx % CHART_COLORS.length];
-            return (
-              <div key={seg.name} className="flex items-center justify-between gap-2 text-xs">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                  <span className="truncate text-[var(--sd-text-secondary)]">{seg.name}</span>
+          <div className="w-full min-w-0 flex-1 space-y-2">
+            {segments.map((seg, idx) => {
+              const pct = ((seg.value / total) * 100).toFixed(1);
+              const color = seg.color ?? CHART_COLORS[idx % CHART_COLORS.length];
+              return (
+                <div key={seg.name} className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: color }}
+                    />
+                    <span className="truncate text-[var(--sd-text-secondary)]" title={seg.name}>
+                      {seg.name}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 tabular-nums">
+                    <span className="font-medium text-[var(--sd-text-primary)]">
+                      {seg.formattedValue ?? formatNumber(seg.value)}
+                    </span>
+                    <span className="w-11 text-right text-[var(--sd-text-muted)]">{pct}%</span>
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 tabular-nums">
-                  <span className="font-medium text-[var(--sd-text-primary)]">
-                    {seg.formattedValue ?? formatNumber(seg.value)}
-                  </span>
-                  <span className="w-11 text-right text-[var(--sd-text-muted)]">{pct}%</span>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </BaseCard>

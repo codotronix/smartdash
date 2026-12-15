@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { DonutPieChartCard } from './DonutPieChartCard';
 
@@ -59,5 +60,38 @@ export const CloudSpendPie = meta.story({
         },
       },
     ],
+  },
+});
+
+export const RevenueByChannelLongLabels = meta.story({
+  args: {
+    title: 'Revenue by Channel',
+    subtitle: '30-day attribution',
+    isCollapsible: true,
+    fields: [
+      {
+        name: 'channelDonut',
+        type: 'donut-chart',
+        value: {
+          variant: 'donut',
+          centerValue: '$18.42M',
+          centerLabel: 'Total Sales',
+          segments: [
+            { name: 'Flagship & Regional POS', value: 11420000, formattedValue: '$11.42M' },
+            { name: 'iOS & Android App', value: 4420000, formattedValue: '$4.42M' },
+            { name: 'Desktop Web', value: 1840000, formattedValue: '$1.84M' },
+            { name: 'Click & Collect', value: 740000, formattedValue: '$0.74M' },
+          ],
+        },
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const pct = await canvas.findByText('62.0%');
+    expect(pct).toBeVisible();
+    const card = pct.closest('article') ?? pct.parentElement;
+    if (card) {
+      expect(card.scrollWidth).toBeLessThanOrEqual(card.clientWidth + 1);
+    }
   },
 });

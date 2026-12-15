@@ -208,7 +208,7 @@ def _build_page_templates() -> list[dict[str, Any]]:
         },
         "rows": {
             "row-summary": {"id": "row-summary", "componentIds": ["exec-summary-strip"], "flexWidthRatio": "1"},
-            "row-trend-donut": {"id": "row-trend-donut", "title": "Revenue Velocity & Channel Mix", "componentIds": ["exec-revenue-trend", "exec-channel-share"], "flexWidthRatio": "2:1"},
+            "row-trend-donut": {"id": "row-trend-donut", "title": "Revenue Velocity & Channel Mix", "componentIds": ["exec-revenue-trend", "exec-channel-share"], "flexWidthRatio": "3:2"},
             "row-quota-comp": {"id": "row-quota-comp", "title": "Target Quota & Basket Comparison", "componentIds": ["exec-q4-quota", "exec-store-vs-online"], "flexWidthRatio": "1:1"},
             "row-stores-insight": {"id": "row-stores-insight", "title": "Top Stores & AI Operations Signal", "componentIds": ["exec-top-stores", "exec-ai-insight"], "flexWidthRatio": "3:2"},
             "row-insight-m": {"id": "row-insight-m", "componentIds": ["exec-ai-insight"], "flexWidthRatio": "1"},

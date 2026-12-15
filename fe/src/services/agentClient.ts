@@ -37,10 +37,13 @@ function simulatedStaticResponse(
       threadId: tid,
       toolsCalled: ["get_sku_stockout_risks", "draft_inter_hub_transfer"],
       groundingStatus: "static_demo",
-      answer:
-        `[Offline Static Demo · Page: ${uiContext.pageTitle ?? uiContext.pageId}] ` +
-        `SKU AET-402 (Merino Wool Overcoat) in Rotterdam EU Hub has 142 units (2.4 days cover, Critical). ` +
-        `I have drafted an inter-hub transfer of 800 units from Newark Hub (920 units on hand) for your approval.`,
+      answer: [
+        `**Offline Static Demo** · Page: \`${uiContext.pageTitle ?? uiContext.pageId}\``,
+        "",
+        "- **SKU:** `AET-402` (Merino Wool Overcoat)",
+        "- **Location:** Rotterdam EU Hub (`142` units · `2.4` days cover · **Critical**)",
+        "- **Action:** Drafted an inter-hub transfer of **800 units** from **Newark Hub** (`920` units on hand) for your approval.",
+      ].join("\n"),
       hitlProposal: {
         proposalId: "trf-static-demo",
         type: "inventory_transfer",
@@ -59,10 +62,14 @@ function simulatedStaticResponse(
     threadId: tid,
     toolsCalled: ["get_user_scope_and_context", "get_revenue_and_kpi_summary"],
     groundingStatus: "static_demo",
-    answer:
-      `[Offline Static Demo · Page: "${uiContext.pageTitle ?? uiContext.pageId}" | Timeline: ${uiContext.dateRange}] ` +
-      `You are viewing the static GitHub Pages showcase. Connect to the live FastAPI + OpenRouter backend ` +
-      `(see docs/demo.md or https://barick-smartdash.onrender.com/) to run live LangGraph multi-agent queries.`,
+    answer: [
+      `**Offline Static Demo** · Page: **${uiContext.pageTitle ?? uiContext.pageId}** · Timeline: \`${uiContext.dateRange}\``,
+      "",
+      "You are viewing the static GitHub Pages showcase.",
+      "",
+      "- **Live App + AI Backend:** [barick-smartdash.onrender.com](https://barick-smartdash.onrender.com/)",
+      "- **Local Setup:** See `docs/demo.md` to connect the FastAPI + OpenRouter backend for live LangGraph multi-agent queries.",
+    ].join("\n"),
     hitlProposal: null,
   };
 }
