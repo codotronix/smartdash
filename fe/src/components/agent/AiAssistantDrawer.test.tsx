@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { clickElement, renderElement } from '../../test/renderHelper';
 import { AiAssistantDrawer } from './AiAssistantDrawer';
+import { ChatMarkdown } from './ChatMarkdown';
 
 describe('AiAssistantDrawer', () => {
   it('renders context banner, suggested prompts, HITL proposal, and handles clicks', async () => {
@@ -83,6 +84,33 @@ describe('AiAssistantDrawer', () => {
     await clickElement(container.querySelector('button[aria-label="Close AI assistant"]'));
     expect(onClose).toHaveBeenCalledTimes(1);
 
+    await unmount();
+  });
+
+  it('renders Markdown headings, lists, tables, code, and links in ChatMarkdown', async () => {
+    const md = [
+      '### Summary',
+      '',
+      'Revenue is **$18.42M** (*+14%*) on `exec-overview`.',
+      '',
+      '- Item one',
+      '- [Docs](https://example.com)',
+      '',
+      '1. Step one',
+      '',
+      '> Grounded quote',
+      '',
+      '| Store | Rev |',
+      '| --- | --- |',
+      '| SoHo | $642K |',
+    ].join('\n');
+
+    const { container, unmount } = await renderElement(<ChatMarkdown content={md} />);
+    expect(container.querySelector('strong')?.textContent).toBe('$18.42M');
+    expect(container.querySelector('table')).not.toBeNull();
+    expect(container.querySelector('ul li')).not.toBeNull();
+    expect(container.querySelector('ol li')).not.toBeNull();
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('https://example.com');
     await unmount();
   });
 });

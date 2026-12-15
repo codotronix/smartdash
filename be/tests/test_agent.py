@@ -276,3 +276,60 @@ def test_langgraph_orchestration_hitl_and_page_context_persistence(db_and_client
         json={"threadId": thread_id, "message": "What is Zara's revenue?"},
     )
     assert abstained.json()["groundingStatus"] == "abstained"
+
+    # Verify fabricated numbers in telemetry draft are strictly blocked and replaced with honest abstention
+    hallucinating_graph = build_agent_graph(
+        primary_model=StubToolCallingModel(
+            responses=[
+                AIMessage(
+                    content="",
+                    tool_calls=[{"id": "tc-2", "name": "get_revenue_and_kpi_summary", "args": {}}],
+                ),
+                AIMessage(content="Checked KPIs."),
+                AIMessage(content="Your Blended AOV is ¥999.99."),
+            ]
+        ),
+        fast_model=StubToolCallingModel(
+            responses=[
+                SupervisorRoute(next_worker="revenue_analyst", task_instruction="Check AOV"),
+                SupervisorRoute(next_worker="synthesizer", task_instruction="Answer"),
+            ]
+        ),
+    )
+    monkeypatch.setattr(agent_router, "build_agent_graph", lambda: hallucinating_graph)
+    ungrounded = client.post(
+        "/api/v1/agent/chat",
+        headers=headers,
+        json={"threadId": thread_id, "message": "What is my Blended AOV?"},
+    )
+    assert ungrounded.json()["groundingStatus"] == "abstained"
+    assert "999.99" not in ungrounded.json()["answer"]
+
+    # Verify conceptual app_guide answers with illustrative examples are allowed with a clear warning
+    illustrative_graph = build_agent_graph(
+        primary_model=StubToolCallingModel(
+            responses=[
+                AIMessage(content="Total Orders counts completed orders; for example, 100 in-store plus 50 online orders equals 150 total orders."),
+            ]
+        ),
+        fast_model=StubToolCallingModel(
+            responses=[
+                SupervisorRoute(next_worker="app_guide", task_instruction="Explain Total Orders"),
+                AIMessage(
+                    content="",
+                    tool_calls=[{"id": "tc-doc", "name": "search_app_documentation", "args": {"query": "Total Orders"}}],
+                ),
+                AIMessage(content="Found docs."),
+                SupervisorRoute(next_worker="synthesizer", task_instruction="Answer"),
+            ]
+        ),
+    )
+    monkeypatch.setattr(agent_router, "build_agent_graph", lambda: illustrative_graph)
+    illustrative = client.post(
+        "/api/v1/agent/chat",
+        headers=headers,
+        json={"threadId": thread_id, "message": "Please help me understand our Total Orders"},
+    )
+    assert illustrative.json()["groundingStatus"] == "illustrative"
+    assert "150" in illustrative.json()["answer"]
+    assert "Illustrative Example" in illustrative.json()["answer"]

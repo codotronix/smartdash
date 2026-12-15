@@ -20,6 +20,7 @@ export function useAiAssistant(
   const [threadId, setThreadId] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [statusText, setStatusText] = useState<string | null>(null);
+  const [streamingText, setStreamingText] = useState<string>('');
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -67,6 +68,7 @@ export function useAiAssistant(
       };
       setMessages((prev) => [...prev, userMsg]);
       setIsSending(true);
+      setStreamingText('');
       setStatusText('Routing request...');
 
       abortRef.current?.abort();
@@ -80,6 +82,9 @@ export function useAiAssistant(
             if (!controller.signal.aborted) setStatusText(status);
           },
           controller.signal,
+          (delta) => {
+            if (!controller.signal.aborted) setStreamingText((prev) => prev + delta);
+          },
         );
 
         if (controller.signal.aborted) return;
@@ -121,6 +126,7 @@ export function useAiAssistant(
         if (!controller.signal.aborted) {
           setIsSending(false);
           setStatusText(null);
+          setStreamingText('');
         }
       }
     },
@@ -166,6 +172,7 @@ export function useAiAssistant(
     messages,
     isSending,
     statusText,
+    streamingText,
     sendMessage,
     handleResolveHitl,
     startNewChat,

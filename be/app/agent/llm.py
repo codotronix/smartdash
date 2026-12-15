@@ -9,6 +9,48 @@ def is_llm_configured() -> bool:
     return bool(os.getenv("OPENROUTER_API_KEY", "").strip())
 
 
+def configure_langsmith_env() -> bool:
+    """
+    Synchronizes LANGSMITH_* and LANGCHAIN_* environment variables so LangGraph
+    and LangChain v1+ trace reliably to LangSmith. Returns True if tracing is enabled.
+    """
+    tracing = os.getenv("LANGSMITH_TRACING", os.getenv("LANGCHAIN_TRACING_V2", "")).strip().lower() == "true"
+    api_key = os.getenv("LANGSMITH_API_KEY", os.getenv("LANGCHAIN_API_KEY", "")).strip()
+    if not tracing or not api_key:
+        return False
+
+    os.environ.setdefault("LANGCHAIN_TRACING_V2", "true")
+    os.environ.setdefault("LANGSMITH_TRACING", "true")
+    os.environ.setdefault("LANGCHAIN_API_KEY", api_key)
+    os.environ.setdefault("LANGSMITH_API_KEY", api_key)
+
+    endpoint = os.getenv("LANGSMITH_ENDPOINT", os.getenv("LANGCHAIN_ENDPOINT", "")).strip()
+    if endpoint:
+        os.environ.setdefault("LANGCHAIN_ENDPOINT", endpoint)
+
+    has_agent_addr = bool(
+        os.getenv("LANGSMITH_AGENT_ID", "").strip()
+        and os.getenv("LANGSMITH_AGENT_ENVIRONMENT", "").strip()
+    )
+
+    if has_agent_addr:
+        # LangSmith forbids setting both LANGSMITH_PROJECT and LANGSMITH_AGENT_* at the same time
+        os.environ.pop("LANGSMITH_PROJECT", None)
+        os.environ.pop("LANGCHAIN_PROJECT", None)
+    else:
+        os.environ.pop("LANGSMITH_AGENT_ENVIRONMENT", None)
+        os.environ.pop("LANGSMITH_AGENT_ID", None)
+        project = (
+            os.getenv("LANGSMITH_PROJECT", "").strip()
+            or os.getenv("LANGCHAIN_PROJECT", "").strip()
+            or "smartdash"
+        )
+        os.environ.setdefault("LANGSMITH_PROJECT", project)
+        os.environ.setdefault("LANGCHAIN_PROJECT", project)
+
+    return True
+
+
 def create_chat_model(tier: Literal["primary", "fast"] = "primary") -> BaseChatModel:
     """
     LLM-agnostic model factory backed by OpenRouter (OpenAI-compatible endpoint).

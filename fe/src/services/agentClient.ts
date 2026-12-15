@@ -66,6 +66,7 @@ export async function sendAgentChatStream(
   },
   onStatus?: (statusMessage: string) => void,
   signal?: AbortSignal,
+  onToken?: (delta: string) => void,
 ): Promise<IAgentChatResponse> {
   if (IS_STATIC_DEMO) {
     onStatus?.('Running in static showcase mode...');
@@ -102,12 +103,15 @@ export async function sendAgentChatStream(
       const rawJson = line.slice(6).trim();
       if (!rawJson) continue;
       const evt = JSON.parse(rawJson) as {
-        type: 'status' | 'answer' | 'error' | 'done';
+        type: 'status' | 'token' | 'answer' | 'error' | 'done';
         message?: string;
+        delta?: string;
       } & Partial<IAgentChatResponse>;
 
       if (evt.type === 'status' && evt.message) {
         onStatus?.(evt.message);
+      } else if (evt.type === 'token' && evt.delta) {
+        onToken?.(evt.delta);
       } else if (evt.type === 'error') {
         throw new Error(evt.message ?? 'Agent error');
       } else if (evt.type === 'answer') {

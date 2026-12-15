@@ -12,6 +12,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { IAgentMessage, IAgentUiContext } from '../../types/agent';
+import { ChatMarkdown } from './ChatMarkdown';
 
 export interface AiAssistantDrawerProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ export interface AiAssistantDrawerProps {
   userRoleKey?: string;
   isSending?: boolean;
   statusText?: string | null;
+  streamingText?: string;
   onSendMessage: (message: string) => Promise<void> | void;
   onResolveHitl?: (proposalId: string, decision: 'approved' | 'rejected') => Promise<void> | void;
   onNewChat?: () => void;
@@ -73,6 +75,10 @@ const GROUNDING_BADGE: Record<string, { label: string; className: string }> = {
     label: 'Verified Abstention',
     className: 'bg-[var(--sd-info-soft)] text-[var(--sd-info)]',
   },
+  illustrative: {
+    label: 'Illustrative Example',
+    className: 'bg-[var(--sd-warning-soft)] text-[var(--sd-warning)]',
+  },
   static_demo: {
     label: 'Static Showcase',
     className: 'bg-[var(--sd-bg-subtle)] text-[var(--sd-text-secondary)]',
@@ -88,6 +94,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
   userRoleKey,
   isSending = false,
   statusText = null,
+  streamingText = '',
   onSendMessage,
   onResolveHitl,
   onNewChat,
@@ -202,13 +209,13 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
                 className={`flex flex-col gap-1.5 ${isUser ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[90%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[90%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
                     isUser
                       ? 'bg-[var(--sd-accent)] text-white'
                       : 'border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)]/60 text-[var(--sd-text-primary)]'
                   }`}
                 >
-                  {msg.content}
+                  <ChatMarkdown content={msg.content} isUser={isUser} />
                 </div>
 
                 {!isUser && (badge || (msg.toolsCalled && msg.toolsCalled.length > 0)) && (
@@ -278,6 +285,14 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({
               </div>
             );
           })
+        )}
+
+        {isSending && streamingText && (
+          <div className="flex flex-col items-start gap-1.5">
+            <div className="max-w-[90%] rounded-xl border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)]/60 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--sd-text-primary)]">
+              <ChatMarkdown content={streamingText} isUser={false} />
+            </div>
+          </div>
         )}
 
         {isSending && (

@@ -194,6 +194,7 @@ export function App() {
           userRoleKey={globalElements.user?.roleKey}
           isSending={ai.isSending}
           statusText={ai.statusText}
+          streamingText={ai.streamingText}
           onSendMessage={(msg) => ai.sendMessage(msg, uiContext)}
           onResolveHitl={ai.handleResolveHitl}
           onNewChat={ai.startNewChat}

@@ -630,10 +630,28 @@ def _build_page_templates() -> list[dict[str, Any]]:
     ]
 
 
+def _sync_configs_and_templates(db: Session) -> None:
+    for role, cfg in _build_role_configs().items():
+        existing = db.get(RoleGlobalConfig, role)
+        if existing:
+            existing.config_json = cfg
+        else:
+            db.add(RoleGlobalConfig(role=role, config_json=cfg))
+
+    for tpl in _build_page_templates():
+        existing_tpl = db.get(PageTemplate, tpl["id"])
+        if existing_tpl:
+            existing_tpl.page_json = tpl["page_json"]
+        else:
+            db.add(PageTemplate(**tpl))
+    db.commit()
+
+
 def seed_database(db: Session, reset: bool = False) -> None:
     if reset:
         Base.metadata.drop_all(bind=db.get_bind())
     Base.metadata.create_all(bind=db.get_bind())
+    _sync_configs_and_templates(db)
 
     if db.query(Country).count() > 0:
         return
@@ -770,12 +788,6 @@ def seed_database(db: Session, reset: bool = False) -> None:
         AiInsight(scope_role="store_manager", country_code="JP", store_id="jp-tok-shibuya", page_slug="store-overview", severity="positive", headline="Shibuya tax-free express lane boosted AOV by $18", description="Bilingual mobile checkout lanes kept queue SLA at 97.8% despite 2,800+ daily weekend visitors.", metric_impact="+$18 AOV", action_label="Review Shift Roster"),
         AiInsight(scope_role="executive", country_code=None, store_id=None, page_slug="warehouse-inventory", severity="warning", headline="Winter SKU AET-402 projected to stock out in Rotterdam within 58 hours", description="EU cold-front demand is running 2.3x above baseline. Rerouting 800 units from Newark surplus avoids an estimated $94K in lost weekend sales.", metric_impact="$94K at risk", action_label="Approve Inter-Hub Transfer"),
     ])
-
-    for role, cfg in _build_role_configs().items():
-        db.add(RoleGlobalConfig(role=role, config_json=cfg))
-
-    for tpl in _build_page_templates():
-        db.add(PageTemplate(**tpl))
 
     db.commit()
 

@@ -147,11 +147,11 @@ def build_agent_graph(
         sys_msg = SystemMessage(
             content=(
                 "You are the SmartDash Retail AI Supervisor. Route the user's question to the right specialist:\n"
-                "- 'revenue_analyst': sales, gross revenue, orders, AOV, store/country comparisons, revenue trends.\n"
-                "- 'ops_analyst': footfall, dwell time, checkout queue SLA, IoT/camera/RFID health, e-commerce funnel, warehouse SLA, SKU stockouts, drafting HITL inter-hub transfers.\n"
-                "- 'app_guide': questions about SmartDash app features, UI cards, RBAC roles, timeline filters, or navigation.\n"
+                "- 'revenue_analyst': ANY question about revenue/order/KPI metrics—including 'help me understand' or 'what does <metric> mean' (gross revenue, total orders, Blended AOV, return rate, store/country comparisons)—as well as live values or trends, so you can ground the explanation in the user's actual numbers. Never answer metric questions from memory.\n"
+                "- 'ops_analyst': ANY question about operational metrics (including 'help me understand' for footfall, dwell time, checkout queue SLA, IoT/camera/RFID health, e-commerce funnel, warehouse SLA, SKU stockouts) or drafting HITL inter-hub transfers.\n"
+                "- 'app_guide': conceptual questions ONLY about SmartDash platform features, navigation, RBAC roles, timeline filters, or UI architecture that do not refer to a specific live KPI.\n"
                 "- 'abstain': if the question asks for external/non-existent data (competitors, employee salaries, customer PII) that no specialist tool can answer.\n"
-                "- 'synthesizer': once specialist notes contain sufficient evidence to answer the user accurately.\n"
+                "- 'synthesizer': ONLY after specialist notes contain verified tool outputs covering the user's question.\n"
                 f"Collected specialist notes so far:\n{notes_summary}"
             )
         )
@@ -183,8 +183,9 @@ def build_agent_graph(
     def app_guide_node(state: AgentState, config: RunnableConfig) -> dict[str, Any]:
         prompt = (
             "You are the SmartDash Platform & App Guide. Always call `search_app_documentation` and "
-            "`get_user_scope_and_context` to explain SmartDash features, active page cards, and RBAC rules "
-            "accurately. Never invent features that are not documented."
+            "`get_user_scope_and_context` to explain SmartDash features, active page cards, metric definitions, "
+            "and RBAC rules accurately. NEVER invent example numbers, currencies, or arrow indicators (like ¥125.30); "
+            "explain concepts qualitatively only."
         )
         return _run_specialist(get_fast(), DOC_TOOLS, prompt, state, config)
 
@@ -225,12 +226,30 @@ def build_agent_graph(
                 "messages": [AIMessage(content=answer)],
             }
 
+        doc_tool_names = {"search_app_documentation", "get_user_scope_and_context"}
+        called_tools = set(state.get("tool_names", []))
+        has_telemetry_evidence = bool(called_tools - doc_tool_names)
+
+        if has_telemetry_evidence:
+            mode_instruction = (
+                "Cite exact figures as returned. Do not fabricate numbers, store names, or capabilities, "
+                "and NEVER compute or estimate derived breakdowns not explicitly present in the tool outputs. "
+                "If the user asks for a breakdown or metric that is not in the tool outputs, say honestly and "
+                "simply (e.g., 'Sorry, I don't have that breakdown in my telemetry data') and only share "
+                "exact figures that actually appear in the tool outputs."
+            )
+        else:
+            mode_instruction = (
+                "No live telemetry tools were called for this conceptual question. Explain clearly; if you "
+                "include an illustrative example with sample numbers, explicitly label it as an illustrative "
+                "example and never present example numbers as the user's live dashboard data."
+            )
+
         synth_prompt = SystemMessage(
             content=(
                 "You are Ana, SmartDash's friendly, sharp AI Analytics Assistant. Write a clear, concise, "
                 "warm yet data-driven answer using ONLY the verified tool evidence and specialist notes below. "
-                "Cite exact figures as returned. Do not fabricate numbers, store names, or capabilities. "
-                "If something is missing from the tool outputs, state that explicitly.\n\n"
+                f"{mode_instruction}\n\n"
                 f"Specialist Notes:\n{chr(10).join(notes)}\n\n"
                 f"Raw Tool Evidence:\n{json.dumps(evidence, default=str)[:6000]}"
             )
@@ -241,10 +260,28 @@ def build_agent_graph(
 
         grounding_status, missing = verify_groundedness(draft_text, evidence)
         if grounding_status == "unverified" and missing:
-            draft_text += (
-                "\n\n*(Note: Some figures could not be strictly matched to raw telemetry records; "
-                "please verify against the cards on screen.)*"
+            if not has_telemetry_evidence:
+                warning_note = (
+                    "\n\n> **Note (Illustrative Example):** Any figures above are illustrative examples "
+                    "only—not live telemetry from your dashboard. Ask me to *\"Fetch my current [metric]\"* "
+                    "if you'd like exact live numbers."
+                )
+                return {
+                    "grounding_status": "illustrative",
+                    "final_answer": f"{draft_text.rstrip()}{warning_note}",
+                    "messages": [AIMessage(content=f"{draft_text.rstrip()}{warning_note}")],
+                }
+
+            abstain_msg = (
+                "Sorry, I don't have verified data for that specific breakdown or metric right now, "
+                "so I can't give you exact numbers for it. Try asking for a metric shown on your "
+                "dashboard cards, or check the card directly on your screen."
             )
+            return {
+                "grounding_status": "abstained",
+                "final_answer": abstain_msg,
+                "messages": [AIMessage(content=abstain_msg)],
+            }
 
         return {
             "grounding_status": grounding_status,

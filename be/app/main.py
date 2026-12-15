@@ -2,9 +2,17 @@ from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+_BE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(_BE_DIR / ".env")
+load_dotenv(_BE_DIR.parent / ".env")
+
+from app.agent.llm import configure_langsmith_env
+configure_langsmith_env()
 
 from app.database import SessionLocal
 from app.routers import agent, auth, config, retail

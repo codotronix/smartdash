@@ -7,11 +7,12 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langsmith import tracing_context
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.agent.graph import build_agent_graph
-from app.agent.llm import is_llm_configured
+from app.agent.llm import configure_langsmith_env, is_llm_configured
 from app.agent.tools import AgentRuntimeContext
 from app.auth import get_current_user
 from app.database import get_db
@@ -27,6 +28,15 @@ from app.models import (
 )
 
 router = APIRouter(prefix="/api/v1/agent", tags=["agent"])
+
+NODE_STATUS_LABELS = {
+    "input_guardrail": "Checking RBAC & safety guardrails...",
+    "supervisor": "Ana is planning the analysis...",
+    "revenue_analyst": "Querying Revenue & Store Analyst...",
+    "ops_analyst": "Querying Operations & Supply Chain Analyst...",
+    "app_guide": "Checking SmartDash documentation...",
+    "verifier": "Verifying factual groundedness...",
+}
 
 
 class UiContextPayload(BaseModel):
@@ -56,7 +66,7 @@ def _get_or_create_thread(db: Session, user: User, thread_id: str | None) -> Age
                 raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Thread belongs to another user")
             return existing
     new_id = thread_id or f"thr-{uuid.uuid4().hex[:10]}"
-    thread = AgentThread(id=new_id, user_id=user.id, title="SmartDash Assistant")
+    thread = AgentThread(id=new_id, user_id=user.id, title="Ana · SmartDash Assistant")
     db.add(thread)
     db.commit()
     return thread
@@ -78,65 +88,33 @@ def _load_history_messages(db: Session, thread_id: str) -> list[BaseMessage]:
     return history
 
 
-def _run_agent_turn(
-    db: Session,
-    user: User,
-    payload: AgentChatRequest,
-    compiled_graph: Any | None = None,
-) -> dict[str, Any]:
-    start_ts = time.perf_counter()
-    thread = _get_or_create_thread(db, user, payload.threadId)
-    history = _load_history_messages(db, thread.id)
-
-    ui_dict = payload.uiContext.model_dump()
-
-    if compiled_graph is None and not is_llm_configured():
-        # Clear configuration message if OPENROUTER_API_KEY is missing
-        answer = (
-            "SmartDash AI Assistant requires `OPENROUTER_API_KEY` to be configured on the backend. "
-            "Set `OPENROUTER_API_KEY` (and optional `OPENROUTER_MODEL`) in your environment and retry."
-        )
-        return {
-            "threadId": thread.id,
-            "answer": answer,
-            "toolsCalled": [],
-            "groundingStatus": "unconfigured",
-            "hitlProposal": None,
-            "uiContext": ui_dict,
-        }
-
-    graph = compiled_graph or build_agent_graph()
-    runtime = AgentRuntimeContext(db=db, user=user, ui_context=ui_dict)
-    config = {
-        "configurable": {"runtime": runtime},
-        "metadata": {
-            "user_id": user.id,
-            "role": user.role,
-            "page_slug": payload.uiContext.pageId,
-            "date_range": payload.uiContext.dateRange,
-        },
-        "tags": [f"role:{user.role}", f"page:{payload.uiContext.pageId}"],
+def _build_graph_input(payload: AgentChatRequest, history: list[BaseMessage], ui_dict: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "user_query": payload.message,
+        "ui_context": ui_dict,
+        "messages": history,
+        "specialist_notes": [],
+        "raw_tool_evidence": [],
+        "tool_names": [],
+        "hitl_proposal": None,
+        "next_agent": "",
+        "task_instruction": "",
+        "hop_count": 0,
+        "blocked_reason": None,
+        "grounding_status": "grounded",
+        "final_answer": "",
     }
 
-    result = graph.invoke(
-        {
-            "user_query": payload.message,
-            "ui_context": ui_dict,
-            "messages": history,
-            "specialist_notes": [],
-            "raw_tool_evidence": [],
-            "tool_names": [],
-            "hitl_proposal": None,
-            "next_agent": "",
-            "task_instruction": "",
-            "hop_count": 0,
-            "blocked_reason": None,
-            "grounding_status": "grounded",
-            "final_answer": "",
-        },
-        config=config,
-    )
 
+def _persist_turn(
+    db: Session,
+    user: User,
+    thread: AgentThread,
+    payload: AgentChatRequest,
+    ui_dict: dict[str, Any],
+    result: dict[str, Any],
+    start_ts: float,
+) -> dict[str, Any]:
     answer = result.get("final_answer") or "Unable to generate response."
     tools_called = list(dict.fromkeys(result.get("tool_names", [])))
     grounding_status = result.get("grounding_status", "grounded")
@@ -144,15 +122,7 @@ def _run_agent_turn(
     blocked_reason = result.get("blocked_reason")
     elapsed_ms = int((time.perf_counter() - start_ts) * 1000)
 
-    # Persist user + assistant messages in SQLite
-    db.add(
-        AgentMessage(
-            thread_id=thread.id,
-            role="user",
-            content=payload.message,
-            ui_context=ui_dict,
-        )
-    )
+    db.add(AgentMessage(thread_id=thread.id, role="user", content=payload.message, ui_context=ui_dict))
     db.add(
         AgentMessage(
             thread_id=thread.id,
@@ -188,6 +158,50 @@ def _run_agent_turn(
     }
 
 
+def _run_agent_turn(
+    db: Session,
+    user: User,
+    payload: AgentChatRequest,
+    compiled_graph: Any | None = None,
+) -> dict[str, Any]:
+    start_ts = time.perf_counter()
+    thread = _get_or_create_thread(db, user, payload.threadId)
+    history = _load_history_messages(db, thread.id)
+    ui_dict = payload.uiContext.model_dump()
+
+    if compiled_graph is None and not is_llm_configured():
+        return {
+            "threadId": thread.id,
+            "answer": (
+                "SmartDash AI Assistant requires `OPENROUTER_API_KEY` to be configured on the backend. "
+                "Set `OPENROUTER_API_KEY` (and optional `OPENROUTER_MODEL`) in your environment and retry."
+            ),
+            "toolsCalled": [],
+            "groundingStatus": "unconfigured",
+            "hitlProposal": None,
+            "uiContext": ui_dict,
+        }
+
+    graph = compiled_graph or build_agent_graph()
+    runtime = AgentRuntimeContext(db=db, user=user, ui_context=ui_dict)
+    config = {
+        "configurable": {"runtime": runtime},
+        "metadata": {
+            "user_id": user.id,
+            "role": user.role,
+            "page_slug": payload.uiContext.pageId,
+            "date_range": payload.uiContext.dateRange,
+        },
+        "tags": [f"role:{user.role}", f"page:{payload.uiContext.pageId}"],
+    }
+
+    tracing_enabled = configure_langsmith_env()
+    with tracing_context(enabled=tracing_enabled):
+        result = graph.invoke(_build_graph_input(payload, history, ui_dict), config=config)
+
+    return _persist_turn(db, user, thread, payload, ui_dict, result, start_ts)
+
+
 @router.post("/chat")
 def agent_chat(
     payload: AgentChatRequest,
@@ -204,15 +218,91 @@ def agent_chat_stream(
     db: Session = Depends(get_db),
 ):
     def event_stream():
-        yield f"data: {json.dumps({'type': 'status', 'message': 'Routing via Supervisor & RBAC Guardrails...'})}\n\n"
+        start_ts = time.perf_counter()
+        thread = _get_or_create_thread(db, user, payload.threadId)
+        history = _load_history_messages(db, thread.id)
+        ui_dict = payload.uiContext.model_dump()
+
+        if not is_llm_configured():
+            unconf = {
+                "threadId": thread.id,
+                "answer": (
+                    "SmartDash AI Assistant requires `OPENROUTER_API_KEY` to be configured on the backend. "
+                    "Set `OPENROUTER_API_KEY` (and optional `OPENROUTER_MODEL`) in your environment and retry."
+                ),
+                "toolsCalled": [],
+                "groundingStatus": "unconfigured",
+                "hitlProposal": None,
+                "uiContext": ui_dict,
+            }
+            yield f"data: {json.dumps({'type': 'answer', **unconf})}\n\n"
+            yield 'data: {"type": "done"}\n\n'
+            return
+
+        graph = build_agent_graph()
+        runtime = AgentRuntimeContext(db=db, user=user, ui_context=ui_dict)
+        config = {
+            "configurable": {"runtime": runtime},
+            "metadata": {
+                "user_id": user.id,
+                "role": user.role,
+                "page_slug": payload.uiContext.pageId,
+                "date_range": payload.uiContext.dateRange,
+            },
+            "tags": [f"role:{user.role}", f"page:{payload.uiContext.pageId}"],
+        }
+
+        accumulated: dict[str, Any] = {
+            "tool_names": [],
+            "hitl_proposal": None,
+            "grounding_status": "grounded",
+            "blocked_reason": None,
+            "final_answer": "",
+        }
+
         try:
-            res = _run_agent_turn(db, user, payload)
-            if res["toolsCalled"]:
-                yield f"data: {json.dumps({'type': 'status', 'message': 'Executed tools: ' + ', '.join(res['toolsCalled'])})}\n\n"
+            tracing_enabled = configure_langsmith_env()
+            with tracing_context(enabled=tracing_enabled):
+                for update in graph.stream(
+                    _build_graph_input(payload, history, ui_dict),
+                    config=config,
+                    stream_mode="updates",
+                ):
+                    for node_name, node_out in update.items():
+                        status_label = NODE_STATUS_LABELS.get(node_name)
+                        if status_label:
+                            yield f"data: {json.dumps({'type': 'status', 'message': status_label})}\n\n"
+
+                        if isinstance(node_out, dict):
+                            if node_out.get("tool_names"):
+                                accumulated["tool_names"].extend(node_out["tool_names"])
+                                yield f"data: {json.dumps({'type': 'status', 'message': 'Tools: ' + ', '.join(node_out['tool_names'])})}\n\n"
+                            if node_out.get("hitl_proposal"):
+                                accumulated["hitl_proposal"] = node_out["hitl_proposal"]
+                            if node_out.get("grounding_status"):
+                                accumulated["grounding_status"] = node_out["grounding_status"]
+                            if node_out.get("blocked_reason") is not None:
+                                accumulated["blocked_reason"] = node_out["blocked_reason"]
+                            if node_out.get("final_answer"):
+                                accumulated["final_answer"] = node_out["final_answer"]
+
+            res = _persist_turn(db, user, thread, payload, ui_dict, accumulated, start_ts)
+
+            # Stream verified answer progressively in smooth chunks
+            answer_text = res["answer"]
+            words = answer_text.split(" ")
+            chunk_size = 4
+            for i in range(0, len(words), chunk_size):
+                piece = " ".join(words[i : i + chunk_size])
+                if i + chunk_size < len(words):
+                    piece += " "
+                yield f"data: {json.dumps({'type': 'token', 'delta': piece})}\n\n"
+                time.sleep(0.015)
+
             yield f"data: {json.dumps({'type': 'answer', **res})}\n\n"
         except Exception as exc:
             yield f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n"
-        yield "data: {\"type\": \"done\"}\n\n"
+        yield 'data: {"type": "done"}\n\n'
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 

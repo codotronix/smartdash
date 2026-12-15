@@ -46,8 +46,17 @@ export const GroundedWithHitlProposal = meta.story({
       {
         id: '2',
         role: 'assistant',
-        content:
-          'Rotterdam EU Hub currently has 142 units (2.4 days cover, Critical). I drafted transfer proposal trf-901 to move 800 units from Newark Hub. Please approve to execute.',
+        content: [
+          '### Stockout Summary',
+          '',
+          '| SKU | Hub | On Hand | Cover |',
+          '| --- | --- | --- | --- |',
+          '| `AET-402` | Rotterdam EU | 142 | **2.4 days** |',
+          '| `AET-402` | Newark Hub | 920 | 14.5 days |',
+          '',
+          '- I drafted transfer proposal `trf-901` to move **800 units** to Rotterdam.',
+          '- Click **Approve & Execute** below to update SQLite inventory.',
+        ].join('\n'),
         toolsCalled: ['get_sku_stockout_risks', 'draft_inter_hub_transfer'],
         groundingStatus: 'grounded',
         hitlProposal: {
