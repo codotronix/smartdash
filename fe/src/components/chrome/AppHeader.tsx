@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bot, ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import type { IHeader, INavItem, IUser, NavCallbackFn } from '../../types/global';
 
 export interface AppHeaderProps {
@@ -11,8 +11,6 @@ export interface AppHeaderProps {
   onToggleTheme?: () => void;
   onSearch?: (query: string) => void;
   onSignOut?: () => void;
-  onToggleAi?: () => void;
-  aiAssistantName?: string;
 }
 
 const DefaultLogo: React.FC = () => (
@@ -40,8 +38,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onToggleTheme,
   onSearch,
   onSignOut,
-  onToggleAi,
-  aiAssistantName = 'Ana',
 }) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -217,18 +213,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             </form>
           )}
 
-          {onToggleAi && (
-            <button
-              type="button"
-              onClick={onToggleAi}
-              aria-label={`Ask ${aiAssistantName}`}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--sd-accent)] px-2.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--sd-accent-hover)]"
-            >
-              <Bot className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Ask {aiAssistantName}</span>
-            </button>
-          )}
-
           {onToggleTheme && (
             <button
               type="button"
@@ -266,10 +250,9 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={onSignOut}
               aria-label="Sign out"
               title="Sign out"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-2.5 text-xs font-medium text-[var(--sd-text-secondary)] hover:bg-[var(--sd-bg-subtle)] hover:text-[var(--sd-text-primary)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)] text-[var(--sd-text-secondary)] hover:bg-[var(--sd-bg-subtle)] hover:text-[var(--sd-text-primary)]"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Sign out</span>
+              <LogOut className="h-4 w-4" />
             </button>
           )}
 

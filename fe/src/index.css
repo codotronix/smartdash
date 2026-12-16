@@ -91,3 +91,61 @@ body {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes sd-circuit-pulse {
+  0%,
+  8% {
+    stroke-dashoffset: -92;
+    opacity: 0;
+  }
+  16% {
+    stroke-dashoffset: -86;
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+}
+
+@keyframes sd-circuit-node-glow {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    transform: scale(1.15);
+    opacity: 0.95;
+  }
+  26% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.sd-circuit-signal {
+  animation: sd-circuit-pulse var(--sd-pulse-dur, 8s) cubic-bezier(0.4, 0, 0.2, 1)
+    var(--sd-pulse-delay, 0s) infinite;
+}
+
+.sd-circuit-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sd-circuit-node-glow var(--sd-pulse-dur, 8s) ease-out
+    var(--sd-pulse-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-circuit-signal,
+  .sd-circuit-node-halo {
+    animation: none;
+    opacity: 0;
+  }
+}

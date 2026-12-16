@@ -178,8 +178,6 @@ export function App() {
         onToggleTheme={toggleTheme}
         onSearch={setSearchTerm}
         onSignOut={() => void signOut()}
-        onToggleAi={aiEnabled ? () => ai.setIsOpen((prev) => !prev) : undefined}
-        aiAssistantName={aiName}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">

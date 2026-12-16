@@ -35,13 +35,13 @@ interface GlobeThemePalette {
 const LIGHT_PALETTE: GlobeThemePalette = {
   background: 'rgba(241, 243, 246, 0)',
   canvasBackdrop:
-    'radial-gradient(circle at 50% 48%, #f8fafc 0%, #e0ecff 55%, #cbdcf7 100%)',
+    'radial-gradient(circle at 50% 48%, #ffffff 0%, #f1f5fe 58%, #e2ecfb 100%)',
   ocean: '#dbeafe',
   land: '#cbd5e1',
   landStroke: '#94a3b8',
   atmosphere: '#3b82f6',
   starColor: '#475569',
-  starOpacity: 0.28,
+  starOpacity: 0,
   pinDefault: '#1d4ed8',
   pinSelected: '#047857',
   pinMuted: '#94a3b8',
@@ -91,6 +91,98 @@ function createStarfield(color: string, opacity: number): THREE.Points {
   points.name = 'smartdash-starfield';
   return points;
 }
+
+interface CircuitTrace {
+  d: string;
+  cx: number;
+  cy: number;
+  dur: string;
+  delay: string;
+}
+
+const LEFT_CIRCUIT_TRACES: CircuitTrace[] = [
+  { d: 'M 0 36 H 96 L 128 68 H 236', cx: 236, cy: 68, dur: '7.5s', delay: '0.4s' },
+  { d: 'M 0 92 H 148 L 176 116 H 264', cx: 264, cy: 116, dur: '9.2s', delay: '2.6s' },
+  { d: 'M 0 190 H 124 L 154 176 H 276', cx: 276, cy: 176, dur: '8.6s', delay: '1.2s' },
+  { d: 'M 0 252 H 104 L 138 274 H 248', cx: 248, cy: 274, dur: '7.9s', delay: '4.4s' },
+  { d: 'M 0 348 H 92 L 124 320 H 228', cx: 228, cy: 320, dur: '9.8s', delay: '3.1s' },
+];
+
+const CircuitWingSvg: React.FC<{ side: 'left' | 'right' }> = ({ side }) => {
+  const gradId = `sd-pulse-${side}`;
+  const delayOffset = side === 'right' ? 0.9 : 0;
+  const maskGradient =
+    'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.75) 68%, transparent 100%)';
+
+  return (
+    <svg
+      viewBox="0 0 320 400"
+      preserveAspectRatio="none"
+      className={`absolute inset-y-0 h-full w-[32%] ${
+        side === 'left' ? 'left-0' : 'right-0 -scale-x-100'
+      }`}
+      style={{ maskImage: maskGradient, WebkitMaskImage: maskGradient }}
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.95" />
+          <stop offset="40%" stopColor="#2563eb" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0.15" />
+        </linearGradient>
+      </defs>
+      {LEFT_CIRCUIT_TRACES.map((t, idx) => {
+        const animStyle = {
+          '--sd-pulse-dur': t.dur,
+          '--sd-pulse-delay': `${parseFloat(t.delay) + delayOffset}s`,
+        } as React.CSSProperties;
+        return (
+          <g key={idx}>
+            <path
+              d={t.d}
+              fill="none"
+              stroke="rgba(29, 78, 216, 0.14)"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d={t.d}
+              pathLength={100}
+              fill="none"
+              stroke={`url(#${gradId})`}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="12 100"
+              className="sd-circuit-signal"
+              style={animStyle}
+            />
+            <circle
+              cx={t.cx}
+              cy={t.cy}
+              r="4.5"
+              fill="rgba(56, 189, 248, 0.45)"
+              className="sd-circuit-node-halo"
+              style={animStyle}
+            />
+            <circle cx={t.cx} cy={t.cy} r="2.6" fill="rgba(29, 78, 216, 0.3)" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const TelemetryCircuitWings: React.FC = () => (
+  <div
+    aria-hidden="true"
+    data-testid="globe-daytime-circuit"
+    className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden sm:block"
+  >
+    <CircuitWingSvg side="left" />
+    <CircuitWingSvg side="right" />
+  </div>
+);
 
 function getInitialCamera(
   stores: IGlobeStorePoint[],
@@ -334,6 +426,8 @@ export const StoreGlobeCard: React.FC<StoreGlobeCardProps> = ({
         className="relative overflow-hidden rounded-lg border border-[var(--sd-border)]"
         style={{ background: palette.canvasBackdrop }}
       >
+        {theme === 'light' && <TelemetryCircuitWings />}
+
         {/* Top-right zoom & reset controls */}
         <div className="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)]/90 p-1 backdrop-blur-sm">
           <button
@@ -406,7 +500,7 @@ export const StoreGlobeCard: React.FC<StoreGlobeCardProps> = ({
             data-testid="store-globe-canvas"
             role="region"
             aria-label="Interactive 3D store network globe"
-            className="h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"
+            className="relative z-[1] h-[360px] w-full cursor-grab active:cursor-grabbing sm:h-[420px]"
           />
         )}
 
