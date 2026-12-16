@@ -129,7 +129,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
         "copyrightInfo": "© 2026 SmartDash · Aether Retail Group Telemetry Platform",
         "links": [
             {"id": "foot-github", "title": "GitHub", "type": "link", "value": "https://github.com/codotronix/smartdash"},
-            {"id": "foot-storybook", "title": "Storybook", "type": "link", "value": "./storybook/"},
+            {"id": "foot-storybook", "title": "Storybook", "type": "link", "value": "https://codotronix.github.io/smartdash/storybook/"},
         ],
     }
 
@@ -152,7 +152,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
                             {"id": "nav-warehouse", "title": "Warehouse & Inventory", "type": "callbackFn", "value": "loadPage", "data": {"pageId": "warehouse-inventory"}, "badge": "4 Hubs"},
                         ],
                     },
-                    {"id": "nav-storybook", "title": "Storybook", "type": "link", "value": "./storybook/"},
+                    {"id": "nav-storybook", "title": "Storybook", "type": "link", "value": "https://codotronix.github.io/smartdash/storybook/"},
                 ],
             },
             "footer": footer,
@@ -167,7 +167,7 @@ def _build_role_configs() -> dict[str, dict[str, Any]]:
                     {"id": "nav-exec", "title": "Country Overview", "type": "callbackFn", "value": "loadPage", "data": {"pageId": "executive-overview"}},
                     {"id": "nav-store", "title": "Store Footfall & IoT", "type": "callbackFn", "value": "loadPage", "data": {"pageId": "store-intelligence"}, "badge": "4"},
                     {"id": "nav-warehouse", "title": "Regional Warehouse", "type": "callbackFn", "value": "loadPage", "data": {"pageId": "warehouse-inventory"}},
-                    {"id": "nav-storybook", "title": "Storybook", "type": "link", "value": "./storybook/"},
+                    {"id": "nav-storybook", "title": "Storybook", "type": "link", "value": "https://codotronix.github.io/smartdash/storybook/"},
                 ],
             },
             "footer": footer,
