@@ -2,7 +2,7 @@ import apiResponses from '../../../synthetic-data/api-responses.json';
 import type { BatchedComponentResponse } from '../types/page';
 import type { BatchedDataFetcher } from '../utils/batchDataResolver';
 
-const responsesMap = apiResponses as Record<string, BatchedComponentResponse>;
+const responsesMap = apiResponses as unknown as Record<string, BatchedComponentResponse>;
 
 /**
  * Phase 2 synthetic batched data fetcher.

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Bot } from 'lucide-react';
 import { AiAssistantDrawer } from './components/agent/AiAssistantDrawer';
 import { SignInPage } from './components/auth/SignInPage';
@@ -8,9 +8,14 @@ import { GlobalFilterBar } from './components/chrome/GlobalFilterBar';
 import { PageRenderer } from './components/page/PageRenderer';
 import { useAiAssistant } from './hooks/useAiAssistant';
 import { useSmartDashApp } from './hooks/useSmartDashApp';
-import { fetchBatchedComponentData } from './services/apiClient';
+import { fetchBatchedComponentData, fetchGlobeStores } from './services/apiClient';
 import type { IAgentUiContext } from './types/agent';
 import type { NavCallbackFn } from './types/global';
+import type { IGlobeStorePoint } from './types/globe';
+
+const StoreGlobeCard = lazy(() =>
+  import('./components/globe/StoreGlobeCard').then((m) => ({ default: m.StoreGlobeCard })),
+);
 
 export function App() {
   const {
@@ -39,6 +44,54 @@ export function App() {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [refreshNonce, setRefreshNonce] = useState(0);
+  const [globeStores, setGlobeStores] = useState<IGlobeStorePoint[]>([]);
+  const [isGlobeLoading, setIsGlobeLoading] = useState(false);
+
+  const isLandingPage =
+    activePage?.slug === 'executive-overview' || activePage?.slug === 'store-overview';
+
+  useEffect(() => {
+    if (!isAuthenticated || !isLandingPage || !globalElements?.user) return;
+    const controller = new AbortController();
+    setIsGlobeLoading(true);
+    fetchGlobeStores(dateRange, globalElements.user, controller.signal)
+      .then((res) => {
+        if (!controller.signal.aborted) {
+          setGlobeStores(Array.isArray(res?.stores) ? res.stores : []);
+        }
+      })
+      .catch(() => {
+        // ignore abort or offline errors; card handles empty state cleanly
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsGlobeLoading(false);
+        }
+      });
+    return () => controller.abort();
+  }, [isAuthenticated, isLandingPage, dateRange, refreshNonce, globalElements?.user]);
+
+  const handleGlobeSelectStore = useCallback(
+    (store: IGlobeStorePoint | null) => {
+      if (!globalElements) return;
+      if (!store) {
+        if (globalElements.scopeOptions?.canSelectStore) {
+          setStoreId(globalElements.user?.assignedStoreId ?? null);
+        }
+        if (globalElements.scopeOptions?.canSelectCountry) {
+          setCountryCode(globalElements.user?.assignedCountry ?? null);
+        }
+        return;
+      }
+      if (globalElements.scopeOptions?.canSelectCountry) {
+        setCountryCode(store.countryCode);
+      }
+      if (globalElements.scopeOptions?.canSelectStore) {
+        setStoreId(store.id);
+      }
+    },
+    [globalElements, setCountryCode, setStoreId],
+  );
 
   const handleDataMutated = useCallback(() => {
     setRefreshNonce((n) => n + 1);
@@ -145,6 +198,26 @@ export function App() {
           <div className="mb-4 rounded-lg border border-[var(--sd-border)] bg-[var(--sd-bg-card)] px-3 py-2 text-xs text-[var(--sd-text-secondary)]">
             Filtering telemetry view for:{' '}
             <strong className="text-[var(--sd-text-primary)]">{searchTerm}</strong>
+          </div>
+        )}
+
+        {isLandingPage && (
+          <div className="mb-5 w-full">
+            <Suspense
+              fallback={
+                <div className="h-[380px] w-full animate-pulse rounded-xl border border-[var(--sd-border)] bg-[var(--sd-bg-subtle)]" />
+              }
+            >
+              <StoreGlobeCard
+                stores={globeStores}
+                selectedStoreId={storeId}
+                selectedCountryCode={countryCode}
+                onSelectStore={handleGlobeSelectStore}
+                theme={theme}
+                dateRange={dateRange}
+                isLoading={isGlobeLoading && globeStores.length === 0}
+              />
+            </Suspense>
           </div>
         )}
 

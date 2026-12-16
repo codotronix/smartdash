@@ -617,3 +617,65 @@ def compute_warehouse_batch(
     }
 
     return _filter_requested(all_data, components)
+
+
+def compute_globe_stores(
+    db: Session,
+    scope: EffectiveScope,
+    date_range: DateRangeKey,
+) -> dict[str, Any]:
+    """Return all stores accessible under `scope` with coordinates and top 3 live metrics."""
+    max_date, curr_start, _ = _date_bounds(db, date_range)
+
+    store_q = db.query(Store)
+    if scope.store_id:
+        store_q = store_q.filter(Store.id == scope.store_id)
+    elif scope.country_code:
+        store_q = store_q.filter(Store.country_code == scope.country_code)
+    stores = store_q.order_by(Store.country_code, Store.name).all()
+
+    store_ids = [s.id for s in stores]
+    agg_rows = (
+        db.query(
+            DailyStoreMetric.store_id,
+            func.coalesce(func.sum(DailyStoreMetric.store_revenue + DailyStoreMetric.online_revenue), 0.0),
+            func.coalesce(func.sum(DailyStoreMetric.orders), 0),
+            func.coalesce(func.sum(DailyStoreMetric.footfall), 0),
+        )
+        .filter(
+            DailyStoreMetric.store_id.in_(store_ids),
+            DailyStoreMetric.metric_date >= curr_start,
+            DailyStoreMetric.metric_date <= max_date,
+        )
+        .group_by(DailyStoreMetric.store_id)
+        .all()
+        if store_ids
+        else []
+    )
+    metrics_by_store = {
+        sid: (float(rev), int(orders), int(footfall))
+        for sid, rev, orders, footfall in agg_rows
+    }
+
+    items: list[dict[str, Any]] = []
+    for s in stores:
+        rev, orders, footfall = metrics_by_store.get(s.id, (0.0, 0, 0))
+        items.append({
+            "id": s.id,
+            "name": s.name,
+            "city": s.city,
+            "countryCode": s.country_code,
+            "format": s.format,
+            "lat": s.latitude,
+            "lng": s.longitude,
+            "revenue": round(rev, 2),
+            "orders": orders,
+            "footfall": footfall,
+            "topMetrics": [
+                {"label": "Gross Sales", "value": _fmt_currency_compact(rev)},
+                {"label": "Total Orders", "value": f"{orders:,}"},
+                {"label": "Footfall", "value": f"{footfall:,}"},
+            ],
+        })
+
+    return {"dateRange": date_range, "stores": items}

@@ -3,6 +3,7 @@ import math
 import random
 from typing import Any
 
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.auth import hash_password
@@ -33,25 +34,25 @@ COUNTRIES = [
 
 STORES = [
     # US
-    {"id": "us-nyc-soho", "country_code": "US", "name": "NYC SoHo Flagship", "city": "New York", "format": "Flagship", "sqft": 18000, "base_rev": 78000, "base_footfall": 2550},
-    {"id": "us-chi-loop", "country_code": "US", "name": "Chicago Loop", "city": "Chicago", "format": "Regional", "sqft": 9500, "base_rev": 46000, "base_footfall": 1460},
-    {"id": "us-aus-dom", "country_code": "US", "name": "Austin Domain", "city": "Austin", "format": "Boutique", "sqft": 6400, "base_rev": 33000, "base_footfall": 980},
-    {"id": "us-sf-union", "country_code": "US", "name": "SF Union Square", "city": "San Francisco", "format": "Flagship", "sqft": 14200, "base_rev": 61000, "base_footfall": 1980},
+    {"id": "us-nyc-soho", "country_code": "US", "name": "NYC SoHo Flagship", "city": "New York", "format": "Flagship", "sqft": 18000, "base_rev": 78000, "base_footfall": 2550, "lat": 40.7233, "lng": -74.0030},
+    {"id": "us-chi-loop", "country_code": "US", "name": "Chicago Loop", "city": "Chicago", "format": "Regional", "sqft": 9500, "base_rev": 46000, "base_footfall": 1460, "lat": 41.8818, "lng": -87.6232},
+    {"id": "us-aus-dom", "country_code": "US", "name": "Austin Domain", "city": "Austin", "format": "Boutique", "sqft": 6400, "base_rev": 33000, "base_footfall": 980, "lat": 30.4021, "lng": -97.7253},
+    {"id": "us-sf-union", "country_code": "US", "name": "SF Union Square", "city": "San Francisco", "format": "Flagship", "sqft": 14200, "base_rev": 61000, "base_footfall": 1980, "lat": 37.7879, "lng": -122.4075},
     # UK
-    {"id": "uk-lon-regent", "country_code": "UK", "name": "London Regent St.", "city": "London", "format": "Flagship", "sqft": 14000, "base_rev": 69000, "base_footfall": 2210},
-    {"id": "uk-man-arn", "country_code": "UK", "name": "Manchester Arndale", "city": "Manchester", "format": "Regional", "sqft": 8600, "base_rev": 38000, "base_footfall": 1290},
-    {"id": "uk-edi-geo", "country_code": "UK", "name": "Edinburgh George St.", "city": "Edinburgh", "format": "Boutique", "sqft": 5900, "base_rev": 29000, "base_footfall": 890},
-    {"id": "uk-bir-bull", "country_code": "UK", "name": "Birmingham Bullring", "city": "Birmingham", "format": "Regional", "sqft": 9100, "base_rev": 36000, "base_footfall": 1190},
+    {"id": "uk-lon-regent", "country_code": "UK", "name": "London Regent St.", "city": "London", "format": "Flagship", "sqft": 14000, "base_rev": 69000, "base_footfall": 2210, "lat": 51.5101, "lng": -0.1342},
+    {"id": "uk-man-arn", "country_code": "UK", "name": "Manchester Arndale", "city": "Manchester", "format": "Regional", "sqft": 8600, "base_rev": 38000, "base_footfall": 1290, "lat": 53.4839, "lng": -2.2414},
+    {"id": "uk-edi-geo", "country_code": "UK", "name": "Edinburgh George St.", "city": "Edinburgh", "format": "Boutique", "sqft": 5900, "base_rev": 29000, "base_footfall": 890, "lat": 55.9533, "lng": -3.1965},
+    {"id": "uk-bir-bull", "country_code": "UK", "name": "Birmingham Bullring", "city": "Birmingham", "format": "Regional", "sqft": 9100, "base_rev": 36000, "base_footfall": 1190, "lat": 52.4776, "lng": -1.8940},
     # DE
-    {"id": "de-ber-mitte", "country_code": "DE", "name": "Berlin Mitte", "city": "Berlin", "format": "Flagship", "sqft": 11800, "base_rev": 42000, "base_footfall": 1390},
-    {"id": "de-mun-max", "country_code": "DE", "name": "Munich Maximilianstr.", "city": "Munich", "format": "Regional", "sqft": 9400, "base_rev": 48000, "base_footfall": 1480},
-    {"id": "de-ham-jung", "country_code": "DE", "name": "Hamburg Jungfernstieg", "city": "Hamburg", "format": "Regional", "sqft": 8100, "base_rev": 37000, "base_footfall": 1220},
-    {"id": "de-fra-zeil", "country_code": "DE", "name": "Frankfurt Zeil", "city": "Frankfurt", "format": "Boutique", "sqft": 6800, "base_rev": 31000, "base_footfall": 1020},
+    {"id": "de-ber-mitte", "country_code": "DE", "name": "Berlin Mitte", "city": "Berlin", "format": "Flagship", "sqft": 11800, "base_rev": 42000, "base_footfall": 1390, "lat": 52.5200, "lng": 13.4050},
+    {"id": "de-mun-max", "country_code": "DE", "name": "Munich Maximilianstr.", "city": "Munich", "format": "Regional", "sqft": 9400, "base_rev": 48000, "base_footfall": 1480, "lat": 48.1389, "lng": 11.5820},
+    {"id": "de-ham-jung", "country_code": "DE", "name": "Hamburg Jungfernstieg", "city": "Hamburg", "format": "Regional", "sqft": 8100, "base_rev": 37000, "base_footfall": 1220, "lat": 53.5530, "lng": 9.9937},
+    {"id": "de-fra-zeil", "country_code": "DE", "name": "Frankfurt Zeil", "city": "Frankfurt", "format": "Boutique", "sqft": 6800, "base_rev": 31000, "base_footfall": 1020, "lat": 50.1140, "lng": 8.6821},
     # JP
-    {"id": "jp-tok-shibuya", "country_code": "JP", "name": "Tokyo Shibuya Flagship", "city": "Tokyo", "format": "Flagship", "sqft": 15500, "base_rev": 76000, "base_footfall": 2820},
-    {"id": "jp-osa-shin", "country_code": "JP", "name": "Osaka Shinsaibashi", "city": "Osaka", "format": "Regional", "sqft": 10200, "base_rev": 52000, "base_footfall": 1840},
-    {"id": "jp-kyo-kaw", "country_code": "JP", "name": "Kyoto Kawaramachi", "city": "Kyoto", "format": "Boutique", "sqft": 6100, "base_rev": 35000, "base_footfall": 1180},
-    {"id": "jp-yok-min", "country_code": "JP", "name": "Yokohama Minato", "city": "Yokohama", "format": "Regional", "sqft": 8800, "base_rev": 41000, "base_footfall": 1410},
+    {"id": "jp-tok-shibuya", "country_code": "JP", "name": "Tokyo Shibuya Flagship", "city": "Tokyo", "format": "Flagship", "sqft": 15500, "base_rev": 76000, "base_footfall": 2820, "lat": 35.6595, "lng": 139.7004},
+    {"id": "jp-osa-shin", "country_code": "JP", "name": "Osaka Shinsaibashi", "city": "Osaka", "format": "Regional", "sqft": 10200, "base_rev": 52000, "base_footfall": 1840, "lat": 34.6723, "lng": 135.5013},
+    {"id": "jp-kyo-kaw", "country_code": "JP", "name": "Kyoto Kawaramachi", "city": "Kyoto", "format": "Boutique", "sqft": 6100, "base_rev": 35000, "base_footfall": 1180, "lat": 35.0037, "lng": 135.7681},
+    {"id": "jp-yok-min", "country_code": "JP", "name": "Yokohama Minato", "city": "Yokohama", "format": "Regional", "sqft": 8800, "base_rev": 41000, "base_footfall": 1410, "lat": 35.4549, "lng": 139.6317},
 ]
 
 WAREHOUSES = [
@@ -647,10 +648,26 @@ def _sync_configs_and_templates(db: Session) -> None:
     db.commit()
 
 
+def _ensure_store_coordinates(db: Session) -> None:
+    """Backfill latitude/longitude columns on existing SQLite stores tables without wiping data."""
+    cols = {row[1] for row in db.execute(text("PRAGMA table_info(stores)")).fetchall()}
+    if "latitude" not in cols:
+        db.execute(text("ALTER TABLE stores ADD COLUMN latitude FLOAT NOT NULL DEFAULT 0.0"))
+    if "longitude" not in cols:
+        db.execute(text("ALTER TABLE stores ADD COLUMN longitude FLOAT NOT NULL DEFAULT 0.0"))
+    for s in STORES:
+        db.execute(
+            text("UPDATE stores SET latitude = :lat, longitude = :lng WHERE id = :id"),
+            {"lat": s["lat"], "lng": s["lng"], "id": s["id"]},
+        )
+    db.commit()
+
+
 def seed_database(db: Session, reset: bool = False) -> None:
     if reset:
         Base.metadata.drop_all(bind=db.get_bind())
     Base.metadata.create_all(bind=db.get_bind())
+    _ensure_store_coordinates(db)
     _sync_configs_and_templates(db)
 
     if db.query(Country).count() > 0:
@@ -669,6 +686,8 @@ def seed_database(db: Session, reset: bool = False) -> None:
             city=s["city"],
             format=s["format"],
             sqft=s["sqft"],
+            latitude=s["lat"],
+            longitude=s["lng"],
         ))
 
     for w in WAREHOUSES:

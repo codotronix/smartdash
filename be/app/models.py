@@ -25,6 +25,8 @@ class Store(Base):
     city: Mapped[str] = mapped_column(String(64), nullable=False)
     format: Mapped[str] = mapped_column(String(32), nullable=False)  # Flagship | Regional | Boutique
     sqft: Mapped[int] = mapped_column(Integer, nullable=False)
+    latitude: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    longitude: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
 
 
 class Warehouse(Base):

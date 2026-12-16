@@ -1,4 +1,5 @@
-import type { IDemoUser, IGlobalElements, IUser } from '../types/global';
+import type { DateRangeKey, IDemoUser, IGlobalElements, IUser } from '../types/global';
+import type { IGlobeStoresResponse } from '../types/globe';
 import type { BatchedComponentResponse, IBatchedComponentRequest, IPage } from '../types/page';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
@@ -161,7 +162,21 @@ export async function fetchGlobalElements(signal?: AbortSignal): Promise<IGlobal
         ],
         stores: [
           { id: 'us-nyc-soho', name: 'NYC SoHo Flagship', countryCode: 'US', city: 'New York', format: 'Flagship' },
+          { id: 'us-chi-loop', name: 'Chicago Loop', countryCode: 'US', city: 'Chicago', format: 'Regional' },
+          { id: 'us-aus-dom', name: 'Austin Domain', countryCode: 'US', city: 'Austin', format: 'Boutique' },
+          { id: 'us-sf-union', name: 'SF Union Square', countryCode: 'US', city: 'San Francisco', format: 'Flagship' },
+          { id: 'uk-lon-regent', name: 'London Regent St.', countryCode: 'UK', city: 'London', format: 'Flagship' },
+          { id: 'uk-man-arn', name: 'Manchester Arndale', countryCode: 'UK', city: 'Manchester', format: 'Regional' },
+          { id: 'uk-edi-geo', name: 'Edinburgh George St.', countryCode: 'UK', city: 'Edinburgh', format: 'Boutique' },
+          { id: 'uk-bir-bull', name: 'Birmingham Bullring', countryCode: 'UK', city: 'Birmingham', format: 'Regional' },
+          { id: 'de-ber-mitte', name: 'Berlin Mitte', countryCode: 'DE', city: 'Berlin', format: 'Flagship' },
+          { id: 'de-mun-max', name: 'Munich Maximilianstr.', countryCode: 'DE', city: 'Munich', format: 'Regional' },
+          { id: 'de-ham-jung', name: 'Hamburg Jungfernstieg', countryCode: 'DE', city: 'Hamburg', format: 'Regional' },
+          { id: 'de-fra-zeil', name: 'Frankfurt Zeil', countryCode: 'DE', city: 'Frankfurt', format: 'Boutique' },
           { id: 'jp-tok-shibuya', name: 'Tokyo Shibuya Flagship', countryCode: 'JP', city: 'Tokyo', format: 'Flagship' },
+          { id: 'jp-osa-shin', name: 'Osaka Shinsaibashi', countryCode: 'JP', city: 'Osaka', format: 'Regional' },
+          { id: 'jp-kyo-kaw', name: 'Kyoto Kawaramachi', countryCode: 'JP', city: 'Kyoto', format: 'Boutique' },
+          { id: 'jp-yok-min', name: 'Yokohama Minato', countryCode: 'JP', city: 'Yokohama', format: 'Regional' },
         ],
       },
     };
@@ -212,4 +227,32 @@ export async function fetchBatchedComponentData(
       components: request.components,
     }),
   });
+}
+
+export async function fetchGlobeStores(
+  dateRange: DateRangeKey,
+  user: IUser | null,
+  signal?: AbortSignal,
+): Promise<IGlobeStoresResponse> {
+  if (IS_STATIC_DEMO) {
+    const allResponses = await httpJson<Record<string, IGlobeStoresResponse>>(
+      `./mock-api/api-responses.json?endpoint=${encodeURIComponent('/api/v1/retail/globe-stores')}`,
+      { signal },
+    );
+    const payload = allResponses['/api/v1/retail/globe-stores'] ?? {
+      dateRange,
+      stores: [],
+    };
+    const filtered = payload.stores.filter((s) => {
+      if (user?.assignedStoreId) return s.id === user.assignedStoreId;
+      if (user?.assignedCountry) return s.countryCode === user.assignedCountry;
+      return true;
+    });
+    return { dateRange, stores: filtered };
+  }
+
+  return httpJson<IGlobeStoresResponse>(
+    `/api/v1/retail/globe-stores?dateRange=${encodeURIComponent(dateRange)}`,
+    { signal },
+  );
 }

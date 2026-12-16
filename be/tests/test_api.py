@@ -173,3 +173,28 @@ def test_ecommerce_and_warehouse_batched_endpoints(client: TestClient):
     )
     assert wh.status_code == 200
     assert len(wh.json()["wh-region-bars"]["regionShipments"]["data"]) == 4
+
+
+def test_globe_stores_rbac_and_metrics(client: TestClient):
+    ceo_token = _login(client, "maya.lin@aether.retail")
+    de_token = _login(client, "marcus.weber@aether.retail")
+    nyc_token = _login(client, "claire.vance@aether.retail")
+
+    ceo_res = client.get("/api/v1/retail/globe-stores?dateRange=30D", headers={"Authorization": f"Bearer {ceo_token}"})
+    assert ceo_res.status_code == 200
+    ceo_stores = ceo_res.json()["stores"]
+    assert len(ceo_stores) == 16
+    assert len(ceo_stores[0]["topMetrics"]) == 3
+    assert ceo_stores[0]["lat"] != 0 and ceo_stores[0]["lng"] != 0
+
+    de_res = client.get("/api/v1/retail/globe-stores?dateRange=7D", headers={"Authorization": f"Bearer {de_token}"})
+    assert de_res.status_code == 200
+    de_stores = de_res.json()["stores"]
+    assert len(de_stores) == 4
+    assert all(s["countryCode"] == "DE" for s in de_stores)
+
+    nyc_res = client.get("/api/v1/retail/globe-stores?dateRange=30D", headers={"Authorization": f"Bearer {nyc_token}"})
+    assert nyc_res.status_code == 200
+    nyc_stores = nyc_res.json()["stores"]
+    assert len(nyc_stores) == 1
+    assert nyc_stores[0]["id"] == "us-nyc-soho"

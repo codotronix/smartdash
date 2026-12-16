@@ -219,4 +219,30 @@
 - [x] Write `be/tests/test_agent.py` using deterministic mocked/fake tool-calling LLM covering: RBAC isolation (`store_manager` vs `country_manager` vs `executive`), multi-domain routing, page-context injection across page switches, HITL inventory execution, honest abstention, and grounding verification (`>= 80%` backend coverage)
 - [x] Add frontend unit tests (`AiAssistantDrawer.test.tsx`, `agentClient.test.ts`, `App.test.tsx`) and Storybook story tests (`>= 80%` frontend coverage)
 - [x] Update `docs/demo.md` and `README.md` with AI Assistant demo prompts & OpenRouter/LangSmith setup instructions
-- [ ] **Pause for user review**
+- [x] **Pause for user review**
+
+---
+
+## Phase 6: Interactive 3D Store Globe (`StoreGlobe`)
+
+### 6.1 Library Selection & Offline Vector Architecture
+- [ ] Use **`globe.gl` + `three` + `world-atlas` (`countries-110m.json`) + `topojson-client`** inside a dedicated React 19 `useRef`/`useEffect` component (`fe/src/components/globe/StoreGlobeCard.tsx`) wrapped in `<BaseCard>`
+  - **100% self-sufficient & offline:** Zero API keys, zero external tile/image CDN calls; vector continents (`hexPolygonsData` / `polygonsData`) bundled locally via `world-atlas`
+  - **Full Google Earth-style interaction:** Mouse drag to rotate/orbit, scroll wheel + `+`/`-`/Reset buttons to zoom in/out, smooth `pointOfView()` camera fly-to animation when selecting a store
+  - **Day / Night theme sync:** Automatically adapts globe surface, atmosphere halo, continent polygons, and arc/pin colors to `data-theme="light"` vs `data-theme="dark"`
+  - **Lazy-loaded chunk (`React.lazy` + `Suspense`):** Code-split Three.js/Globe bundle so initial page load stays fast, with a clean WebGL-unavailable fallback in headless/non-WebGL environments
+
+### 6.2 Store Coordinates & Batched Top-3 Metrics (`be/` & `synthetic-data/`)
+- [ ] Add `latitude` and `longitude` columns to `Store` ORM (`be/app/models.py`) and populate real-world coordinates for all 16 stores across US, UK, DE, and JP in `be/app/seed.py` and `synthetic-data/`
+- [ ] Add `GET /api/v1/retail/globe-stores?date_range=...` (RBAC-filtered to only the stores the current user can access) returning each accessible store's `id`, `name`, `city`, `countryCode`, `format`, `lat`, `lng`, and its **top 3 metrics** (e.g., `Revenue`, `Orders`, `Footfall` / `Conversion`)
+- [ ] Include matching static-demo payload in `synthetic-data/api-responses.json` so GitHub Pages showcase mode works identically offline
+
+### 6.3 Landing Page Integration, Hover Tooltip & Scope Drill-Down (`fe/`)
+- [ ] Mount the 3D Globe hero card at the top center of the landing page (`executive-overview` for `executive` / `country_manager`, and `store-overview` / landing view for `store_manager` showing their permitted store)
+- [ ] **Hover interaction:** Hovering any store marker displays a rich themed tooltip with the store name, city/format badge, and its **top 3 live metrics** (`tabular-nums`)
+- [ ] **Click-to-select:** Clicking any store marker (other than the currently selected store) auto-selects its `countryCode` + `storeId` in `GlobalFilterBar` and triggers the dashboard data reload; clicking the active store or "Reset View" returns to the user's default scope
+
+### 6.4 Verification & Storybook Coverage
+- [ ] Add Storybook stories (`StoreGlobeCard.stories.tsx`) covering Light/Dark theme, Global (16 stores), Country-scoped (4 stores), Store-selected highlight, and WebGL-fallback states
+- [ ] Add backend tests (`be/tests/test_api.py`) for `GET /api/v1/retail/globe-stores` RBAC scoping & timeline scaling, and frontend unit tests (`StoreGlobeCard.test.tsx`)
+- [ ] **Pause for user review before implementation**
