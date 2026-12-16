@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">24 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">24/24 infos</a><span class="filter-pill ok" aria-disabled="true">51 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">9/51 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">25 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">25/25 infos</a><span class="filter-pill ok" aria-disabled="true">54 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">9/54 incomplete snippets</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.0s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -4522,6 +4522,362 @@ title: string</code></pre>
   </div>
 </article>
 <article
+  id="components-globe-storeglobecard"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StoreGlobeCard">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StoreGlobeCard</h2>
+      <div class="badges">
+        <label for="c-23-components-globe-storeglobecard-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-23-components-globe-storeglobecard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-components-globe-storeglobecard-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/globe/StoreGlobeCard.stories.tsx">components-globe-storeglobecard · ./src/components/globe/StoreGlobeCard.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-23-components-globe-storeglobecard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-components-globe-storeglobecard-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-23-components-globe-storeglobecard-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: src/components/globe/StoreGlobeCard.tsx::StoreGlobeCard</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>dateRange: string
+
+error?: string | null = null
+
+isLoading?: boolean = false
+
+onSelectStore: (store: IGlobeStorePoint | null) =&gt; void
+
+selectedCountryCode: string | null
+
+selectedStoreId: string | null
+
+stores?: IGlobeStorePoint[] = []
+
+theme: &#39;light&#39; | &#39;dark&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StoreGlobeCard } from './StoreGlobeCard';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Global Light</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const GlobalLight = () =&gt; (
+  &lt;StoreGlobeCard
+    stores={[
+      {
+        id: &#39;us-nyc-soho&#39;,
+        name: &#39;NYC SoHo Flagship&#39;,
+        city: &#39;New York&#39;,
+        countryCode: &#39;US&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 40.7233,
+        lng: -74.003,
+        revenue: 2340000,
+        orders: 26800,
+        footfall: 76500,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.34M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;76,500&#39; },
+        ],
+      },
+      {
+        id: &#39;uk-lon-regent&#39;,
+        name: &#39;London Regent St.&#39;,
+        city: &#39;London&#39;,
+        countryCode: &#39;UK&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 51.5101,
+        lng: -0.1342,
+        revenue: 2070000,
+        orders: 23800,
+        footfall: 66300,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.07M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;23,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;66,300&#39; },
+        ],
+      },
+      {
+        id: &#39;de-ber-mitte&#39;,
+        name: &#39;Berlin Mitte&#39;,
+        city: &#39;Berlin&#39;,
+        countryCode: &#39;DE&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 52.52,
+        lng: 13.405,
+        revenue: 1260000,
+        orders: 14500,
+        footfall: 41700,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$1.26M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;14,500&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;41,700&#39; },
+        ],
+      },
+      {
+        id: &#39;jp-tok-shibuya&#39;,
+        name: &#39;Tokyo Shibuya Flagship&#39;,
+        city: &#39;Tokyo&#39;,
+        countryCode: &#39;JP&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 35.6595,
+        lng: 139.7004,
+        revenue: 2280000,
+        orders: 26100,
+        footfall: 84600,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.28M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,100&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;84,600&#39; },
+        ],
+      },
+    ]}
+    selectedStoreId={null}
+    selectedCountryCode={null}
+    onSelectStore={fn()}
+    theme=&quot;light&quot;
+    dateRange=&quot;30D&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dark Theme Selected Store</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DarkThemeSelectedStore = () =&gt; (
+  &lt;StoreGlobeCard
+    stores={[
+      {
+        id: &#39;us-nyc-soho&#39;,
+        name: &#39;NYC SoHo Flagship&#39;,
+        city: &#39;New York&#39;,
+        countryCode: &#39;US&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 40.7233,
+        lng: -74.003,
+        revenue: 2340000,
+        orders: 26800,
+        footfall: 76500,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.34M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;76,500&#39; },
+        ],
+      },
+      {
+        id: &#39;uk-lon-regent&#39;,
+        name: &#39;London Regent St.&#39;,
+        city: &#39;London&#39;,
+        countryCode: &#39;UK&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 51.5101,
+        lng: -0.1342,
+        revenue: 2070000,
+        orders: 23800,
+        footfall: 66300,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.07M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;23,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;66,300&#39; },
+        ],
+      },
+      {
+        id: &#39;de-ber-mitte&#39;,
+        name: &#39;Berlin Mitte&#39;,
+        city: &#39;Berlin&#39;,
+        countryCode: &#39;DE&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 52.52,
+        lng: 13.405,
+        revenue: 1260000,
+        orders: 14500,
+        footfall: 41700,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$1.26M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;14,500&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;41,700&#39; },
+        ],
+      },
+      {
+        id: &#39;jp-tok-shibuya&#39;,
+        name: &#39;Tokyo Shibuya Flagship&#39;,
+        city: &#39;Tokyo&#39;,
+        countryCode: &#39;JP&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 35.6595,
+        lng: 139.7004,
+        revenue: 2280000,
+        orders: 26100,
+        footfall: 84600,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.28M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,100&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;84,600&#39; },
+        ],
+      },
+    ]}
+    selectedStoreId=&quot;jp-tok-shibuya&quot;
+    selectedCountryCode=&quot;JP&quot;
+    onSelectStore={fn()}
+    theme=&quot;dark&quot;
+    dateRange=&quot;30D&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; (
+  &lt;StoreGlobeCard
+    stores={[
+      {
+        id: &#39;us-nyc-soho&#39;,
+        name: &#39;NYC SoHo Flagship&#39;,
+        city: &#39;New York&#39;,
+        countryCode: &#39;US&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 40.7233,
+        lng: -74.003,
+        revenue: 2340000,
+        orders: 26800,
+        footfall: 76500,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.34M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;76,500&#39; },
+        ],
+      },
+      {
+        id: &#39;uk-lon-regent&#39;,
+        name: &#39;London Regent St.&#39;,
+        city: &#39;London&#39;,
+        countryCode: &#39;UK&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 51.5101,
+        lng: -0.1342,
+        revenue: 2070000,
+        orders: 23800,
+        footfall: 66300,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.07M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;23,800&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;66,300&#39; },
+        ],
+      },
+      {
+        id: &#39;de-ber-mitte&#39;,
+        name: &#39;Berlin Mitte&#39;,
+        city: &#39;Berlin&#39;,
+        countryCode: &#39;DE&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 52.52,
+        lng: 13.405,
+        revenue: 1260000,
+        orders: 14500,
+        footfall: 41700,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$1.26M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;14,500&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;41,700&#39; },
+        ],
+      },
+      {
+        id: &#39;jp-tok-shibuya&#39;,
+        name: &#39;Tokyo Shibuya Flagship&#39;,
+        city: &#39;Tokyo&#39;,
+        countryCode: &#39;JP&#39;,
+        format: &#39;Flagship&#39;,
+        lat: 35.6595,
+        lng: 139.7004,
+        revenue: 2280000,
+        orders: 26100,
+        footfall: 84600,
+        topMetrics: [
+          { label: &#39;Gross Sales&#39;, value: &#39;$2.28M&#39; },
+          { label: &#39;Total Orders&#39;, value: &#39;26,100&#39; },
+          { label: &#39;Footfall&#39;, value: &#39;84,600&#39; },
+        ],
+      },
+    ]}
+    selectedStoreId={null}
+    selectedCountryCode={null}
+    onSelectStore={fn()}
+    theme=&quot;light&quot;
+    dateRange=&quot;30D&quot;
+    isLoading
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-cards-systemhealthcard"
   class="card 
   no-error
@@ -4536,9 +4892,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SystemHealthCard</h2>
       <div class="badges">
-        <label for="c-23-components-cards-systemhealthcard-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-23-components-cards-systemhealthcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-components-cards-systemhealthcard-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-24-components-cards-systemhealthcard-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-24-components-cards-systemhealthcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-components-cards-systemhealthcard-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4551,11 +4907,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-components-cards-systemhealthcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-components-cards-systemhealthcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-components-cards-systemhealthcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-components-cards-systemhealthcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-components-cards-systemhealthcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-components-cards-systemhealthcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

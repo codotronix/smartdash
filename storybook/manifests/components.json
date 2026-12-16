@@ -3366,6 +3366,176 @@
       ],
       "import": "import { GlobalFilterBar } from './GlobalFilterBar';\nimport { fn } from 'storybook/test';"
     },
+    "components-globe-storeglobecard": {
+      "id": "components-globe-storeglobecard",
+      "path": "./src/components/globe/StoreGlobeCard.stories.tsx",
+      "name": "StoreGlobeCard",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "StoreGlobeCard",
+        "definedInFile": "src/components/globe/StoreGlobeCard.tsx",
+        "actualName": "StoreGlobeCard",
+        "exportName": "StoreGlobeCard",
+        "props": {
+          "stores": {
+            "required": false,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "IGlobeStorePoint"
+                }
+              ],
+              "raw": "IGlobeStorePoint[]"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]",
+              "computed": false
+            }
+          },
+          "selectedStoreId": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "selectedCountryCode": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "onSelectStore": {
+            "required": true,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(store: IGlobeStorePoint | null) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "union",
+                      "raw": "IGlobeStorePoint | null",
+                      "elements": [
+                        {
+                          "name": "IGlobeStorePoint"
+                        },
+                        {
+                          "name": "null"
+                        }
+                      ]
+                    },
+                    "name": "store"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "theme": {
+            "required": true,
+            "tsType": {
+              "name": "union",
+              "raw": "'light' | 'dark'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'light'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'dark'"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "dateRange": {
+            "required": true,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "isLoading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "error": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "string | null",
+              "elements": [
+                {
+                  "name": "string"
+                },
+                {
+                  "name": "null"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null",
+              "computed": false
+            }
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-globe-storeglobecard--global-light",
+          "name": "Global Light",
+          "snippet": "const GlobalLight = () => (\n  <StoreGlobeCard\n    stores={[\n      {\n        id: 'us-nyc-soho',\n        name: 'NYC SoHo Flagship',\n        city: 'New York',\n        countryCode: 'US',\n        format: 'Flagship',\n        lat: 40.7233,\n        lng: -74.003,\n        revenue: 2340000,\n        orders: 26800,\n        footfall: 76500,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.34M' },\n          { label: 'Total Orders', value: '26,800' },\n          { label: 'Footfall', value: '76,500' },\n        ],\n      },\n      {\n        id: 'uk-lon-regent',\n        name: 'London Regent St.',\n        city: 'London',\n        countryCode: 'UK',\n        format: 'Flagship',\n        lat: 51.5101,\n        lng: -0.1342,\n        revenue: 2070000,\n        orders: 23800,\n        footfall: 66300,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.07M' },\n          { label: 'Total Orders', value: '23,800' },\n          { label: 'Footfall', value: '66,300' },\n        ],\n      },\n      {\n        id: 'de-ber-mitte',\n        name: 'Berlin Mitte',\n        city: 'Berlin',\n        countryCode: 'DE',\n        format: 'Flagship',\n        lat: 52.52,\n        lng: 13.405,\n        revenue: 1260000,\n        orders: 14500,\n        footfall: 41700,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$1.26M' },\n          { label: 'Total Orders', value: '14,500' },\n          { label: 'Footfall', value: '41,700' },\n        ],\n      },\n      {\n        id: 'jp-tok-shibuya',\n        name: 'Tokyo Shibuya Flagship',\n        city: 'Tokyo',\n        countryCode: 'JP',\n        format: 'Flagship',\n        lat: 35.6595,\n        lng: 139.7004,\n        revenue: 2280000,\n        orders: 26100,\n        footfall: 84600,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.28M' },\n          { label: 'Total Orders', value: '26,100' },\n          { label: 'Footfall', value: '84,600' },\n        ],\n      },\n    ]}\n    selectedStoreId={null}\n    selectedCountryCode={null}\n    onSelectStore={fn()}\n    theme=\"light\"\n    dateRange=\"30D\"\n  />\n);"
+        },
+        {
+          "id": "components-globe-storeglobecard--dark-theme-selected-store",
+          "name": "Dark Theme Selected Store",
+          "snippet": "const DarkThemeSelectedStore = () => (\n  <StoreGlobeCard\n    stores={[\n      {\n        id: 'us-nyc-soho',\n        name: 'NYC SoHo Flagship',\n        city: 'New York',\n        countryCode: 'US',\n        format: 'Flagship',\n        lat: 40.7233,\n        lng: -74.003,\n        revenue: 2340000,\n        orders: 26800,\n        footfall: 76500,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.34M' },\n          { label: 'Total Orders', value: '26,800' },\n          { label: 'Footfall', value: '76,500' },\n        ],\n      },\n      {\n        id: 'uk-lon-regent',\n        name: 'London Regent St.',\n        city: 'London',\n        countryCode: 'UK',\n        format: 'Flagship',\n        lat: 51.5101,\n        lng: -0.1342,\n        revenue: 2070000,\n        orders: 23800,\n        footfall: 66300,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.07M' },\n          { label: 'Total Orders', value: '23,800' },\n          { label: 'Footfall', value: '66,300' },\n        ],\n      },\n      {\n        id: 'de-ber-mitte',\n        name: 'Berlin Mitte',\n        city: 'Berlin',\n        countryCode: 'DE',\n        format: 'Flagship',\n        lat: 52.52,\n        lng: 13.405,\n        revenue: 1260000,\n        orders: 14500,\n        footfall: 41700,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$1.26M' },\n          { label: 'Total Orders', value: '14,500' },\n          { label: 'Footfall', value: '41,700' },\n        ],\n      },\n      {\n        id: 'jp-tok-shibuya',\n        name: 'Tokyo Shibuya Flagship',\n        city: 'Tokyo',\n        countryCode: 'JP',\n        format: 'Flagship',\n        lat: 35.6595,\n        lng: 139.7004,\n        revenue: 2280000,\n        orders: 26100,\n        footfall: 84600,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.28M' },\n          { label: 'Total Orders', value: '26,100' },\n          { label: 'Footfall', value: '84,600' },\n        ],\n      },\n    ]}\n    selectedStoreId=\"jp-tok-shibuya\"\n    selectedCountryCode=\"JP\"\n    onSelectStore={fn()}\n    theme=\"dark\"\n    dateRange=\"30D\"\n  />\n);"
+        },
+        {
+          "id": "components-globe-storeglobecard--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <StoreGlobeCard\n    stores={[\n      {\n        id: 'us-nyc-soho',\n        name: 'NYC SoHo Flagship',\n        city: 'New York',\n        countryCode: 'US',\n        format: 'Flagship',\n        lat: 40.7233,\n        lng: -74.003,\n        revenue: 2340000,\n        orders: 26800,\n        footfall: 76500,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.34M' },\n          { label: 'Total Orders', value: '26,800' },\n          { label: 'Footfall', value: '76,500' },\n        ],\n      },\n      {\n        id: 'uk-lon-regent',\n        name: 'London Regent St.',\n        city: 'London',\n        countryCode: 'UK',\n        format: 'Flagship',\n        lat: 51.5101,\n        lng: -0.1342,\n        revenue: 2070000,\n        orders: 23800,\n        footfall: 66300,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.07M' },\n          { label: 'Total Orders', value: '23,800' },\n          { label: 'Footfall', value: '66,300' },\n        ],\n      },\n      {\n        id: 'de-ber-mitte',\n        name: 'Berlin Mitte',\n        city: 'Berlin',\n        countryCode: 'DE',\n        format: 'Flagship',\n        lat: 52.52,\n        lng: 13.405,\n        revenue: 1260000,\n        orders: 14500,\n        footfall: 41700,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$1.26M' },\n          { label: 'Total Orders', value: '14,500' },\n          { label: 'Footfall', value: '41,700' },\n        ],\n      },\n      {\n        id: 'jp-tok-shibuya',\n        name: 'Tokyo Shibuya Flagship',\n        city: 'Tokyo',\n        countryCode: 'JP',\n        format: 'Flagship',\n        lat: 35.6595,\n        lng: 139.7004,\n        revenue: 2280000,\n        orders: 26100,\n        footfall: 84600,\n        topMetrics: [\n          { label: 'Gross Sales', value: '$2.28M' },\n          { label: 'Total Orders', value: '26,100' },\n          { label: 'Footfall', value: '84,600' },\n        ],\n      },\n    ]}\n    selectedStoreId={null}\n    selectedCountryCode={null}\n    onSelectStore={fn()}\n    theme=\"light\"\n    dateRange=\"30D\"\n    isLoading\n  />\n);"
+        }
+      ],
+      "import": "import { StoreGlobeCard } from './StoreGlobeCard';\nimport { fn } from 'storybook/test';"
+    },
     "components-page-smartretailpages": {
       "id": "components-page-smartretailpages",
       "path": "./src/components/page/SmartRetailPages.stories.tsx",
@@ -3514,6 +3684,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 628
+    "durationMs": 961
   }
 }
