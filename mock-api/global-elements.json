@@ -49,7 +49,7 @@
         "id": "nav-storybook",
         "title": "Storybook",
         "type": "link",
-        "value": "./storybook/"
+        "value": "https://codotronix.github.io/smartdash/storybook/"
       }
     ]
   },
