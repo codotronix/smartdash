@@ -3112,32 +3112,6 @@
               }
             },
             "description": ""
-          },
-          "onToggleAi": {
-            "required": false,
-            "tsType": {
-              "name": "signature",
-              "type": "function",
-              "raw": "() => void",
-              "signature": {
-                "arguments": [],
-                "return": {
-                  "name": "void"
-                }
-              }
-            },
-            "description": ""
-          },
-          "aiAssistantName": {
-            "required": false,
-            "tsType": {
-              "name": "string"
-            },
-            "description": "",
-            "defaultValue": {
-              "value": "'Ana'",
-              "computed": false
-            }
           }
         }
       },
@@ -3684,6 +3658,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 961
+    "durationMs": 684
   }
 }

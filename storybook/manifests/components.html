@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.0s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.7s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1117,7 +1117,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AppHeader</h2>
       <div class="badges">
-        <label for="c-3-components-chrome-appheader-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-3-components-chrome-appheader-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-3-components-chrome-appheader-info" class="badge info as-toggle">1 info</label>
         <label for="c-3-components-chrome-appheader-stories" class="badge ok as-toggle">2 stories · 2 incomplete</label>
         
@@ -1153,13 +1153,11 @@ import { fn } from 'storybook/test';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">10 prop types</span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: src/components/chrome/AppHeader.tsx::AppHeader</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>activeNavId?: string
-
-aiAssistantName?: string = &#39;Ana&#39;
 
 callbacks?: Record&lt;string, NavCallbackFn&gt;
 
@@ -1168,8 +1166,6 @@ header: IHeader
 onSearch?: (query: string) =&gt; void
 
 onSignOut?: () =&gt; void
-
-onToggleAi?: () =&gt; void
 
 onToggleTheme?: () =&gt; void
 
